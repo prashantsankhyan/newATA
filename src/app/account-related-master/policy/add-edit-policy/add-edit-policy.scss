@@ -1,0 +1,168 @@
+/* =========================================================
+   ENDORSEMENT FORM
+========================================================= */
+
+.endorsement-form {
+  background: #ffffff;
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.endorsement-form .form-label {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+
+/* =========================================================
+   INPUT / SELECT
+========================================================= */
+
+.endorsement-form .form-control,
+.endorsement-form .form-select {
+  height: 40px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #344054;
+  background-color: #fff;
+  padding: 8px 12px;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.endorsement-form .form-control::placeholder {
+  color: #98a2b3;
+  font-size: 13px;
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.endorsement-form .form-control:focus,
+.endorsement-form .form-select:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.10);
+}
+
+
+/* =========================================================
+   SELECT
+========================================================= */
+
+.endorsement-form .form-select {
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   REQUIRED *
+========================================================= */
+
+.endorsement-form .text-danger {
+  color: #dc3545 !important;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   FORM ROW SPACING
+========================================================= */
+
+.endorsement-form .row {
+  --bs-gutter-y: 18px;
+}
+
+
+/* =========================================================
+   BUTTON AREA
+========================================================= */
+
+.endorsement-form-footer {
+  border-top: 1px solid #eaecf0;
+  background: #fff;
+  padding: 14px 0 0;
+  margin-top: 24px;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.endorsement-form-footer .btn {
+  min-width: 100px;
+  height: 40px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   CANCEL
+========================================================= */
+
+.endorsement-form-footer .btn-light {
+  background: #fff;
+  border: 1px solid #d0d5dd;
+  color: #344054;
+}
+
+.endorsement-form-footer .btn-light:hover {
+  background: #f9fafb;
+}
+
+
+/* =========================================================
+   CONTINUE
+========================================================= */
+
+.endorsement-form-footer .btn-primary {
+  border: 1px solid #0d6efd;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+.endorsement-form-footer .btn-primary:hover {
+  box-shadow: 0 2px 4px rgba(16, 24, 40, 0.12);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767.98px) {
+
+  .endorsement-form .form-control,
+  .endorsement-form .form-select {
+    height: 42px;
+  }
+
+  .endorsement-form-footer {
+    margin-top: 20px;
+  }
+
+  .endorsement-form-footer .d-flex {
+    width: 100%;
+  }
+
+  .endorsement-form-footer .btn {
+    flex: 1;
+  }
+
+}

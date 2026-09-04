@@ -1,0 +1,378 @@
+.account-popup {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+
+/* ================= HEADER ================= */
+
+.account-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.account-header-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.account-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eef2ff;
+  color: #4f46e5;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.account-header h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.account-header p {
+  margin: 4px 0 0;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.account-header p span {
+  margin: 0 5px;
+}
+
+.account-header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+
+/* STATUS */
+
+.active-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 6px 11px;
+
+  border-radius: 20px;
+
+  background: #ecfdf5;
+  color: #15803d;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.active-status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.close-button {
+  width: 32px;
+  height: 32px;
+
+  border: 0;
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: #6b7280;
+
+  cursor: pointer;
+}
+
+.close-button:hover {
+  background: #f3f4f6;
+}
+
+
+/* ================= BODY ================= */
+
+.account-body {
+  padding: 20px 22px;
+
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+
+/* ================= SECTION ================= */
+
+.section {
+  margin-bottom: 25px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 12px;
+}
+
+.section-icon {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.section-header h5 {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #111827;
+}
+
+.section-header small {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+
+/* ================= DATA GRID ================= */
+
+.data-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 10px;
+}
+
+.data-card {
+  padding: 12px 14px;
+
+  background: #f8fafc;
+
+  border: 1px solid #edf0f3;
+
+  border-radius: 8px;
+
+  transition: 0.2s;
+}
+
+.data-card:hover {
+  border-color: #d1d5db;
+  background: #ffffff;
+}
+
+.data-card label {
+  display: block;
+
+  margin-bottom: 5px;
+
+  font-size: 10px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.3px;
+
+  color: #9ca3af;
+
+  font-weight: 600;
+}
+
+.data-card strong {
+  display: block;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  color: #1f2937;
+
+  word-break: break-word;
+}
+
+
+/* ================= WORKFLOW ================= */
+
+.workflow {
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+
+  overflow: hidden;
+}
+
+.workflow-row {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 12px 14px;
+
+  border-bottom: 1px solid #edf0f2;
+}
+
+.workflow-row:last-child {
+  border-bottom: 0;
+}
+
+.workflow-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.workflow-left strong {
+  display: block;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  color: #1f2937;
+}
+
+.workflow-left small {
+  display: block;
+
+  margin-top: 2px;
+
+  font-size: 11px;
+
+  color: #9ca3af;
+}
+
+
+/* CHECK */
+
+.workflow-check,
+.workflow-pending {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  font-size: 13px;
+}
+
+.workflow-check {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.workflow-pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+
+/* BADGES */
+
+.done-badge {
+  padding: 5px 10px;
+
+  border-radius: 15px;
+
+  background: #dcfce7;
+
+  color: #15803d;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.pending-badge {
+  padding: 5px 10px;
+
+  border-radius: 15px;
+
+  background: #fef3c7;
+
+  color: #b45309;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+
+/* ================= FOOTER ================= */
+
+.account-footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 8px;
+
+  padding: 14px 22px;
+
+  border-top: 1px solid #e5e7eb;
+
+  background: #fafafa;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+  .data-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .account-header {
+    align-items: flex-start;
+  }
+
+  .account-header-right {
+    gap: 5px;
+  }
+
+  .active-status {
+    display: none;
+  }
+
+  .data-grid {
+    grid-template-columns: 1fr;
+  }
+
+}

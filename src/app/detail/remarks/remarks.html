@@ -1,0 +1,86 @@
+<div class="card border-0 shadow-sm remarks-card">
+
+  <!-- Header -->
+  <div class="card-header bg-white border-0">
+    <div class="d-flex justify-content-between align-items-center">
+
+      <div>
+        <h5 class="mb-0 fw-semibold">Remarks</h5>
+        <small class="text-muted">
+          Manage vehicle remarks
+        </small>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-primary add-remark-btn"
+        (click)="addRemark()">
+
+        <i class="bi bi-plus-lg"></i>
+        Add Remark
+
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Remark Content -->
+  <div class="remarks-body">
+
+    <div
+      class="remark-box"
+      *ngFor="let remark of remarks; let i = index">
+
+      <div class="remark-box-header">
+        <span class="remark-number">
+          Remark {{ i + 1 }}
+        </span>
+
+        <div class="remark-actions">
+
+          <button
+            type="button"
+            class="remark-action-btn"
+            title="Edit"
+            (click)="editRemark(i)">
+            <i class="bi bi-pencil"></i>
+          </button>
+
+          <button
+            type="button"
+            class="remark-action-btn delete"
+            title="Delete"
+            (click)="deleteRemark(i)">
+            <i class="bi bi-trash"></i>
+          </button>
+
+        </div>
+      </div>
+
+      <textarea
+        class="remark-textarea"
+        rows="5"
+        [(ngModel)]="remark.text"
+        placeholder="Enter remark...">
+      </textarea>
+
+    </div>
+
+    <!-- Empty State -->
+    <div
+      *ngIf="remarks.length === 0"
+      class="no-remarks">
+
+      <i class="bi bi-chat-left-text"></i>
+
+      <div>No remarks added</div>
+
+      <small>
+        Click "Add Remark" to add a remark
+      </small>
+
+    </div>
+
+  </div>
+
+</div>

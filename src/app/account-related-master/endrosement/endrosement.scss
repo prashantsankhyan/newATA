@@ -1,0 +1,300 @@
+.policy-endorsement-card {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.policy-endorsement-card .card-header {
+  padding: 12px 15px;
+  border-bottom: 1px solid #edf0f3 !important;
+}
+
+.policy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.policy-title h5 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #212529;
+}
+
+.policy-title small {
+  display: block;
+  margin-top: 3px;
+  font-size: 9px;
+  color: #8b95a1;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-box {
+  width: 280px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.search-box .input-group-text {
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff;
+  border: 1px solid #d9dee5;
+  border-right: 0;
+
+  border-radius: 5px 0 0 5px;
+  color: #6b7280;
+}
+
+.search-box .input-group-text i {
+  font-size: 11px;
+}
+
+.search-box .form-control {
+  height: 32px;
+  padding: 4px 9px;
+
+  border: 1px solid #d9dee5;
+  border-left: 0;
+
+  border-radius: 0 5px 5px 0;
+
+  font-size: 11px;
+  color: #374151;
+
+  box-shadow: none;
+}
+
+.search-box .form-control::placeholder {
+  color: #adb5bd;
+  font-size: 10px;
+}
+
+.search-box .form-control:focus {
+  border-color: #86b7fe;
+  box-shadow: none;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.custom-table-wrapper {
+  width: 100%;
+}
+
+.endorsement-table {
+  width: 100%;
+  font-size: 11px;
+  color: #374151;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Header */
+
+.endorsement-table thead th {
+  height: 38px;
+  padding: 7px 11px;
+
+  background: #f8fafc;
+
+  border-bottom: 1px solid #e5e7eb;
+
+  color: #6b7280;
+
+  font-size: 9px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+
+  white-space: nowrap;
+}
+
+.endorsement-table thead th:first-child {
+  padding-left: 15px;
+}
+
+/* Body */
+
+.endorsement-table tbody td {
+  height: 52px;
+  padding: 8px 11px;
+
+  border-bottom: 1px solid #edf0f3;
+
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.endorsement-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.endorsement-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.endorsement-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.endorsement-table tbody td:first-child {
+  padding-left: 15px;
+}
+
+/* =========================
+   NUMBER
+========================= */
+
+.row-number {
+  width: 45px;
+  color: #9ca3af;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =========================
+   POLICY NAME
+========================= */
+
+.policy-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #212529;
+  line-height: 16px;
+}
+
+.policy-description {
+  margin-top: 1px;
+  font-size: 9px;
+  color: #8b95a1;
+  line-height: 13px;
+}
+
+/* =========================
+   POLICY DATE
+========================= */
+
+.policy-date {
+  font-size: 10px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.policy-date span {
+  margin: 0 5px;
+  color: #9ca3af;
+}
+
+/* =========================
+   POLICY NUMBER
+========================= */
+
+.policy-number {
+  font-size: 10px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* =========================
+   COMPANY
+========================= */
+
+.company-name {
+  font-size: 10px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.policy-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 4px 8px;
+
+  border-radius: 20px;
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.policy-status.active {
+  color: #15803d;
+  background: #ecfdf3;
+}
+
+.status-dot {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+/* =========================
+   ENTERED BY
+========================= */
+
+.entered-by {
+  font-size: 10px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+  .policy-endorsement-card .card-header {
+    padding: 10px;
+  }
+
+  .policy-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .endorsement-table thead th,
+  .endorsement-table tbody td {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .endorsement-table thead th:first-child,
+  .endorsement-table tbody td:first-child {
+    padding-left: 10px;
+  }
+}
+
+.endorsement-table tbody tr {
+  cursor: pointer;
+  transition: all 0.15s ease;
+}

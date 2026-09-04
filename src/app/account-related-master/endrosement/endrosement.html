@@ -1,0 +1,115 @@
+<div class="card border-0 shadow-sm policy-endorsement-card">
+
+  <!-- Header -->
+  <div class="card-header bg-white border-0">
+
+    <div class="policy-header">
+
+      <div class="policy-title">
+        <h5>Policy List For Endorsements</h5>
+        <small>Select a policy to manage endorsements</small>
+      </div>
+
+      <div class="input-group search-box">
+
+        <span class="input-group-text">
+          <i class="bi bi-search"></i>
+        </span>
+
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search policy..."
+        />
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Table -->
+  <div class="table-responsive custom-table-wrapper">
+
+    <table class="table align-middle mb-0 endorsement-table">
+
+      <thead>
+        <tr>
+          <th class="col-number">#</th>
+          <th>Policy Name</th>
+          <th>Policy Date</th>
+          <th>Policy Number</th>
+          <th>Carrier</th>
+          <th>Sub-Carrier</th>
+          <th>Status</th>
+          <th>Enter By</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr (dblclick)="endDetails()">
+
+          <td class="row-number">
+            1
+          </td>
+
+          <td>
+            <div class="policy-name">
+              PD
+            </div>
+
+            <div class="policy-description">
+              Physical Damage
+            </div>
+          </td>
+
+          <td>
+            <div class="policy-date">
+              05-05-2026
+              <span>→</span>
+              05-05-2027
+            </div>
+          </td>
+
+          <td>
+            <span class="policy-number">
+              55455-JS-655
+            </span>
+          </td>
+
+          <td>
+            <span class="company-name">
+              AIA
+            </span>
+          </td>
+
+          <td>
+            <span class="company-name">
+              AIA
+            </span>
+          </td>
+
+          <td>
+            <span class="policy-status active">
+              <span class="status-dot"></span>
+              Active
+            </span>
+          </td>
+
+          <td>
+            <span class="entered-by">
+              prashant
+            </span>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

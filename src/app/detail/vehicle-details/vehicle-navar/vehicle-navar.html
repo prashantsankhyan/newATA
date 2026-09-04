@@ -1,0 +1,37 @@
+<nav class="vehicle-navbar">
+
+  <div class="vehicle-navbar-title">
+    <i class="bi bi-car-front-fill"></i>
+    <span>Vehicle Management</span>
+  </div>
+
+  <div class="vehicle-navbar-menu">
+
+    <a
+      routerLink="vehicleManual"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="vehicle-nav-link">
+
+      <i class="bi bi-car-front"></i>
+      Vehicle Manual
+
+    </a>
+
+    <a
+      routerLink="vehilceFile"
+      routerLinkActive="active"
+      class="vehicle-nav-link">
+
+      <i class="bi bi-file-earmark-text"></i>
+      Vehicle File
+
+    </a>
+
+  </div>
+
+</nav>
+
+<div class="vehicle-content">
+  <router-outlet></router-outlet>
+</div>

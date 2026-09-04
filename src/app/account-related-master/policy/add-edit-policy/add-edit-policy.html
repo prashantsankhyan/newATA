@@ -1,0 +1,463 @@
+<div class="card border-0 shadow-sm endorsement-card">
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+  <div class="card-header bg-white border-bottom py-3">
+
+    <div class="d-flex justify-content-between align-items-center">
+
+      <div>
+        <h5 class="mb-1 fw-semibold">
+          ENTER POLICY
+        </h5>
+
+        <small class="text-muted">
+          Please enter policy details
+        </small>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       FORM BODY
+  ====================================================== -->
+  <div class="card-body endorsement-form">
+
+    <!-- =================================================
+         POLICY DETAILS
+    ================================================== -->
+    <div class="row g-3">
+
+      <!-- SELECT POLICY -->
+      <div class="col-md-6">
+
+        <label class="form-label fw-semibold">
+          Select Policy
+          <span class="text-danger">*</span>
+        </label>
+
+        <select class="form-select">
+
+          <option value="">
+            Select Policy
+          </option>
+
+          <option value="1">
+            AL-10001
+          </option>
+
+          <option value="2">
+            PD-10002
+          </option>
+
+          <option value="3">
+            MTC-10003
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- POLICY NUMBER -->
+      <div class="col-md-6">
+
+        <label class="form-label fw-semibold">
+          Policy Number
+          <span class="text-danger">*</span>
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter policy number">
+
+      </div>
+
+
+      <!-- EFFECTIVE DATE -->
+      <div class="col-md-3">
+
+        <label class="form-label fw-semibold">
+          Effective Date
+          <span class="text-danger">*</span>
+        </label>
+
+        <input
+          type="date"
+          class="form-control">
+
+      </div>
+
+
+      <!-- EXPIRATION DATE -->
+      <div class="col-md-3">
+
+        <label class="form-label fw-semibold">
+          Expiration Date
+          <span class="text-danger">*</span>
+        </label>
+
+        <input
+          type="date"
+          class="form-control">
+
+      </div>
+
+
+      <!-- CARRIER -->
+      <div class="col-md-6">
+
+        <label class="form-label fw-semibold">
+          Carrier
+          <span class="text-danger">*</span>
+        </label>
+
+        <select class="form-select">
+
+          <option value="">
+            Select Carrier
+          </option>
+
+          <option value="1">
+            Carrier One
+          </option>
+
+          <option value="2">
+            Carrier Two
+          </option>
+
+          <option value="3">
+            Carrier Three
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- SUB CARRIER -->
+      <div class="col-md-6">
+
+        <label class="form-label fw-semibold">
+          Sub-Carrier
+        </label>
+
+        <select class="form-select">
+
+          <option value="">
+            Select Sub-Carrier
+          </option>
+
+          <option value="1">
+            Sub Carrier One
+          </option>
+
+          <option value="2">
+            Sub Carrier Two
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- STATE -->
+      <div class="col-md-6">
+
+        <label class="form-label fw-semibold">
+          State
+          <span class="text-danger">*</span>
+        </label>
+
+        <select class="form-select">
+
+          <option value="">
+            Select State
+          </option>
+
+          <option value="AL">
+            Alabama
+          </option>
+
+          <option value="CA">
+            California
+          </option>
+
+          <option value="FL">
+            Florida
+          </option>
+
+          <option value="NY">
+            New York
+          </option>
+
+          <option value="TX">
+            Texas
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================================
+         PREMIUM & FEES SECTION
+    ================================================== -->
+
+    <div class="border-top mt-4 pt-4">
+
+      <div class="mb-3">
+
+        <h6 class="mb-1 fw-semibold">
+          Premium & Fees
+        </h6>
+
+        <small class="text-muted">
+          Enter premium, taxes and applicable policy fees
+        </small>
+
+      </div>
+
+
+      <div class="row g-3">
+
+        <!-- PREMIUM -->
+        <div class="col-md-3">
+
+          <label class="form-label fw-semibold">
+            Premium
+            <span class="text-danger">*</span>
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              $
+            </span>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="0.00">
+
+          </div>
+
+        </div>
+
+
+        <!-- STAMPING FEE -->
+        <div class="col-md-3">
+
+          <label class="form-label fw-semibold">
+            Stamping Fee
+            <span class="text-danger">*</span>
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              $
+            </span>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="0.00">
+
+          </div>
+
+        </div>
+
+
+        <!-- STATE TAX -->
+        <div class="col-md-3">
+
+          <label class="form-label fw-semibold">
+            State Tax
+            <span class="text-danger">*</span>
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              $
+            </span>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="0.00">
+
+          </div>
+
+        </div>
+
+
+        <!-- CARRIER FEE -->
+        <div class="col-md-3">
+
+          <label class="form-label fw-semibold">
+            Carrier Fee
+            <span class="text-danger">*</span>
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              $
+            </span>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="0.00">
+
+          </div>
+
+        </div>
+
+
+        <!-- ATA FEE -->
+        <div class="col-md-3">
+
+          <label class="form-label fw-semibold">
+            ATA Fee
+            <span class="text-danger">*</span>
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              $
+            </span>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="0.00">
+
+          </div>
+
+        </div>
+
+
+        <!-- INSURANCE CARRIER POLICY FEE -->
+        <div class="col-md-4">
+
+          <label class="form-label fw-semibold">
+            Insurance Carrier Policy Fee
+            <span class="text-danger">*</span>
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              $
+            </span>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="0.00">
+
+          </div>
+
+        </div>
+
+
+        <!-- TRIA -->
+        <div class="col-md-2">
+
+          <label class="form-label fw-semibold">
+            TRIA
+            <span class="text-danger">*</span>
+          </label>
+
+          <div class="input-group">
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="0.00">
+
+            <span class="input-group-text">
+              %
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- FLAT TRIA -->
+        <div class="col-md-3">
+
+          <label class="form-label fw-semibold">
+            Flat TRIA
+            <span class="text-danger">*</span>
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              $
+            </span>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="0.00">
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       FOOTER / BUTTONS
+  ====================================================== -->
+  <div class="card-footer bg-white border-top py-3">
+
+    <div class="d-flex justify-content-end gap-2">
+
+      <!-- CANCEL -->
+      <button
+        type="button"
+        class="btn btn-light border px-4">
+
+        Cancel
+
+      </button>
+
+
+      <!-- CONTINUE -->
+      <button
+        type="submit"
+        class="btn btn-primary px-4">
+
+        Continue
+
+        <span class="ms-1">
+          →
+        </span>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

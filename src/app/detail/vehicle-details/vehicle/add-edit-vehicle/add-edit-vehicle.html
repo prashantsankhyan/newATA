@@ -1,0 +1,179 @@
+<div class="card border-0 shadow-sm vehicle-form-card">
+
+  <!-- Header -->
+  <div class="card-header bg-white border-0">
+
+    <div>
+      <h5 class="mb-0 fw-semibold">
+        Add Vehicle
+      </h5>
+
+      <small class="text-muted">
+        Enter vehicle information
+      </small>
+    </div>
+
+  </div>
+
+  <!-- Body -->
+  <div class="card-body vehicle-form-body">
+
+    <div class="vehicle-section">
+
+      <div class="vehicle-section-title">
+        <span class="vehicle-section-icon">
+          <i class="bi bi-car-front-fill"></i>
+        </span>
+
+        <div>
+          <h6>Vehicle Information</h6>
+          <small>Enter basic vehicle details</small>
+        </div>
+      </div>
+
+      <div class="row g-2">
+
+        <!-- Year -->
+        <div class="col-md-3">
+          <label class="form-label">
+            Year <span>*</span>
+          </label>
+
+          <input
+            type="number"
+            class="form-control"
+            placeholder="Enter year">
+        </div>
+
+        <!-- Make -->
+        <div class="col-md-3">
+          <label class="form-label">
+            Make <span>*</span>
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter make">
+        </div>
+
+        <!-- Model -->
+        <div class="col-md-3">
+          <label class="form-label">
+            Model <span>*</span>
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter model">
+        </div>
+
+        <!-- Body Type -->
+        <div class="col-md-3">
+          <label class="form-label">
+            Body Type <span>*</span>
+          </label>
+
+          <select class="form-select">
+
+            <option value="">
+              Select Body Type
+            </option>
+
+            <option value="Tractor">
+              Tractor
+            </option>
+
+            <option value="Trailer">
+              Trailer
+            </option>
+
+            <option value="Dry Trailer">
+              Dry Trailer
+            </option>
+
+            <option value="Reefer Trailer">
+              Reefer Trailer
+            </option>
+
+          </select>
+        </div>
+
+        <!-- VIN -->
+        <div class="col-md-6">
+          <label class="form-label">
+            VIN <span>*</span>
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter vehicle identification number">
+        </div>
+
+        <!-- Value -->
+        <div class="col-md-3">
+          <label class="form-label">
+            Value <span>*</span>
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              $
+            </span>
+
+            <input
+              type="number"
+              class="form-control"
+              placeholder="0.00">
+
+          </div>
+        </div>
+
+        <!-- Option -->
+        <div class="col-md-3">
+          <label class="form-label">
+            Option
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter option">
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="card-footer bg-white border-top">
+
+    <div class="d-flex justify-content-end gap-2">
+
+      <button
+        type="button"
+        class="btn btn-light border vehicle-btn">
+
+        Cancel
+
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-primary vehicle-btn">
+
+        <i class="bi bi-check-lg me-1"></i>
+        Save Vehicle
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

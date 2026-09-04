@@ -1,0 +1,82 @@
+/* =========================================================
+   FORM SECTION - LESS SPACE
+   ========================================================= */
+
+.form-section {
+  padding: 6px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.form-section:first-child {
+  padding-top: 0;
+}
+
+.form-section:last-child {
+  padding-bottom: 4px;
+}
+
+
+/* =========================================================
+   SECTION TITLE - LESS SPACE
+   ========================================================= */
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.section-title h6 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.section-icon {
+  width: 23px;
+  height: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  background: #f1f5f9;
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   LABEL - LESS SPACE
+   ========================================================= */
+
+.form-label {
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+}
+
+
+/* =========================================================
+   ROW SPACING
+   ========================================================= */
+
+.quote-body .row {
+  --bs-gutter-y: 5px;
+}
+
+.quote-body .row.g-3 {
+  --bs-gutter-x: 8px;
+  --bs-gutter-y: 5px;
+}
+
+
+/* =========================================================
+   DOWN PAYMENT
+   ========================================================= */
+
+.form-section:has(.fa-money-check-alt) {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}

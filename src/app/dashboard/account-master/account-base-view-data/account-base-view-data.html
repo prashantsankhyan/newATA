@@ -1,0 +1,365 @@
+<div class="account-popup">
+
+  <!-- HEADER -->
+  <div class="account-header">
+
+    <div class="account-header-left">
+      <div class="account-avatar">
+        JS
+      </div>
+
+      <div>
+        <h3>John Smith</h3>
+        <p>
+          Customer Account
+          <span>•</span>
+          Account #10025
+        </p>
+      </div>
+    </div>
+
+    <div class="account-header-right">
+      <span class="active-status">
+        <span></span>
+        Active
+      </span>
+
+      <button class="close-button" (click)="close()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- BODY -->
+  <div class="account-body">
+
+    <!-- ACCOUNT INFORMATION -->
+    <div class="section">
+
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="bi bi-person-vcard"></i>
+        </div>
+
+        <div>
+          <h5>Account Information</h5>
+          <small>Basic account details</small>
+        </div>
+      </div>
+
+      <div class="data-grid">
+
+        <div class="data-card">
+          <label>Account Name</label>
+          <strong>John Smith</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Account Type</label>
+          <strong>Customer</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Account Number</label>
+          <strong>ACC-10025</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Customer Since</label>
+          <strong>15 Jan 2024</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- CONTACT -->
+    <div class="section">
+
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="bi bi-telephone"></i>
+        </div>
+
+        <div>
+          <h5>Contact Information</h5>
+          <small>Customer contact details</small>
+        </div>
+      </div>
+
+      <div class="data-grid">
+
+        <div class="data-card">
+          <label>Email Address</label>
+          <strong>john@example.com</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Phone Number</label>
+          <strong>+1 555 123 4567</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Mobile Number</label>
+          <strong>+1 555 987 6543</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Fax</label>
+          <strong>+1 555 222 3333</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ADDRESS -->
+    <div class="section">
+
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="bi bi-geo-alt"></i>
+        </div>
+
+        <div>
+          <h5>Address Information</h5>
+          <small>Primary customer address</small>
+        </div>
+      </div>
+
+      <div class="data-grid">
+
+        <div class="data-card">
+          <label>Address</label>
+          <strong>123 Main Street</strong>
+        </div>
+
+        <div class="data-card">
+          <label>City</label>
+          <strong>New York</strong>
+        </div>
+
+        <div class="data-card">
+          <label>State</label>
+          <strong>New York</strong>
+        </div>
+
+        <div class="data-card">
+          <label>ZIP Code</label>
+          <strong>10001</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Country</label>
+          <strong>United States</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- BUSINESS -->
+    <div class="section">
+
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="bi bi-briefcase"></i>
+        </div>
+
+        <div>
+          <h5>Business Information</h5>
+          <small>Business and policy details</small>
+        </div>
+      </div>
+
+      <div class="data-grid">
+
+        <div class="data-card">
+          <label>Business Name</label>
+          <strong>John Smith Insurance</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Industry</label>
+          <strong>Insurance</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Agent</label>
+          <strong>Robert Johnson</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Carrier</label>
+          <strong>ABC Insurance Company</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Policy Number</label>
+          <strong>POL-458921</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Effective Date</label>
+          <strong>01 Aug 2026</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- WORKFLOW -->
+    <div class="section">
+
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="bi bi-diagram-3"></i>
+        </div>
+
+        <div>
+          <h5>Workflow</h5>
+          <small>Account processing status</small>
+        </div>
+      </div>
+
+
+      <div class="workflow">
+
+        <div class="workflow-row">
+
+          <div class="workflow-left">
+            <div class="workflow-check">
+              <i class="bi bi-check"></i>
+            </div>
+
+            <div>
+              <strong>Submission</strong>
+              <small>Application submitted</small>
+            </div>
+          </div>
+
+          <span class="done-badge">
+            Done
+          </span>
+
+        </div>
+
+
+        <div class="workflow-row">
+
+          <div class="workflow-left">
+            <div class="workflow-check">
+              <i class="bi bi-check"></i>
+            </div>
+
+            <div>
+              <strong>Policy Bind</strong>
+              <small>Policy successfully bound</small>
+            </div>
+          </div>
+
+          <span class="done-badge">
+            Done
+          </span>
+
+        </div>
+
+
+        <div class="workflow-row">
+
+          <div class="workflow-left">
+            <div class="workflow-pending">
+              <i class="bi bi-clock"></i>
+            </div>
+
+            <div>
+              <strong>Documents</strong>
+              <small>Documents are being reviewed</small>
+            </div>
+          </div>
+
+          <span class="pending-badge">
+            Pending
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ADDITIONAL -->
+    <div class="section">
+
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="bi bi-info-circle"></i>
+        </div>
+
+        <div>
+          <h5>Additional Information</h5>
+          <small>Other account details</small>
+        </div>
+      </div>
+
+      <div class="data-grid">
+
+        <div class="data-card">
+          <label>Created By</label>
+          <strong>Admin</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Created Date</label>
+          <strong>20 Aug 2026</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Last Updated By</label>
+          <strong>John Admin</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Last Updated</label>
+          <strong>27 Aug 2026</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Payment Method</label>
+          <strong>Credit Card</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Account Manager</label>
+          <strong>Sarah Wilson</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- FOOTER -->
+  <div class="account-footer">
+
+    <button class="btn btn-light border"(click)="close()">
+      Close
+    </button>
+
+    <button class="btn btn-primary">
+      <i class="bi bi-pencil me-1"></i>
+      Edit Account
+    </button>
+
+  </div>
+
+</div>

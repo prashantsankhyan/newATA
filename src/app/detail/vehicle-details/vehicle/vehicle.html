@@ -1,0 +1,176 @@
+<div class="card border-0 shadow-sm vehicle-table-card">
+
+  <!-- Header -->
+  <div class="card-header bg-white border-0">
+
+    <div class="d-flex justify-content-between align-items-center gap-3">
+
+      <div class="vehicle-header-left">
+
+        <h5 class="mb-2 fw-semibold">
+          Vehicle Manual
+        </h5>
+
+        <!-- Search -->
+        <div class="input-group vehicle-search">
+
+          <span class="input-group-text">
+            <i class="bi bi-search"></i>
+          </span>
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search vehicle..."
+          />
+
+        </div>
+
+      </div>
+
+      <!-- Add Vehicle -->
+      <button
+        type="button"
+        class="btn btn-primary add-vehicle-btn" (click)="openAddAccountDialog()">
+        
+        <i class="bi bi-plus-lg"></i>
+        Add Vehicle
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive">
+
+    <table class="table vehicle-table mb-0">
+
+      <thead>
+        <tr>
+          <th>Year</th>
+          <th>Make</th>
+          <th>Model</th>
+          <th>VIN</th>
+          <th>Body Type</th>
+          <th>Value</th>
+          <th class="text-center">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+
+          <td>
+            <span class="vehicle-year">2024</span>
+          </td>
+
+          <td>
+            <span class="vehicle-main-text">Freightliner</span>
+          </td>
+
+          <td>
+            <span class="vehicle-main-text">Cascadia</span>
+          </td>
+
+          <td>
+            <span class="vin-number">
+              1FUJHHDR5RLAB1234
+            </span>
+          </td>
+
+          <td>
+            <span class="body-type">
+              Tractor
+            </span>
+          </td>
+
+          <td>
+            <span class="vehicle-value">
+              $85,000.00
+            </span>
+          </td>
+
+          <td class="text-center">
+
+            <button
+              type="button"
+              class="vehicle-action-btn"
+              title="Edit">
+              <i class="bi bi-pencil"></i>
+            </button>
+
+            <button
+              type="button"
+              class="vehicle-action-btn delete"
+              title="Delete">
+              <i class="bi bi-trash"></i>
+            </button>
+
+          </td>
+
+        </tr>
+
+        <tr>
+
+          <td>
+            <span class="vehicle-year">2023</span>
+          </td>
+
+          <td>
+            <span class="vehicle-main-text">Utility</span>
+          </td>
+
+          <td>
+            <span class="vehicle-main-text">
+              Dry Freight Van
+            </span>
+          </td>
+
+          <td>
+            <span class="vin-number">
+              1UYVS2533P2971010
+            </span>
+          </td>
+
+          <td>
+            <span class="body-type">
+              Dry Trailer
+            </span>
+          </td>
+
+          <td>
+            <span class="vehicle-value">
+              $42,500.00
+            </span>
+          </td>
+
+          <td class="text-center">
+
+            <button
+              type="button"
+              class="vehicle-action-btn"
+              title="Edit">
+              <i class="bi bi-pencil"></i>
+            </button>
+
+            <button
+              type="button"
+              class="vehicle-action-btn delete"
+              title="Delete">
+              <i class="bi bi-trash"></i>
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

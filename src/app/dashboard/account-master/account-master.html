@@ -1,0 +1,101 @@
+<div class="card border-0 shadow-sm">
+
+  <!-- Header -->
+  <div class="card-header bg-white border-0 py-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+      <div>
+        <h5 class="mb-1 fw-semibold">Clinet</h5>
+         <div class="input-group" style="max-width: 350px;">
+    <span class="input-group-text bg-white">
+        <span class="search-icon"></span>
+    </span>
+
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search..."
+    />
+  </div>
+      </div>
+
+      <button (click)="openAddAccountDialog()"
+        type="button"
+        class="btn btn-primary d-flex align-items-center gap-2 px-3">
+        <i class="bi bi-plus-lg"></i>
+        Add New
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive custom-table-wrapper">
+
+    <table class="table table-hover align-middle mb-0 custom-table">
+
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Status</th>
+          <th class="text-end">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td  (mouseenter)="viewAccount()">1</td>
+
+          <td (click)="goToAccountRelatedMaster()">
+            <div class="fw-semibold">John Smith</div>
+            <small class="text-muted">Customer</small>
+          </td>
+
+          <td>john@example.com</td>
+
+          <td>+1 555 123 4567</td>
+
+        <td>
+<span
+  class="badge bg-success-subtle text-success status-badge"
+  matTooltip="- New
+- Submission
+- Marketing
+- Quoted
+- Bind Pending
+- Bound
+- Active
+- Cancelled
+- Expired
+- Declined
+- Non-Renewed
+- Unbound"
+  matTooltipPosition="above"
+  matTooltipClass="custom-tooltip"
+>
+  Active
+</span>
+</td>
+
+          <td class="text-end">
+            <button class="btn btn-sm btn-light border me-1">
+              <i class="bi bi-pencil"></i>
+            </button>
+
+            <button class="btn btn-sm btn-light border text-danger">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

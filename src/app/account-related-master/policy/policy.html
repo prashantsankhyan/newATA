@@ -1,0 +1,173 @@
+<div class="card border-0 shadow-sm policy-list-card">
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+  <div class="card-header bg-white border-0">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+      <!-- TITLE + SEARCH -->
+      <div class="policy-header-left">
+
+        <h5 class="mb-2 fw-semibold">
+          POLICY
+        </h5>
+
+        <div class="input-group search-box">
+
+          <span class="input-group-text bg-white">
+            <span class="search-icon"></span>
+          </span>
+
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search..."
+          />
+
+        </div>
+
+      </div>
+
+
+      <!-- ADD POLICY -->
+      <button
+        type="button"
+        (click)="openAddAccountDialog()"
+        class="btn btn-primary add-policy-btn">
+
+        <i class="bi bi-plus-lg"></i>
+
+        ADD POLICY
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       TABLE
+  ====================================================== -->
+  <div class="table-responsive custom-table-wrapper">
+
+    <table class="table table-hover align-middle mb-0 custom-table">
+
+      <thead>
+
+        <tr>
+
+          <th class="text-center">#</th>
+
+          <th>Policy Name</th>
+
+          <th>Policy Date</th>
+
+          <th>Policy Number</th>
+
+          <th>Carrier</th>
+
+          <th>Sub-Carrier</th>
+
+          <th class="text-center">Status</th>
+
+          <th>Enter By</th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        <tr (dblclick)="details($event)">
+
+          <!-- # -->
+          <td class="text-center">
+            1
+          </td>
+
+
+          <!-- POLICY NAME -->
+          <td>
+
+            <div class="policy-name">
+              PD
+            </div>
+
+            <small class="text-muted">
+              Physical Damage
+            </small>
+
+          </td>
+
+
+          <!-- POLICY DATE -->
+          <td>
+            <span class="fw-semibold">
+              05-05-2026
+            </span>
+
+            <span class="date-separator">
+              -
+            </span>
+
+            <span class="fw-semibold">
+              05-05-2027
+            </span>
+          </td>
+
+
+          <!-- POLICY NUMBER -->
+          <td>
+            <span class="policy-number">
+              55455-JS-655
+            </span>
+          </td>
+
+
+          <!-- CARRIER -->
+          <td>
+            <span class="fw-semibold">
+              AIA
+            </span>
+          </td>
+
+
+          <!-- SUB CARRIER -->
+          <td>
+            <span class="fw-semibold">
+              AIA
+            </span>
+          </td>
+
+
+          <!-- STATUS -->
+          <td class="text-center">
+
+            <span class="policy-status active">
+              <span class="status-dot"></span>
+              Active
+            </span>
+
+          </td>
+
+
+          <!-- ENTER BY -->
+          <td>
+            <span class="entered-by">
+              prashant
+            </span>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

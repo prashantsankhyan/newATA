@@ -1,0 +1,416 @@
+<div class="app-layout">
+
+  <!-- ========================================= -->
+  <!-- MOBILE OVERLAY -->
+  <!-- ========================================= -->
+
+  <div
+    class="sidebar-overlay"
+    [class.show]="mobileSidebarOpen"
+    (click)="closeMobileSidebar()">
+  </div>
+
+
+  <!-- ========================================= -->
+  <!-- SIDEBAR -->
+  <!-- ========================================= -->
+
+  <aside
+    class="app-sidebar"
+    [class.collapsed]="sidebarCollapsed"
+    [class.mobile-open]="mobileSidebarOpen">
+
+    <!-- LOGO -->
+
+    <div class="sidebar-logo">
+
+      
+
+      <div class="logo-text">
+        <span class="logo-title"(click)="backtoPoclic()">Logo </span>
+        <span class="logo-subtitle">Policy Name</span>
+      </div>
+
+      <button
+        mat-icon-button
+        class="mobile-close-button"
+        (click)="closeMobileSidebar()">
+
+        <mat-icon>close</mat-icon>
+
+      </button>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- MENU -->
+    <!-- ========================================= -->
+
+    <div class="sidebar-menu">
+
+    
+
+
+     
+  <a 
+        matRipple
+        routerLink="./policyFile"
+        routerLinkActive="active"
+        class="sidebar-item"
+        matTooltip="File"
+        [matTooltipDisabled]="!sidebarCollapsed"
+        (click)="closeMobileSidebar()">
+
+        <mat-icon>bar_chart</mat-icon>
+
+        <span class="menu-text">
+         Policy  FIle
+        </span>
+
+      </a>
+
+
+       <a 
+        matRipple
+        routerLink="./endFileUpload"
+        routerLinkActive="active"
+        class="sidebar-item"
+        matTooltip="File"
+        [matTooltipDisabled]="!sidebarCollapsed"
+        (click)="closeMobileSidebar()">
+
+        <mat-icon>bar_chart</mat-icon>
+
+        <span class="menu-text">
+         Endorsement  FIle
+        </span>
+
+      </a>
+      <a
+        matRipple
+        routerLink="./vhilce"
+        routerLinkActive="active"
+        class="sidebar-item"
+        matTooltip="vhilce"
+        [matTooltipDisabled]="!sidebarCollapsed"
+        (click)="closeMobileSidebar()">
+
+        <mat-icon>description</mat-icon>
+
+        <span class="menu-text">
+          Vehicle Details
+        </span>
+
+      </a>
+
+          <a
+        matRipple
+        routerLink="./Quotes"
+        routerLinkActive="active"
+        class="sidebar-item"
+        matTooltip="Reports"
+        [matTooltipDisabled]="!sidebarCollapsed"
+        (click)="closeMobileSidebar()">
+
+        <mat-icon>bar_chart</mat-icon>
+
+        <span class="menu-text">
+          Driver Details
+        </span>
+
+      </a>
+
+
+        <a
+        matRipple
+        routerLink="./remarks"
+        routerLinkActive="active"
+        class="sidebar-item"
+        matTooltip="Reports"
+        [matTooltipDisabled]="!sidebarCollapsed"
+        (click)="closeMobileSidebar()">
+
+        <mat-icon>bar_chart</mat-icon>
+
+        <span class="menu-text">
+          Remakrs
+        </span>
+
+      </a>
+
+       
+         <a
+        matRipple
+        routerLink="/reports"
+        routerLinkActive="active"
+        class="sidebar-item"
+        matTooltip="Reports"
+        [matTooltipDisabled]="!sidebarCollapsed"
+        (click)="closeMobileSidebar()">
+
+        <mat-icon>bar_chart</mat-icon>
+
+        <span class="menu-text">
+          Loss Run
+        </span>
+
+      </a>
+
+     
+
+    
+
+
+    
+
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- SIDEBAR FOOTER -->
+    <!-- ========================================= -->
+
+   
+
+  </aside>
+
+
+  <!-- ========================================= -->
+  <!-- MAIN CONTENT -->
+  <!-- ========================================= -->
+
+  <div
+    class="main-area"
+    [class.sidebar-collapsed]="sidebarCollapsed">
+
+
+    <!-- ========================================= -->
+    <!-- TOP NAVBAR -->
+    <!-- ========================================= -->
+
+    <mat-toolbar class="top-navbar">
+
+      <!-- MOBILE MENU -->
+
+      <button
+        mat-icon-button
+        class="mobile-menu-button"
+        (click)="toggleMobileSidebar()">
+
+        <mat-icon>menu</mat-icon>
+
+      </button>
+
+
+      <!-- DESKTOP SIDEBAR TOGGLE -->
+
+      <button
+        mat-icon-button
+        class="desktop-menu-button"
+        matTooltip="Toggle sidebar"
+        (click)="toggleSidebar()">
+
+        <mat-icon>
+          {{ sidebarCollapsed ? 'menu' : 'menu_open' }}
+        </mat-icon>
+
+      </button>
+
+
+      <!-- PAGE TITLE -->
+
+      <div class="navbar-title">
+
+        <span class="main-title">
+         Account Name
+        </span>
+
+        <span class="breadcrumb-title">
+         10-10-2026  to  10-10-2027
+        </span>
+
+      </div>
+
+
+      <span class="navbar-spacer"></span>
+
+
+      <!-- ========================================= -->
+      <!-- SEARCH -->
+      <!-- ========================================= -->
+
+      <button
+        mat-icon-button
+        matTooltip="Search"
+        class="navbar-icon-button">
+
+        <mat-icon>
+          search
+        </mat-icon>
+
+      </button>
+
+
+      <!-- ========================================= -->
+      <!-- NOTIFICATION -->
+      <!-- ========================================= -->
+
+      <button
+        mat-icon-button
+        matTooltip="Notifications"
+        class="navbar-icon-button"
+        matBadge="3"
+        matBadgeSize="small"
+        matBadgeColor="warn">
+
+        <mat-icon>
+          notifications
+        </mat-icon>
+
+      </button>
+
+
+      <!-- DIVIDER -->
+
+      <div class="navbar-divider"></div>
+
+
+      <!-- ========================================= -->
+      <!-- USER MENU -->
+      <!-- ========================================= -->
+
+      <button
+        mat-button
+        [matMenuTriggerFor]="userMenu"
+        class="user-profile-button">
+
+      
+
+        <div class="user-info">
+
+          <span class="user-name">
+            Phone Number
+          </span>
+
+          <span class="user-role">
+            Full Address
+          </span>
+
+        </div>
+
+        <mat-icon class="user-arrow">
+          expand_more
+        </mat-icon>
+
+      </button>
+
+
+      <!-- USER MENU -->
+
+      <mat-menu
+        #userMenu="matMenu"
+        class="user-menu">
+
+        <div class="user-menu-header">
+
+          <div class="large-avatar">
+            PS
+          </div>
+
+          <div>
+
+            <strong>
+              Prashant
+            </strong>
+
+            <small>
+              Administrator
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <button
+          mat-menu-item
+          routerLink="/profile">
+
+          <mat-icon>
+            person
+          </mat-icon>
+
+          <span>
+            My Profile
+          </span>
+
+        </button>
+
+
+        <button
+          mat-menu-item
+          routerLink="/settings">
+
+          <mat-icon>
+            settings
+          </mat-icon>
+
+          <span>
+            Account Settings
+          </span>
+
+        </button>
+
+
+        <button
+          mat-menu-item>
+
+          <mat-icon>
+            help
+          </mat-icon>
+
+          <span>
+            Help & Support
+          </span>
+
+        </button>
+
+
+        <mat-divider></mat-divider>
+
+
+        <button
+          mat-menu-item
+          class="menu-logout"
+          (click)="logout()">
+
+          <mat-icon>
+            logout
+          </mat-icon>
+
+          <span>
+            Logout
+          </span>
+
+        </button>
+
+      </mat-menu>
+
+    </mat-toolbar>
+
+
+    <!-- ========================================= -->
+    <!-- PAGE CONTENT -->
+    <!-- ========================================= -->
+
+    <main class="page-content">
+
+      <router-outlet></router-outlet>
+
+    </main>
+
+  </div>
+
+</div>

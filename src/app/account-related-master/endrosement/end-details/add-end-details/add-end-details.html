@@ -1,0 +1,100 @@
+
+<div class="container-fluid px-0">
+  <div class="card border-0 shadow-sm endorsement-card">
+
+    <!-- Header -->
+    <div class="card-header bg-white endorsement-card-header">
+      <div class="d-flex align-items-center">
+        <div class="endorsement-icon">
+          <i class="bi bi-file-earmark-text"></i>
+        </div>
+
+        <div>
+          <h5 class="endorsement-title">Add Endorsement</h5>
+          <div class="endorsement-subtitle">
+            Add details for the policy endorsement
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="card-body endorsement-card-body">
+
+      <div class="row">
+
+        <!-- Endorsement Type -->
+        <div class="col-md-6">
+          <div class="form-field">
+
+            <label class="form-label">
+              Endorsement Type
+              <span class="required">*</span>
+            </label>
+
+            <select class="form-select">
+              <option value="" selected disabled>
+                Select Endorsement Type
+              </option>
+
+              <option value="1">Add Vehicle</option>
+              <option value="2">Add Driver</option>
+              <option value="3">Other Changes</option>
+            </select>
+
+            <small class="form-hint">
+              Select the type of change required
+            </small>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Description -->
+      <div class="row">
+        <div class="col-12">
+          <div class="form-field">
+
+            <label class="form-label">
+              Description
+            </label>
+
+            <textarea
+              class="form-control description-control"
+              rows="4"
+              placeholder="Enter endorsement description...">
+            </textarea>
+
+            <small class="form-hint">
+              Provide details about the endorsement
+            </small>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="card-footer bg-white endorsement-card-footer">
+
+      <button
+        type="button"
+        class="btn btn-cancel">
+        <i class="bi bi-x-lg me-1"></i>
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-save">
+        <i class="bi bi-check-lg me-1"></i>
+        Save Endorsement
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
