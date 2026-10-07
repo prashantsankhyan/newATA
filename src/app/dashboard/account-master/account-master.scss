@@ -156,3 +156,458 @@
   line-height: 1.7 !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
 }
+
+/* =========================================================
+   CLIENT HOVER CARD
+   IMPORTANT:
+   This card is outside the table scroll container.
+   ========================================================= */
+
+.client-hover-card {
+
+  position: fixed;
+
+  width: 520px;
+
+  max-width: calc(100vw - 30px);
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 20px 45px rgba(15, 23, 42, 0.16),
+    0 6px 16px rgba(15, 23, 42, 0.08);
+
+  z-index: 999999;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  pointer-events: auto;
+
+  animation: clientHoverIn 0.16s ease-out;
+
+}
+
+
+/* ================= HEADER ================= */
+
+.client-hover-header {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 16px 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f8fafc,
+      #ffffff
+    );
+
+  border-bottom: 1px solid #e9ecef;
+
+}
+
+
+.client-avatar {
+
+  width: 44px;
+
+  height: 44px;
+
+  min-width: 44px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: #e9ecef;
+
+  color: #343a40;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+}
+
+
+.client-header-info {
+
+  min-width: 0;
+
+  flex: 1;
+
+}
+
+
+.client-hover-name {
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  color: #212529;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+}
+
+
+.client-hover-type {
+
+  margin-top: 2px;
+
+  font-size: 12px;
+
+  color: #6c757d;
+
+}
+
+
+.client-active-badge {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  background: #ecfdf3;
+
+  color: #198754;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+
+}
+
+
+.active-dot {
+
+  width: 7px;
+
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #198754;
+
+}
+
+
+/* ================= SECTION ================= */
+
+.client-section {
+
+  padding: 14px 18px;
+
+  border-bottom: 1px solid #f0f1f3;
+
+}
+
+
+.client-section-title {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 11px;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  color: #495057;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.35px;
+
+}
+
+
+.client-section-title i {
+
+  font-size: 14px;
+
+  color: #6c757d;
+
+}
+
+
+/* ================= INFO GRID ================= */
+
+.client-info-grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px 18px;
+
+}
+
+
+.client-info-item {
+
+  min-width: 0;
+
+}
+
+
+.client-info-item.full-width {
+
+  grid-column: 1 / -1;
+
+}
+
+
+.client-info-item span {
+
+  display: block;
+
+  margin-bottom: 3px;
+
+  font-size: 11px;
+
+  color: #868e96;
+
+}
+
+
+.client-info-item strong {
+
+  display: block;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  color: #343a40;
+
+  line-height: 1.35;
+
+  word-break: break-word;
+
+}
+
+
+/* ================= ADDRESS ================= */
+
+.client-address {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 18px;
+
+}
+
+
+.client-address > div {
+
+  min-width: 0;
+
+}
+
+
+.client-address small {
+
+  display: block;
+
+  margin-bottom: 3px;
+
+  font-size: 11px;
+
+  color: #868e96;
+
+}
+
+
+.client-address strong {
+
+  display: block;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  color: #343a40;
+
+  line-height: 1.35;
+
+  word-break: break-word;
+
+}
+
+
+.client-address span {
+
+  display: block;
+
+  margin-top: 3px;
+
+  font-size: 12px;
+
+  color: #6c757d;
+
+  line-height: 1.4;
+
+}
+
+
+/* ================= FOOTER ================= */
+
+.client-hover-footer {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 8px;
+
+  padding: 12px 18px;
+
+  background: #f8f9fa;
+
+  font-size: 11px;
+
+  color: #6c757d;
+
+}
+
+
+.client-hover-footer i {
+
+  margin-right: 4px;
+
+}
+
+
+.hover-action {
+
+  color: #0d6efd;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+
+}
+
+
+.hover-action i {
+
+  margin-left: 3px;
+
+  margin-right: 0;
+
+}
+
+
+/* ================= ANIMATION ================= */
+
+@keyframes clientHoverIn {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(-6px) scale(0.985);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+
+  }
+
+}
+
+
+/* ================= CLIENT NAME ================= */
+
+.client-hover-wrapper {
+
+  display: inline-block;
+
+  width: 100%;
+
+  cursor: pointer;
+
+}
+
+
+.client-name {
+
+  color: #212529;
+
+  transition:
+    color 0.15s ease;
+
+}
+
+
+.client-hover-wrapper:hover .client-name {
+
+  color: #0d6efd;
+
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+  .client-hover-card {
+
+    width: calc(100vw - 30px);
+
+  }
+
+  .client-info-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .client-address {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}

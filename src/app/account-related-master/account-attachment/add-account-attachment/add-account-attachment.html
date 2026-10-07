@@ -17,7 +17,7 @@
     </div>
 
 
-    <form>
+    <form [formGroup] ="addEditAttachmentForm">
 
       <!-- Upload Section -->
       <div class="form-section">
@@ -145,6 +145,7 @@
 
   <button
     type="button"
+    (click)="onSubmit()"
     class="btn btn-upload"
     >
     <i class="fas fa-cloud-upload-alt"></i>

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, ViewChild } from '@angular/core';
 import { MaterialModule } from '../../material.module';
 import { FormsModule } from '@angular/forms';
 import { AddEditAccountMaster } from './add-edit-account-master/add-edit-account-master';
@@ -7,18 +7,26 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { AccountBaseViewData } from './account-base-view-data/account-base-view-data';
+import { AllApiService } from '../../_service/all-api.service';
+import { ApiUrl } from '../../_core/apiUrl';
 
 @Component({
   selector: 'app-account-master',
-  imports: [CommonModule,MaterialModule,FormsModule,MatTooltipModule],
+  imports: [
+    CommonModule,
+    MaterialModule,
+    FormsModule,
+    MatTooltipModule
+  ],
   templateUrl: './account-master.html',
   styleUrl: './account-master.scss',
 })
 export class AccountMaster {
- displayedColumns: string[] = [
+
+  displayedColumns: string[] = [
     'index',
     'accountCode',
     'accountName',
@@ -34,6 +42,21 @@ export class AccountMaster {
   selectedAccountType = '';
   selectedStatus = '';
 
+  showSpiner = true;
+
+  // ===============================
+  // ACCOUNT LIST
+  // ===============================
+
+  listOfSale: any[] = [];
+  originalList: any[] = [];
+  hoveredClient: any = null;
+
+hoverLeft = 0;
+hoverTop = 0;
+
+private hoverHideTimer: ReturnType<typeof setTimeout> | null = null;
+
   @ViewChild(MatPaginator)
   paginator!: MatPaginator;
 
@@ -41,92 +64,192 @@ export class AccountMaster {
   sort!: MatSort;
 
   constructor(
-    private dialog: MatDialog,private router: Router
+    private dialog: MatDialog,
+    private router: Router,
+    private http: AllApiService,
+    private route: ActivatedRoute,
+    private cdr: ChangeDetectorRef
   ) {}
 
-  openAddAccountDialog(): void {
+  // ===============================
+  // INIT
+  // ===============================
 
-    const dialogRef = this.dialog.open(
-      AddEditAccountMaster,
-      {
-        width: '18050px',
-        maxWidth: '95vw',
-        maxHeight: '100vh',
-        autoFocus: false,
-        disableClose: true
-      }
+  ngOnInit(): void {
+
+    this.searchText =
+      localStorage.getItem('AccountName') || '';
+
+    console.log(
+      'AccountName:',
+      this.searchText
     );
 
-    dialogRef.afterClosed().subscribe(result => {
+    this.getAllAccount();
+  }
+  // ===============================
+// CLOSE HOVER CARD WHEN CLICKING
+// OUTSIDE THE CARD
+// ===============================
 
-      if (result) {
-        this.getAccounts();
-      }
+@HostListener('document:click', ['$event'])
+onDocumentClick(event: MouseEvent): void {
 
-    });
+  const target =
+    event.target as HTMLElement;
+
+  // If click is inside hover card
+  if (
+    target.closest('.client-hover-card')
+  ) {
+    return;
   }
 
-  editAccount(account: any): void {
-
-    const dialogRef = this.dialog.open(
-      AddEditAccountMaster,
-      {
-        width: '850px',
-        maxWidth: '95vw',
-        maxHeight: '90vh',
-        data: account,
-        autoFocus: false,
-        disableClose: true
-      }
-    );
-
-    dialogRef.afterClosed().subscribe(result => {
-
-      if (result) {
-        this.getAccounts();
-      }
-
-    });
+  // If click is on client name
+  if (
+    target.closest('.client-hover-wrapper')
+  ) {
+    return;
   }
 
-  deleteAccount(account: any): void {
+  // Otherwise close
+  this.hoveredClient = null;
 
-    // Your delete logic
-    console.log('Delete:', account);
+  this.cdr.detectChanges();
+}
 
+  // ===============================
+  // GET ALL ACCOUNTS
+  // ===============================
+
+  getAllAccount(): void {
+
+    this.showSpiner = true;
+
+    this.http
+      .getAllData(ApiUrl.getAllNewAccount)
+      .subscribe({
+
+        next: (res: any) => {
+
+          console.log('Account API Response:', res);
+
+          if (res?.Response === 1) {
+
+            this.listOfSale =
+              (res.NewAccount || [])
+                .filter(
+                  (account: any) =>
+                    account.IsDeleted !== true
+                );
+
+            this.originalList =
+              [...this.listOfSale];
+
+            // Apply saved search
+            if (this.searchText) {
+              this.applyFilter();
+            }
+
+          } else {
+
+            this.listOfSale = [];
+            this.originalList = [];
+
+          }
+
+          this.showSpiner = false;
+
+          this.cdr.detectChanges();
+
+        },
+
+        error: (error) => {
+
+          console.error(
+            'getAllAccount error:',
+            error
+          );
+
+          this.showSpiner = false;
+
+          this.listOfSale = [];
+          this.originalList = [];
+
+          this.cdr.detectChanges();
+
+        }
+
+      });
   }
+
+  // ===============================
+  // SEARCH
+  // ===============================
 
   applyFilter(): void {
 
-    const search = this.searchText
-      .trim()
-      .toLowerCase();
+    const text =
+      (this.searchText || '')
+        .trim()
+        .toLowerCase();
 
-    this.dataSource.filterPredicate = (data: any) => {
+    // Show all
+    if (!text) {
 
-      const matchesSearch =
-        !search ||
-        data.accountName?.toLowerCase().includes(search) ||
-        data.accountCode?.toLowerCase().includes(search) ||
-        data.email?.toLowerCase().includes(search);
+      this.listOfSale =
+        [...this.originalList];
 
-      const matchesType =
-        !this.selectedAccountType ||
-        data.accountType === this.selectedAccountType;
-
-      const matchesStatus =
-        !this.selectedStatus ||
-        data.status === this.selectedStatus;
-
-      return matchesSearch && matchesType && matchesStatus;
-    };
-
-    this.dataSource.filter = search || 'all';
-
-    if (this.dataSource.paginator) {
-      this.dataSource.paginator.firstPage();
+      return;
     }
+
+    this.listOfSale =
+      this.originalList.filter(
+        (item: any) => {
+
+          const searchableText = [
+
+            item.AccountName,
+            item.LookUpCode,
+            item.DBA,
+            item.AccountType,
+            item.EmailAddress,
+            item.BusinessNumber,
+            item.CA,
+            item.MC,
+            item.RefferedBy,
+            item.TypeofBusiness,
+            item.BusinessNumber,
+            item.ClientContact,
+            item.GaragingAddress,
+            item.GaragingCity,
+            item.GaragingState,
+            item.GaragingZip,
+            item.MailingAddress,
+            item.City,
+            item.State,
+            item.Zip,
+            item.EnteredBy,
+            item.UpdatedBy
+
+          ]
+            .filter(
+              (value: any) =>
+                value !== null &&
+                value !== undefined
+            )
+            .join(' ')
+            .toLowerCase();
+
+          return searchableText.includes(text);
+
+        }
+      );
   }
+
+  // ===============================
+  // CLEAR SEARCH
+  // ===============================
 
   clearSearch(): void {
 
@@ -135,6 +258,10 @@ export class AccountMaster {
     this.applyFilter();
 
   }
+
+  // ===============================
+  // RESET FILTERS
+  // ===============================
 
   resetFilters(): void {
 
@@ -145,25 +272,309 @@ export class AccountMaster {
     this.applyFilter();
 
   }
-  goToAccountRelatedMaster() {
-  this.router.navigate(['./accountRelatedMaster']);
-}
+
+  // ===============================
+  // DATE
+  // ===============================
+
+  fixDate(date: string): Date | null {
+
+    if (!date) {
+      return null;
+    }
+
+    const cleanDate =
+      date.replace(/:\d{3}$/, ':000');
+
+    const d = new Date(cleanDate);
+
+    return isNaN(d.getTime())
+      ? null
+      : d;
+  }
+
+  // ===============================
+  // ADD / EDIT
+  // ===============================
+
+  addEditAccount(account: any = null): void {
+
+    const dialogRef =
+      this.dialog.open(
+        AddEditAccountMaster,
+        {
+          width: '1200px',
+          maxWidth: '95vw',
+          maxHeight: '90vh',
+          data: account,
+          autoFocus: false,
+          disableClose: true
+        }
+      );
+
+    dialogRef
+      .afterClosed()
+      .subscribe(result => {
+
+        if (result) {
+          this.getAllAccount();
+        }
+
+      });
+  }
+
+  // ===============================
+  // EDIT
+  // ===============================
+
+  editAccount(
+    account: any,
+    event?: Event
+  ): void {
+
+    event?.stopPropagation();
+
+    console.log(
+      'Edit Account:',
+      account
+    );
+
+    this.addEditAccount(account);
+  }
+
+  // ===============================
+  // DELETE
+  // ===============================
+
+  deleteAccount(
+    account: any,
+    event?: Event
+  ): void {
+
+    event?.stopPropagation();
+
+    console.log(
+      'Delete Account:',
+      account
+    );
+
+    // Add your delete API here
+  }
+
+  // ===============================
+  // ACCOUNT CLICK
+  // ===============================
+
+  selectAccount(account: any): void {
+
+    console.log(
+      'Selected Account:',
+      account
+    );
+
+    if (account?.AccountID) {
+
+      localStorage.setItem(
+        'AccountID',
+        account.AccountID.toString()
+      );
+
+    }
+
+    if (account?.AccountName) {
+
+      localStorage.setItem(
+        'AccountName',
+        account.AccountName
+      );
+
+    }
+
+    this.goToAccountRelatedMaster();
+  }
+
+  // ===============================
+  // ACCOUNT RELATED MASTER
+  // ===============================
+
+  goToAccountRelatedMaster(): void {
+
+    this.router.navigate([
+      './accountRelatedMaster'
+    ]);
+
+  }
+
+  // ===============================
+  // REFRESH ACCOUNTS
+  // ===============================
+
   getAccounts(): void {
 
-    // Call your API here
+    this.getAllAccount();
+
+  }
+
+  // ===============================
+  // VIEW ACCOUNT
+  // ===============================
+
+  viewAccount(): void {
+
+    this.dialog.open(
+      AccountBaseViewData,
+      {
+        width: '800px',
+        maxWidth: '95vw',
+        maxHeight: '90vh',
+        data: {}
+      }
+    );
+
+  }
+// ===============================
+// CLIENT HOVER - SHOW
+// ===============================
+
+showClientHover(
+  account: any,
+  event: MouseEvent
+): void {
+
+  // Cancel pending hide
+  if (this.hoverHideTimer) {
+    clearTimeout(this.hoverHideTimer);
+    this.hoverHideTimer = null;
+  }
+
+  this.hoveredClient = account;
+
+  const element =
+    event.currentTarget as HTMLElement;
+
+  if (!element) {
+    return;
+  }
+
+  const rect =
+    element.getBoundingClientRect();
+
+  /*
+   * Hover card dimensions
+   */
+  const cardWidth = 520;
+  const gap = 12;
+  const screenPadding = 15;
+
+  /*
+   * Approximate card height.
+   * The actual card is also limited by viewport.
+   */
+  const cardHeight = 560;
+
+  let left = rect.left;
+  let top = rect.bottom + gap;
+
+
+  // ==========================================
+  // KEEP CARD INSIDE RIGHT SIDE OF SCREEN
+  // ==========================================
+
+  if (
+    left + cardWidth >
+    window.innerWidth - screenPadding
+  ) {
+
+    left =
+      window.innerWidth -
+      cardWidth -
+      screenPadding;
 
   }
 
 
-viewAccount(): void {
+  // ==========================================
+  // KEEP CARD INSIDE LEFT SIDE
+  // ==========================================
 
-  this.dialog.open(AccountBaseViewData, {
-    width: '800px',
-    maxWidth: '95vw',
-    maxHeight: '90vh',
-    data: {
-      // accountId: accountId
-    }
-  });
+  if (left < screenPadding) {
+
+    left = screenPadding;
+
+  }
+
+
+  // ==========================================
+  // IF NOT ENOUGH SPACE BELOW
+  // SHOW ABOVE ROW
+  // ==========================================
+
+  if (
+    top + cardHeight >
+    window.innerHeight - screenPadding
+  ) {
+
+    top =
+      rect.top -
+      cardHeight -
+      gap;
+
+  }
+
+
+  // ==========================================
+  // KEEP CARD INSIDE TOP
+  // ==========================================
+
+  if (top < screenPadding) {
+
+    top = screenPadding;
+
+  }
+
+
+  this.hoverLeft = left;
+  this.hoverTop = top;
+
+  this.cdr.detectChanges();
+}
+
+
+// ===============================
+// CLIENT HOVER - HIDE
+// ===============================
+
+// ===============================
+// CLIENT HOVER - MOUSE LEAVE
+// ===============================
+
+hideClientHover(): void {
+
+  // Do NOT close immediately.
+  // Card remains open after leaving Client Name.
+
+  if (this.hoverHideTimer) {
+
+    clearTimeout(this.hoverHideTimer);
+
+    this.hoverHideTimer = null;
+
+  }
+}
+
+
+// ===============================
+// CLIENT HOVER - KEEP OPEN
+// ===============================
+
+keepClientHover(): void {
+
+  if (this.hoverHideTimer) {
+
+    clearTimeout(this.hoverHideTimer);
+
+    this.hoverHideTimer = null;
+
+  }
 }
 }

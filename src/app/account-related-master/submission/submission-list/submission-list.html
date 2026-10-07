@@ -1,112 +1,242 @@
-<div class="card border-0 shadow-sm">
+<div class="submission-page">
 
- 
-  <div class="card-header bg-white border-0 py-3">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <div class="card border-0 shadow-sm submission-card">
 
-      <div>
-        <h5 class="mb-1 fw-semibold">Submission</h5>
-        <div class="input-group search-box">
+    <!-- HEADER -->
+    <div class="card-header bg-white border-0 py-3">
 
-  <span class="input-group-text bg-white">
-    <span class="search-icon"></span>
-  </span>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
 
-  <input
+        <div>
+          <h5 class="mb-2 fw-semibold">
+            Submission
+          </h5>
+
+          <!-- SEARCH -->
+          <div class="input-group search-box">
+
+            <span class="input-group-text bg-white">
+              <span class="search-icon"></span>
+            </span>
+<input
     type="text"
     class="form-control"
-    placeholder="Search..."
-  />
+    [(ngModel)]="searchTerm"
+    (ngModelChange)="onSearch()"
+    placeholder="Search Submission..."
+    autocomplete="off">
 
-</div>
+          </div>
+
+        </div>
+
+
+        <!-- ADD BUTTON -->
+        <button
+          type="button"
+          (click)="openAddAccountDialog($event)"
+          class="btn btn-primary d-flex align-items-center gap-2 px-3">
+
+          <i class="bi bi-plus-lg"></i>
+
+          ADD Submission
+
+        </button>
+
       </div>
 
-      <button
-        type="button" (click)="openAddAccountDialog()"
-        class="btn btn-primary d-flex align-items-center gap-2 px-3">
-        <i class="bi bi-plus-lg"></i>
-        ADD Submission
-      </button>
-
     </div>
-  </div>
 
- 
-  <div class="table-responsive custom-table-wrapper">
 
-    <table class="table table-hover align-middle mb-0 custom-table">
+    <!-- TABLE -->
+    <div class="table-responsive custom-table-wrapper">
 
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Line Name</th>
-          <th>Submission Date</th>
-          <th>Employee Assigned</th>
-          <th>Follow-Up Date</th>
-          <th >Comment section</th>
-          <th class="text-end">Enter By</th>
-        </tr>
-      </thead>
+      <table
+        class="table table-hover align-middle mb-0 custom-table">
 
-      <tbody>
+        <thead>
 
-        <tr>
-          <td>1</td>
+          <tr>
 
-          <td (click)="addSubmissionData()">
-            <div class="fw-semibold">AL</div>
-         
-          </td>
-          <td>
-           
-            <small class="text-muted">10/10/2026</small>
-          </td>
+            <th>#</th>
 
-          <td>Dany</td>
+            <th>Line Name</th>
 
-          <td>10/12/2026</td>
+            <th>Submission Date</th>
 
-          <td>
-           Any Commnet Here
-          </td>
+            <th>Follow-Up Date</th>
 
-         <td class="text-end">
-  <span
-    class="user-action"
-    [matMenuTriggerFor]="confirmMenu"
-  >
-    Prashant
-    <i class="bi bi-chevron-down ms-1"></i>
-  </span>
+            
 
-  <mat-menu #confirmMenu="matMenu">
+            <th>Carrier</th>
 
-    <button mat-menu-item >
-      <i class="bi bi-check-circle me-2"></i>
-      Confirm
+            <th>Under Carrier</th>
+
+            <th>Comment</th>
+
+            <th>Entered By</th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <!-- DATA -->
+          <tr
+           *ngFor="
+    let data of filteredSubmissionList;
+    let i = index
+  " (click)="goToSubmission(data.SubmissionID)">
+
+            <!-- # -->
+            <td>
+              {{ i + 1 }}
+            </td>
+
+
+            <!-- LINE -->
+            <td>
+
+              <div class="fw-semibold">
+
+                {{ data.LineName || '-' }}
+
+              </div>
+
+              <small
+                class="text-muted"
+                *ngIf="data.LineCode">
+
+                {{ data.LineCode }}
+
+              </small>
+
+            </td>
+
+
+            <!-- SUBMISSION DATE -->
+            <td>
+
+              <span class="date-text">
+
+                {{ data.SubmissionDate | date:'MM/dd/yyyy' }}
+
+              </span>
+
+            </td>
+
+
+            <!-- FOLLOW-UP -->
+            <td>
+
+              <span class="date-text">
+
+                {{ data.FollowUpDate | date:'MM/dd/yyyy' }}
+
+              </span>
+
+            </td>
+
+
+            <!-- COVERAGE -->
+          
+
+
+            <!-- CARRIER -->
+            <td>
+
+              <div class="fw-semibold">
+
+                {{ data.CarrierName || '-' }}
+
+              </div>
+
+            </td>
+
+
+            <!-- UNDER CARRIER -->
+            <td>
+
+              {{ data.UnderCarrierName || '-' }}
+
+            </td>
+
+
+            <!-- COMMENT -->
+            <td class="comment-cell">
+
+              <span
+                [matTooltip]="data.comment || ''">
+
+                {{ data.comment || '-' }}
+
+              </span>
+
+            </td>
+
+
+            <!-- ENTERED BY -->
+     <td (click)="$event.stopPropagation()">
+  <button
+    mat-button
+    [matMenuTriggerFor]="userMenu"
+    class="user-name-btn">
+
+    {{ data.EnteredBy || '-' }}
+
+    <mat-icon>arrow_drop_down</mat-icon>
+  </button>
+
+  <mat-menu #userMenu="matMenu" class="user-action-menu">
+
+    <button mat-menu-item (click)="openAddAccountDialog(data)">
+      <mat-icon>edit</mat-icon>
+      <span>Edit</span>
     </button>
 
-    <button mat-menu-item >
-      <i class="bi bi-x-circle me-2"></i>
-      Reject
+    <button mat-menu-item (click)="permissionData(data)">
+      <mat-icon>visibility</mat-icon>
+      <span>Confirm</span>
     </button>
 
-    <button mat-menu-item >
-      <i class="bi bi-clock me-2"></i>
-      Pending
+    <button mat-menu-item>
+      <mat-icon>delete</mat-icon>
+      <span>Delete</span>
     </button>
 
   </mat-menu>
 </td>
-        </tr>
 
-      </tbody>
+          </tr>
 
-    </table>
+
+          <!-- NO DATA -->
+          <tr
+            *ngIf="
+              !showSpiner &&
+              listOfAllFatchData.length === 0
+            ">
+
+            <td
+              colspan="9"
+              class="text-center no-data">
+
+              No submissions found.
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
 
   </div>
 
+
+  
 </div>
-
-
-

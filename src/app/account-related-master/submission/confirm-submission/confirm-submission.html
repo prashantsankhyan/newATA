@@ -1,0 +1,82 @@
+
+<div class="confirm-dialog">
+
+  <!-- Header -->
+  <div class="dialog-header">
+    <div class="header-icon">
+      <mat-icon>check_circle</mat-icon>
+    </div>
+
+    <div>
+      <h2>Confirm Submission</h2>
+      <p>Please confirm this submission.</p>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="dialog-content">
+
+    <div class="submission-info">
+      <span class="label">Submission ID</span>
+      <span class="value">
+        {{ data?.SubmissionID }}
+      </span>
+    </div>
+
+    <div class="confirmation-message">
+      <mat-icon>info</mat-icon>
+
+      <span>
+        Are you sure you want to confirm this submission?
+      </span>
+    </div>
+
+    <!-- Alert -->
+    <div
+      class="alert-message"
+      *ngIf="alertMessage"
+    >
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ alertMessage }}</span>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="dialog-actions">
+
+    <button
+      mat-stroked-button
+      type="button"
+      (click)="closeModel()"
+      [disabled]="isLoading"
+    >
+      Cancel
+    </button>
+
+    <button
+      mat-raised-button
+      color="primary"
+      type="button"
+      (click)="onSubmit()"
+      [disabled]="isLoading"
+    >
+
+      <mat-spinner
+        *ngIf="isLoading"
+        diameter="18"
+      ></mat-spinner>
+
+      <span *ngIf="!isLoading">
+        Confirm
+      </span>
+
+      <span *ngIf="isLoading">
+        Confirming...
+      </span>
+
+    </button>
+
+  </div>
+
+</div>

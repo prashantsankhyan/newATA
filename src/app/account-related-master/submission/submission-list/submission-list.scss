@@ -125,3 +125,28 @@
 .custom-table tbody tr:hover {
   background-color: #f8f9fa;
 }
+
+::ng-deep .user-action-menu {
+  background: #ffffff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18) !important;
+  padding: 5px 0 !important;
+  min-width: 150px !important;
+}
+
+::ng-deep .user-action-menu .mat-mdc-menu-item {
+  min-height: 38px !important;
+  height: 38px !important;
+  font-size: 13px !important;
+}
+
+::ng-deep .user-action-menu .mat-mdc-menu-item:hover {
+  background: #f3f4f6 !important;
+}
+
+::ng-deep .user-action-menu .mat-mdc-menu-item mat-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin-right: 10px !important;
+}

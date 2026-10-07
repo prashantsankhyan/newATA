@@ -1,6 +1,21 @@
 import { Routes } from '@angular/router';
+import { Loging } from './loging/loging';
 
 export const routes: Routes = [
+    {
+        path:'',redirectTo:'login',pathMatch:'full'
+
+    },
+    {
+       path:'login',component:Loging
+    },
+
+    {
+        path:'permission',
+      
+        loadChildren:()=>import('./permission/permission-module').then(m=>m.PermissionModule)
+    },
+
     
      {
         path:'dashboard',

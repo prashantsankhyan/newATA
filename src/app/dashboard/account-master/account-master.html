@@ -1,100 +1,845 @@
 <div class="card border-0 shadow-sm">
 
-  <!-- Header -->
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+
   <div class="card-header bg-white border-0 py-3">
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
 
-      <div>
-        <h5 class="mb-1 fw-semibold">Clinet</h5>
-         <div class="input-group" style="max-width: 350px;">
-    <span class="input-group-text bg-white">
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+  <!-- ================= TITLE + SEARCH ================= -->
+  <div>
+
+    <h5 class="mb-2 fw-semibold">
+      Client
+    </h5>
+
+    <div class="input-group search-box">
+
+      <span class="input-group-text bg-white">
         <span class="search-icon"></span>
-    </span>
+      </span>
 
-    <input
-      type="text"
-      class="form-control"
-      placeholder="Search..."
-    />
-  </div>
-      </div>
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search client..."
+        [(ngModel)]="searchText"
+        (input)="applyFilter()"
+      />
 
-      <button (click)="openAddAccountDialog()"
+      <!-- Clear Search -->
+      <button
+        *ngIf="searchText"
         type="button"
-        class="btn btn-primary d-flex align-items-center gap-2 px-3">
-        <i class="bi bi-plus-lg"></i>
-        Add New
+        class="btn btn-light border"
+        (click)="clearSearch()"
+        matTooltip="Clear search"
+      >
+        <i class="bi bi-x-lg"></i>
       </button>
 
     </div>
+
   </div>
 
-  <!-- Table -->
+
+  <!-- ================= ADD NEW ================= -->
+  <button
+    type="button"
+    class="btn btn-primary d-flex align-items-center gap-2 px-3"
+    (click)="addEditAccount(null)"
+  >
+    <i class="bi bi-plus-lg"></i>
+    Add New
+  </button>
+
+</div>
+
+
+  </div>
+
+  <!-- =====================================================
+       TABLE
+       ===================================================== -->
+
   <div class="table-responsive custom-table-wrapper">
 
-    <table class="table table-hover align-middle mb-0 custom-table">
 
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Phone</th>
-          <th>Status</th>
-          <th class="text-end">Action</th>
-        </tr>
-      </thead>
+<table class="table table-hover align-middle mb-0 custom-table">
 
-      <tbody>
+  <!-- ================= TABLE HEADER ================= -->
+  <thead>
 
-        <tr>
-          <td  (mouseenter)="viewAccount()">1</td>
+    <tr>
 
-          <td (click)="goToAccountRelatedMaster()">
-            <div class="fw-semibold">John Smith</div>
-            <small class="text-muted">Customer</small>
-          </td>
+      <th style="width: 60px;">
+        #
+      </th>
 
-          <td>john@example.com</td>
+      <th>
+        Client Name
+      </th>
 
-          <td>+1 555 123 4567</td>
+      <th>
+        Lookup Code
+      </th>
 
-        <td>
-<span
-  class="badge bg-success-subtle text-success status-badge"
-  matTooltip="- New
-- Submission
-- Marketing
-- Quoted
-- Bind Pending
-- Bound
-- Active
-- Cancelled
-- Expired
-- Declined
-- Non-Renewed
-- Unbound"
+      <th>
+        Email
+      </th>
+
+      <th>
+        Phone
+      </th>
+
+      <th>
+        Location
+      </th>
+
+      <th>
+        Status
+      </th>
+
+      <th
+        class="text-end"
+        style="width: 120px;"
+      >
+        Action
+      </th>
+
+    </tr>
+
+  </thead>
+
+
+  <!-- ================= TABLE BODY ================= -->
+  <tbody>
+
+    <!-- =================================================
+         ACCOUNT ROWS
+         ================================================= -->
+    <tr
+      *ngFor="
+        let account of listOfSale;
+        let i = index
+      "
+      class="account-row"
+    >
+
+      <!-- ================= INDEX ================= -->
+      <td 
+       
+  (mouseenter)="showClientHover(account, $event)"
+  (mouseleave)="hideClientHover()"
+ 
+  >
+        {{ i + 1 }}
+      </td>
+
+
+      <!-- =================================================
+           CLIENT NAME + HOVER TRIGGER
+           ================================================= -->
+      <td class="account-name-cell">
+
+        <div
+          class="client-hover-wrapper"
+        
+          (click)="selectAccount(account)"
+       
+        >
+
+          <div class="fw-semibold client-name">
+            {{ account.AccountName || 'N/A' }}
+          </div>
+
+          <small class="text-muted">
+            {{ account.AccountType || 'Customer' }}
+          </small>
+
+        </div>
+
+      </td>
+
+
+      <!-- ================= LOOKUP CODE ================= -->
+      <td>
+
+        <span
+          *ngIf="account.LookUpCode; else noLookup"
+          class="lookup-code"
+        >
+          {{ account.LookUpCode }}
+        </span>
+
+        <ng-template #noLookup>
+
+          <span class="text-muted">
+            -
+          </span>
+
+        </ng-template>
+
+      </td>
+
+
+      <!-- ================= EMAIL ================= -->
+      <td>
+
+        <span
+          *ngIf="account.EmailAddress; else noEmail"
+        >
+          {{ account.EmailAddress }}
+        </span>
+
+        <ng-template #noEmail>
+
+          <span class="text-muted">
+            -
+          </span>
+
+        </ng-template>
+
+      </td>
+
+
+      <!-- ================= PHONE ================= -->
+      <td>
+
+        <span
+          *ngIf="account.BusinessNumber; else noPhone"
+        >
+          {{ account.BusinessNumber }}
+        </span>
+
+        <ng-template #noPhone>
+
+          <span class="text-muted">
+            -
+          </span>
+
+        </ng-template>
+
+      </td>
+
+
+      <!-- ================= LOCATION ================= -->
+      <td>
+
+        <ng-container
+          *ngIf="
+            account.GaragingCity ||
+            account.GaragingState ||
+            account.GaragingZip;
+            else noLocation
+          "
+        >
+
+          <div class="location-text">
+
+            <!-- City -->
+            <span
+              *ngIf="account.GaragingCity"
+            >
+              {{ account.GaragingCity }}
+            </span>
+
+
+            <!-- Comma -->
+            <span
+              *ngIf="
+                account.GaragingCity &&
+                account.GaragingState
+              "
+            >
+              ,
+            </span>
+
+
+            <!-- State -->
+            <span
+              *ngIf="account.GaragingState"
+            >
+              {{ account.GaragingState }}
+            </span>
+
+
+            <!-- Dash -->
+            <span
+              *ngIf="
+                account.GaragingZip &&
+                (
+                  account.GaragingCity ||
+                  account.GaragingState
+                )
+              "
+            >
+              -
+            </span>
+
+
+            <!-- ZIP -->
+            <span
+              *ngIf="account.GaragingZip"
+            >
+              {{ account.GaragingZip }}
+            </span>
+
+          </div>
+
+        </ng-container>
+
+
+        <ng-template #noLocation>
+
+          <span class="text-muted">
+            -
+          </span>
+
+        </ng-template>
+
+      </td>
+
+
+      <!-- =================================================
+           STATUS
+           ================================================= -->
+      <td>
+
+        <span
+          class="badge bg-success-subtle text-success status-badge"
+          matTooltip="
+
+
+* New
+* Submission
+* Marketing
+* Quoted
+* Bind Pending
+* Bound
+* Active
+* Cancelled
+* Expired
+* Declined
+* Non-Renewed
+* Unbound
+  "
   matTooltipPosition="above"
   matTooltipClass="custom-tooltip"
->
-  Active
-</span>
-</td>
+  >
+  Active </span>
 
-          <td class="text-end">
-            <button class="btn btn-sm btn-light border me-1">
-              <i class="bi bi-pencil"></i>
-            </button>
+  
+      </td>
 
-            <button class="btn btn-sm btn-light border text-danger">
-              <i class="bi bi-trash"></i>
-            </button>
-          </td>
-        </tr>
 
-      </tbody>
+      <!-- =================================================
+           ACTION
+           ================================================= -->
+      <td class="text-end">
+
+        <!-- Edit -->
+        <button
+          type="button"
+          class="btn btn-sm btn-light border me-1"
+          (click)="addEditAccount(account)"
+          matTooltip="Edit"
+        >
+          <i class="bi bi-pencil"></i>
+        </button>
+
+
+        <!-- Delete -->
+        <button
+          type="button"
+          class="btn btn-sm btn-light border text-danger"
+          (click)="deleteAccount(account, $event)"
+          matTooltip="Delete"
+        >
+          <i class="bi bi-trash"></i>
+        </button>
+
+      </td>
+
+    </tr>
+
+
+    <!-- =================================================
+         NO DATA
+         ================================================= -->
+    <tr
+      *ngIf="
+        !showSpiner &&
+        listOfSale.length === 0
+      "
+    >
+
+      <td
+        colspan="8"
+        class="text-center py-5"
+      >
+
+        <div class="text-muted">
+
+          <i
+            class="bi bi-search fs-3 d-block mb-2"
+          ></i>
+
+          <div class="fw-semibold">
+            No clients found
+          </div>
+
+          <small>
+            Try changing your search.
+          </small>
+
+        </div>
+
+      </td>
+
+    </tr>
+
+
+    <!-- =================================================
+         LOADING
+         ================================================= -->
+    <tr *ngIf="showSpiner">
+
+      <td
+        colspan="8"
+        class="text-center py-5"
+      >
+
+        <div
+          class="spinner-border text-primary"
+          role="status"
+        >
+          <span class="visually-hidden">
+            Loading...
+          </span>
+        </div>
+
+        <div class="text-muted mt-2">
+          Loading clients...
+        </div>
+
+      </td>
+
+    </tr>
+
+  </tbody>
+  
 
     </table>
+
+  </div>
+
+  <!-- =====================================================
+       CLIENT HOVER CARD
+       IMPORTANT:
+       This is OUTSIDE .custom-table-wrapper
+       ===================================================== -->
+
+  <div
+    *ngIf="hoveredClient"
+    class="client-hover-card"
+    [style.left.px]="hoverLeft"
+    [style.top.px]="hoverTop"
+
+  (mouseenter)="keepClientHover()"
+  (mouseleave)="hideClientHover()"
+
+  >
+
+    <!-- ================= HOVER HEADER ================= -->
+
+    <div class="client-hover-header">
+
+  
+  <div class="client-avatar">
+
+    {{
+      (hoveredClient.AccountName || 'C')
+        .charAt(0)
+        .toUpperCase()
+    }}
+
+  </div>
+
+
+  <div class="client-header-info">
+
+    <div class="client-hover-name">
+      {{ hoveredClient.AccountName || 'N/A' }}
+    </div>
+
+    <div class="client-hover-type">
+      {{ hoveredClient.AccountType || 'Customer' }}
+    </div>
+
+  </div>
+
+
+  <span class="client-active-badge">
+
+    <span class="active-dot"></span>
+
+    Active
+
+  </span>
+  
+
+    </div>
+
+    <!-- ================= BASIC INFORMATION ================= -->
+
+    <div class="client-section">
+
+  
+  <div class="client-section-title">
+
+    <i class="bi bi-building"></i>
+
+    Basic Information
+
+  </div>
+
+
+  <div class="client-info-grid">
+
+    <div class="client-info-item">
+
+      <span>
+        Lookup Code
+      </span>
+
+      <strong>
+        {{ hoveredClient.LookUpCode || '-' }}
+      </strong>
+
+    </div>
+
+
+    <div class="client-info-item">
+
+      <span>
+        CA
+      </span>
+
+      <strong>
+        {{ hoveredClient.CA || '-' }}
+      </strong>
+
+    </div>
+
+
+    <div class="client-info-item">
+
+      <span>
+        MC
+      </span>
+
+      <strong>
+        {{ hoveredClient.MC || '-' }}
+      </strong>
+
+    </div>
+
+
+    <div class="client-info-item">
+
+      <span>
+        Business Type
+      </span>
+
+      <strong>
+        {{ hoveredClient.TypeofBusiness || '-' }}
+      </strong>
+
+    </div>
+
+  </div>
+  
+
+    </div>
+
+    <!-- ================= CONTACT INFORMATION ================= -->
+
+    <div class="client-section">
+
+  
+  <div class="client-section-title">
+
+    <i class="bi bi-person-lines-fill"></i>
+
+    Contact Information
+
+  </div>
+
+
+  <div class="client-info-grid">
+
+    <div class="client-info-item full-width">
+
+      <span>
+        Email
+      </span>
+
+      <strong class="text-break">
+        {{ hoveredClient.EmailAddress || '-' }}
+      </strong>
+
+    </div>
+
+
+    <div class="client-info-item">
+
+      <span>
+        Phone
+      </span>
+
+      <strong>
+        {{ hoveredClient.BusinessNumber || '-' }}
+      </strong>
+
+    </div>
+
+
+    <div class="client-info-item">
+
+      <span>
+        Referred By
+      </span>
+
+      <strong>
+       {{ hoveredClient.AgentDetail?.[0]?.AgentName || '-' }}
+      </strong>
+
+    </div>
+
+  </div>
+  
+
+    </div>
+
+    <!-- ================= ADDRESS ================= -->
+
+    <div class="client-section">
+
+  
+  <div class="client-section-title">
+
+    <i class="bi bi-geo-alt-fill"></i>
+
+    Address
+
+  </div>
+
+
+  <div class="client-address">
+
+    <!-- MAILING -->
+    <div>
+
+      <small>
+        Mailing
+      </small>
+
+      <strong>
+        {{ hoveredClient.MailingAddress || '-' }}
+      </strong>
+
+      <span>
+
+        {{ hoveredClient.City || '' }}
+
+        <ng-container
+          *ngIf="
+            hoveredClient.City &&
+            hoveredClient.State
+          "
+        >
+          ,
+        </ng-container>
+
+        {{ hoveredClient.State || '' }}
+
+        <ng-container
+          *ngIf="
+            hoveredClient.Zip &&
+            (
+              hoveredClient.City ||
+              hoveredClient.State
+            )
+          "
+        >
+          -
+        </ng-container>
+
+        {{ hoveredClient.Zip || '' }}
+
+      </span>
+
+    </div>
+
+
+    <!-- GARAGING -->
+    <div>
+
+      <small>
+        Garaging
+      </small>
+
+      <strong>
+        {{ hoveredClient.GaragingAddress || '-' }}
+      </strong>
+
+      <span>
+
+        {{ hoveredClient.GaragingCity || '' }}
+
+        <ng-container
+          *ngIf="
+            hoveredClient.GaragingCity &&
+            hoveredClient.GaragingState
+          "
+        >
+          ,
+        </ng-container>
+
+        {{ hoveredClient.GaragingState || '' }}
+
+        <ng-container
+          *ngIf="
+            hoveredClient.GaragingZip &&
+            (
+              hoveredClient.GaragingCity ||
+              hoveredClient.GaragingState
+            )
+          "
+        >
+          -
+        </ng-container>
+
+        {{ hoveredClient.GaragingZip || '' }}
+
+      </span>
+
+    </div>
+
+  </div>
+  
+
+    </div>
+
+    <!-- ================= POLICY INFORMATION ================= -->
+
+    <div class="client-section">
+
+  
+  <div class="client-section-title">
+
+    <i class="bi bi-file-earmark-text"></i>
+
+    Policy Information
+
+  </div>
+
+
+  <div class="client-info-grid">
+
+    <div class="client-info-item">
+
+      <span>
+        Policy Type
+      </span>
+
+      <strong>
+        {{ hoveredClient.PolicyType || '-' }}
+      </strong>
+
+    </div>
+
+
+    <div class="client-info-item">
+
+      <span>
+        Radius Type
+      </span>
+
+      <strong>
+        {{ hoveredClient.RadiusType || '-' }}
+      </strong>
+
+    </div>
+
+
+  
+
+
+    <div class="client-info-item">
+
+      <span>
+        No. of Units
+      </span>
+
+      <strong>
+        {{ hoveredClient.NoOfUnit || '-' }}
+      </strong>
+
+    </div>
+
+
+    <div class="client-info-item">
+
+      <span>
+        No. of Drivers
+      </span>
+
+      <strong>
+        {{ hoveredClient.NoOfDriver || '-' }}
+      </strong>
+
+    </div>
+
+
+   
+
+  </div>
+  
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <div class="client-hover-footer">
+
+  
+  <span>
+
+    <i class="bi bi-calendar3"></i>
+
+    Effective:
+    {{ hoveredClient.EffectiveDate
+    ? (hoveredClient.EffectiveDate | date:'MM/dd/yyyy')
+    : '-' }}
+
+  </span>
+
+
+  <span class="hover-action">
+
+    Click to open
+
+    <i class="bi bi-arrow-right"></i>
+
+  </span>
+
+
+    </div>
 
   </div>
 

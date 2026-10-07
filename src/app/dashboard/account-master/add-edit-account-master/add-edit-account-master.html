@@ -1,406 +1,688 @@
-<div class="card border-0  mb-3">
 
+<form
+  [formGroup]="accountForm"
+  (ngSubmit)="onSubmit()"
+  novalidate
+>
 
+  <div class="card border-0 mb-3">
 
-  <div class="card-body">
+    <div class="card-body">
 
-    <div class="row g-2">
+      <div class="row g-2">
 
-      <!-- Lookup Code -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="lookupCode"
-            placeholder="Lookup Code">
-          <label for="lookupCode">Lookup Code</label>
+        <!-- =====================================================
+             BASIC ACCOUNT
+        ====================================================== -->
+
+        <!-- Lookup Code -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="lookupCode"
+              formControlName="LookUpCode"
+              placeholder="Lookup Code"
+             (blur)="loadDOTData()"
+            />
+            <label for="lookupCode">Lookup Code</label>
+          </div>
         </div>
+
+
+        <!-- Account Name -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+
+            <input
+              type="text"
+              class="form-control"
+              id="accountName"
+              formControlName="AccountName"
+              placeholder="Account Name"
+              [class.is-invalid]="
+                submit &&
+                accountForm.get('AccountName')?.invalid
+              "
+            />
+
+            <label for="accountName">
+              Account Name <span class="text-danger">*</span>
+            </label>
+
+            <div
+              class="invalid-feedback"
+              *ngIf="
+                submit &&
+                accountForm.get('AccountName')?.hasError('required')
+              "
+            >
+              Account Name is required.
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- DBA -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="dba"
+              formControlName="DBA"
+              placeholder="DBA"
+            />
+            <label for="dba">DBA</label>
+          </div>
+        </div>
+
+
+        <!-- Account Type -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="accountType"
+              formControlName="AccountType"
+              placeholder="Account Type"
+            />
+            <label for="accountType">Account Type</label>
+          </div>
+        </div>
+
+
+        <!-- CA -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="caNumber"
+              formControlName="CA"
+              placeholder="CA#"
+            />
+            <label for="caNumber">CA#</label>
+          </div>
+        </div>
+
+
+        <!-- MC -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="mcNumber"
+              formControlName="MC"
+              placeholder="MC#"
+            />
+            <label for="mcNumber">MC#</label>
+          </div>
+        </div>
+
+
+        <!-- Referred By -->
+       <div class="col-xl-3 col-lg-4 col-md-6">
+  <div class="form-floating">
+
+    <select
+      class="form-select"
+      id="referredBy"
+      formControlName="RefferedBy"
+      [ngClass]="{
+        'is-invalid': submit && f['RefferedBy'].errors
+      }"
+    >
+
+      <option value="">
+        Select Referred By
+      </option>
+
+      <option
+        *ngFor="let a of listOfAgent"
+        [value]="a.AgentID"
+      >
+        {{ a.AgentName }}
+        - ({{ a.AgencyName }})
+        - {{ a.AgentCode }}
+      </option>
+
+    </select>
+
+    <label for="referredBy">
+      Referred By
+    </label>
+
+  </div>
+</div>
+
+
+        <!-- Type Of Business -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="businessType"
+              formControlName="TypeofBusiness"
+              placeholder="Type Of Business"
+            />
+            <label for="businessType">Type Of Business</label>
+          </div>
+        </div>
+
+
+        <!-- Business Number -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="businessNumber"
+              formControlName="BusinessNumber"
+              placeholder="Business Number"
+            />
+            <label for="businessNumber">Business Number</label>
+          </div>
+        </div>
+
+
+        <!-- Email -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              formControlName="EmailAddress"
+              placeholder="Email Address"
+            />
+            <label for="email">Email Address</label>
+          </div>
+        </div>
+
+
+        <!-- Year In Business -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="yearBusiness"
+              formControlName="YearInBusiness"
+              placeholder="Year In Business"
+            />
+            <label for="yearBusiness">Year In Business</label>
+          </div>
+        </div>
+
+
+        <!-- Type Of Operation -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="operationType"
+              formControlName="TypeofOperation"
+              placeholder="Type Of Operation"
+            />
+            <label for="operationType">Type Of Operation</label>
+          </div>
+        </div>
+
+
+        <!-- =====================================================
+             MAILING ADDRESS
+        ====================================================== -->
+
+        <!-- Mailing Address -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="mailingAddress"
+              formControlName="MailingAddress"
+              placeholder="Mailing Address"
+            />
+            <label for="mailingAddress">Mailing Address</label>
+          </div>
+        </div>
+
+
+        <!-- City -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="city"
+              formControlName="City"
+              placeholder="City"
+            />
+            <label for="city">City</label>
+          </div>
+        </div>
+
+
+        <!-- State -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="state"
+              formControlName="State"
+              placeholder="State"
+            />
+            <label for="state">State</label>
+          </div>
+        </div>
+
+
+        <!-- Zip -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="zip"
+              formControlName="Zip"
+              placeholder="Zip"
+            />
+            <label for="zip">Zip</label>
+          </div>
+        </div>
+
+
+        <!-- =====================================================
+             GARAGING ADDRESS
+        ====================================================== -->
+
+        <!-- Garaging Address -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="garagingAddress"
+              formControlName="GaragingAddress"
+              placeholder="Garaging Address"
+            />
+            <label for="garagingAddress">
+              Garaging Address
+            </label>
+          </div>
+        </div>
+
+
+        <!-- Garaging City -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="garagingCity"
+              formControlName="GaragingCity"
+              placeholder="Garaging City"
+            />
+            <label for="garagingCity">Garaging City</label>
+          </div>
+        </div>
+
+
+        <!-- Garaging State -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="garagingState"
+              formControlName="GaragingState"
+              placeholder="Garaging State"
+            />
+            <label for="garagingState">Garaging State</label>
+          </div>
+        </div>
+
+
+        <!-- Garaging Zip -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="garagingZip"
+              formControlName="GaragingZip"
+              placeholder="Garaging Zip"
+            />
+            <label for="garagingZip">Garaging Zip</label>
+          </div>
+        </div>
+
+
+        <!-- =====================================================
+             POLICY
+        ====================================================== -->
+
+        <!-- Effective Date -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+
+            <input
+              type="text"
+              class="form-control"
+              id="effectiveDate"
+              formControlName="EffectiveDate"
+              placeholder="MM-DD-YYYY"
+              [class.is-invalid]="
+                submit &&
+                accountForm.get('EffectiveDate')?.invalid
+              "
+            />
+
+            <label for="effectiveDate">
+              Effective Date <span class="text-danger">*</span>
+            </label>
+
+            <div
+              class="invalid-feedback"
+              *ngIf="
+                submit &&
+                accountForm.get('EffectiveDate')?.hasError('required')
+              "
+            >
+              Effective Date is required.
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- Radius Type -->
+      <div class="col-xl-3 col-lg-4 col-md-6">
+  <div class="form-floating">
+
+    <select
+      class="form-select"
+      id="radiusType"
+      formControlName="RadiusType">
+
+      <option value="" disabled>
+        Select Radius Type
+      </option>
+
+      <option value="11 Western">
+        11 Western
+      </option>
+
+      <option value="11 Western+TX">
+        11 Western+TX
+      </option>
+
+      <option value="48 States">
+        48 States
+      </option>
+
+      <option value="500 Miles">
+        500 Miles
+      </option>
+
+      <option value="1000 Miles">
+        1000 Miles
+      </option>
+
+      <option value="CA">
+        CA
+      </option>
+
+      <option value="Other">
+        Other
+      </option>
+
+    </select>
+
+    <label for="radiusType">
+      Radius Type
+    </label>
+
+  </div>
+</div>
+
+
+        <!-- Radius -->
+        <!-- <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="number"
+              class="form-control"
+              id="radius"
+              formControlName="Radis"
+              placeholder="Radius"
+            />
+            <label for="radius">Radius</label>
+          </div>
+        </div> -->
+
+
+        <!-- No Of Unit -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="number"
+              class="form-control"
+              id="units"
+              formControlName="NoOfUnit"
+              placeholder="No Of Unit"
+            />
+            <label for="units">No Of Unit</label>
+          </div>
+        </div>
+
+
+        <!-- No Of Driver -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+            <input
+              type="number"
+              class="form-control"
+              id="drivers"
+              formControlName="NoOfDriver"
+              placeholder="No Of Driver"
+            />
+            <label for="drivers">No Of Driver</label>
+          </div>
+        </div>
+
+
+        <!-- Policy Type -->
+     <div class="col-xl-3 col-lg-4 col-md-6">
+  <div class="form-floating">
+    <select
+      class="form-select"
+      id="policyType"
+      formControlName="PolicyType"
+    >
+      <option value="" disabled>
+        Select Policy Type
+      </option>
+
+      <option value="Package">Package</option>
+      <option value="AL">AL - Auto Liability</option>
+      <option value="PD">PD</option>
+      <option value="MTC">MTC - Motor Truck Cargo</option>
+      <option value="General Liability">
+        General Liability
+      </option>
+      <option value="Contingent Auto Liability">
+        Contingent Auto Liability
+      </option>
+      <option value="Contingent Motor Truck Cargo">
+        Contingent Motor Truck Cargo
+      </option>
+      <option value="Non-Trucking Liability">
+        Non-Trucking Liability
+      </option>
+      <option value="Excess Liability">
+        Excess Liability
+      </option>
+      <option value="Umbrella Liability">
+        Umbrella Liability
+      </option>
+      <option value="Contingent Excess Liability">
+        Contingent Excess Liability
+      </option>
+      <option value="Occupational Accidental">
+        Occupational Accidental
+      </option>
+      <option value="Worker Compensation">
+        Worker Compensation
+      </option>
+    </select>
+
+    <label for="policyType">Policy Type</label>
+  </div>
+</div>
+
+
+        <!-- Tax ID / SSN -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+
+            <input
+              type="text"
+              class="form-control"
+              id="taxId"
+              formControlName="TaxID"
+              placeholder="Tax ID / SSN#"
+            />
+
+            <label for="taxId">
+              Tax ID / SSN#
+            </label>
+
+          </div>
+        </div>
+
+
+        <!-- Client Contact -->
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+
+            <textarea
+              class="form-control"
+              id="clientContact"
+              formControlName="ClientContact"
+              placeholder="Client Contact"
+              style="height: 100px;"
+            ></textarea>
+
+            <label for="clientContact">
+              Client Contact
+            </label>
+
+          </div>
+        </div>
+
       </div>
 
 
-      <!-- Account Name -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="accountName"
-            placeholder="Account Name">
-          <label for="accountName">Account Name</label>
-        </div>
-      </div>
+      <!-- =====================================================
+           ACTIONS
+      ====================================================== -->
 
-
-      <!-- DBA -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="dba"
-            placeholder="DBA">
-          <label for="dba">DBA</label>
-        </div>
-      </div>
-
-
-      <!-- Account Type -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="accountType"
-            placeholder="Account Type">
-          <label for="accountType">Account Type</label>
-        </div>
-      </div>
-
-
-      <!-- CA# -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="caNumber"
-            placeholder="CA#">
-          <label for="caNumber">CA#</label>
-        </div>
-      </div>
-
-
-      <!-- MC# -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="mcNumber"
-            placeholder="MC#">
-          <label for="mcNumber">MC#</label>
-        </div>
-      </div>
-
-
-      <!-- Referred By -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="referredBy"
-            placeholder="Referred By">
-          <label for="referredBy">Referred By</label>
-        </div>
-      </div>
-
-
-      <!-- Type Of Business -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="businessType"
-            placeholder="Type Of Business">
-          <label for="businessType">Type Of Business</label>
-        </div>
-      </div>
-
-
-      <!-- Business Number -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="businessNumber"
-            placeholder="Business Number">
-          <label for="businessNumber">Business Number</label>
-        </div>
-      </div>
-
-
-      <!-- Email -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="email"
-            class="form-control"
-            id="email"
-            placeholder="Email Address">
-          <label for="email">Email Address</label>
-        </div>
-      </div>
-
-
-      <!-- Fax -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="fax"
-            placeholder="Fax Number">
-          <label for="fax">Fax Number</label>
-        </div>
-      </div>
-
-
-      <!-- Year In Business -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="yearBusiness"
-            placeholder="Year In Business">
-          <label for="yearBusiness">Year In Business</label>
-        </div>
-      </div>
-
-
-      <!-- Type Of Operation -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="operationType"
-            placeholder="Type Of Operation">
-          <label for="operationType">Type Of Operation</label>
-        </div>
-      </div>
-
-
-      <!-- Mailing Address -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="mailingAddress"
-            placeholder="Mailing Address">
-          <label for="mailingAddress">Mailing Address</label>
-        </div>
-      </div>
-
-
-      <!-- City -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="city"
-            placeholder="City">
-          <label for="city">City</label>
-        </div>
-      </div>
-
-
-      <!-- State -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="state"
-            placeholder="State">
-          <label for="state">State</label>
-        </div>
-      </div>
-
-
-      <!-- Zip -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="zip"
-            placeholder="Zip">
-          <label for="zip">Zip</label>
-        </div>
-      </div>
-
-
-      <!-- Garaging Address -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="garagingAddress"
-            placeholder="Garaging Address">
-          <label for="garagingAddress">Garaging Address</label>
-        </div>
-      </div>
-
-
-      <!-- Garaging City -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="garagingCity"
-            placeholder="Garaging City">
-          <label for="garagingCity">Garaging City</label>
-        </div>
-      </div>
-
-
-      <!-- Garaging State -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="garagingState"
-            placeholder="Garaging State">
-          <label for="garagingState">Garaging State</label>
-        </div>
-      </div>
-
-
-      <!-- Garaging Zip -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="garagingZip"
-            placeholder="Garaging Zip">
-          <label for="garagingZip">Garaging Zip</label>
-        </div>
-      </div>
-
-
-      <!-- Effective Date -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="effectiveDate"
-            placeholder="Effective Date">
-          <label for="effectiveDate">Effective Date</label>
-        </div>
-      </div>
-
-
-      <!-- Radius Type -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="radiusType"
-            placeholder="Radius Type">
-          <label for="radiusType">Radius Type</label>
-        </div>
-      </div>
-
-
-      <!-- Radius -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="radius"
-            placeholder="Radius">
-          <label for="radius">Radius</label>
-        </div>
-      </div>
-
-
-      <!-- No Of Unit -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="units"
-            placeholder="No Of Unit">
-          <label for="units">No Of Unit</label>
-        </div>
-      </div>
-
-
-      <!-- No Of Driver -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="drivers"
-            placeholder="No Of Driver">
-          <label for="drivers">No Of Driver</label>
-        </div>
-      </div>
-
-
-      <!-- Policy Type -->
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="policyType"
-            placeholder="Policy Type">
-          <label for="policyType">Policy Type</label>
-        </div>
-      </div>
-
-      <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="form-floating">
-          <textarea
-      class="form-control"
-      id="remarks"
-      placeholder="Remarks"
-      style="height: 100px;"></textarea>
-       <label for="policyType">Client Contact</label>
-        </div>
-      </div>
-
-      
-
-
-      
-
-    </div>
-    
-<div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+     <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
 
   <!-- Cancel -->
   <button
     type="button"
-    class="btn btn-light border px-4"(click)="closeDialog()"
-   >
-
+    class="btn btn-light border px-4"
+    (click)="closeModel()"
+    [disabled]="isLoading"
+  >
     <i class="bi bi-x-lg me-2"></i>
     CANCEL
-
   </button>
 
-
-  <!-- Save -->
+  <!-- Save / Update -->
   <button
-    type="button"
+    type="submit"
     class="btn btn-primary px-4"
-   >
+    [disabled]="isLoading"
+  >
 
-    <i class="bi bi-check-lg me-2"></i>
-    ADD ACCOUNT
+    <span
+      *ngIf="isLoading"
+      class="spinner-border spinner-border-sm me-2"
+    ></span>
+
+    <i
+      *ngIf="!isLoading"
+      class="bi bi-check-lg me-2"
+    ></i>
+
+    {{ AccountID > 0 ? 'UPDATE ACCOUNT' : 'ADD ACCOUNT' }}
 
   </button>
 
 </div>
-  </div>
-<!-- FORM ACTIONS -->
 
-</div>
+    </div>
+
+  </div>
+
+</form>
+
+<!-- 
+### One more important change in your TypeScript
+
+Your current form has this:
+
+```ts
+BusinessNumber: [''],
+```
+
+only once in the version I gave you above. Make sure you don't accidentally define it twice.
+
+Also, your old HTML had **Fax**, but your database columns you provided do **not** contain a Fax column, so I removed it.
+
+Your database fields are now mapped like this:
+
+| Database          | Angular `formControlName` |
+| ----------------- | ------------------------- |
+| `AccountID`       | `AccountID`               |
+| `LookUpCode`      | `LookUpCode`              |
+| `AccountName`     | `AccountName`             |
+| `DBA`             | `DBA`                     |
+| `AccountType`     | `AccountType`             |
+| `CA`              | `CA`                      |
+| `MC`              | `MC`                      |
+| `RefferedBy`      | `RefferedBy`              |
+| `TypeofBusiness`  | `TypeofBusiness`          |
+| `BusinessNumber`  | `BusinessNumber`          |
+| `EmailAddress`    | `EmailAddress`            |
+| `YearInBusiness`  | `YearInBusiness`          |
+| `TypeofOperation` | `TypeofOperation`         |
+| `MailingAddress`  | `MailingAddress`          |
+| `City`            | `City`                    |
+| `State`           | `State`                   |
+| `Zip`             | `Zip`                     |
+| `GaragingAddress` | `GaragingAddress`         |
+| `GaragingCity`    | `GaragingCity`            |
+| `GaragingState`   | `GaragingState`           |
+| `GaragingZip`     | `GaragingZip`             |
+| `EffectiveDate`   | `EffectiveDate`           |
+| `RadiusType`      | `RadiusType`              |
+| `Radis`           | `Radis`                   |
+| `NoOfUnit`        | `NoOfUnit`                |
+| `NoOfDriver`      | `NoOfDriver`              |
+| `PolicyType`      | `PolicyType`              |
+| `TaxID`           | `TaxID`                   |
+| `ClientContact`   | `ClientContact`           |
+
+This will now work with the `createForm()`, `getDataByAccountId()` and `onSubmit()` code from above. -->

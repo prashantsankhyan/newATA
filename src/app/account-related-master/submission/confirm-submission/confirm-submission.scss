@@ -1,0 +1,180 @@
+
+.confirm-dialog {
+  width: 100%;
+  max-width: 430px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.header-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f5e9;
+  color: #2e7d32;
+  flex-shrink: 0;
+
+  mat-icon {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+  }
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+}
+
+.dialog-header p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #777;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.dialog-content {
+  padding: 18px;
+}
+
+.submission-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: #f7f8fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.submission-info .label {
+  font-size: 13px;
+  color: #666;
+}
+
+.submission-info .value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* =========================
+   CONFIRMATION MESSAGE
+========================= */
+
+.confirmation-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: #f1f7ff;
+  color: #333;
+  font-size: 13px;
+  line-height: 1.4;
+
+  mat-icon {
+    width: 19px;
+    height: 19px;
+    font-size: 19px;
+    color: #1976d2;
+    flex-shrink: 0;
+  }
+}
+
+/* =========================
+   ALERT
+========================= */
+
+.alert-message {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 9px 11px;
+  border-radius: 7px;
+  background: #fff3f3;
+  border: 1px solid #ffcdd2;
+  color: #c62828;
+  font-size: 12px;
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid #eee;
+}
+
+.dialog-actions button {
+  min-width: 85px;
+  height: 36px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.dialog-actions button[color='primary'] {
+  min-width: 105px;
+}
+
+/* Spinner */
+
+.dialog-actions mat-spinner {
+  display: inline-block;
+  margin-right: 6px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .confirm-dialog {
+    max-width: 100%;
+  }
+
+  .dialog-header,
+  .dialog-content {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .dialog-actions {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}

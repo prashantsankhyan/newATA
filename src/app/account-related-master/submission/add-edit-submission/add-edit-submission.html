@@ -1,222 +1,251 @@
-<div class="card border-0 shadow-sm endorsement-card">
+<form [formGroup]="addEditPolicyForm" (ngSubmit)="onSubmit()">
 
-  <!-- =====================================================
-       HEADER
-  ====================================================== -->
-  <div class="card-header bg-white border-bottom py-3">
+  <div class="card border-0 shadow-sm endorsement-card">
 
-    <div class="d-flex justify-content-between align-items-center">
+    <!-- HEADER -->
+    <div class="card-header bg-white border-bottom py-3">
 
-      <div>
-        <h5 class="mb-1 fw-semibold">
-          Add Submission & Market
-        </h5>
+      <div class="d-flex justify-content-between align-items-center">
 
-        <!-- <small class="text-muted">
-          Select the policy and enter endorsement details
-        </small> -->
+        <div>
+          <h5 class="mb-1 fw-semibold">
+            Add Submission & Market
+          </h5>
+        </div>
+
+        <span class="badge bg-success-subtle text-success px-3 py-2">
+          Submission
+        </span>
+
       </div>
-
-      <span class="badge bg-success-subtle text-success px-3 py-2">
-         
-      </span>
 
     </div>
 
-  </div>
+
+    <!-- FORM BODY -->
+    <div class="card-body endorsement-form">
+
+      <div class="row g-3">
+
+        <!-- SELECT LINE -->
+        <div class="col-md-6">
+
+          <label class="form-label fw-semibold">
+            Select Line
+            <span class="text-danger">*</span>
+          </label>
+
+          <select
+            class="form-select"
+            formControlName="LineID">
+
+            <option [ngValue]="null">
+              Select Line
+            </option>
+
+            <option
+              *ngFor="let line of listOFLineName"
+              [ngValue]="line.ID">
+
+              {{ line.LineName }}
+
+            </option>
+
+          </select>
+
+        </div>
 
 
-  <!-- =====================================================
-       FORM BODY
-  ====================================================== -->
-  <div class="card-body endorsement-form">
+<!-- SUBMISSION DATE -->
+<div class="col-md-3">
 
-    <div class="row g-3">
-
-      <!-- =================================================
-           SELECT POLICY
-      ================================================== -->
-      <div class="col-md-6">
-
-        <label class="form-label fw-semibold">
-          Select Line
-          <span class="text-danger">*</span>
-        </label>
-
-        <select class="form-select">
-
-          <option value="">
-            Select Policy
-          </option>
-
-          <option value="1">
-            AL-10001
-          </option>
-
-          <option value="2">
-            PD-10002
-          </option>
-
-          <option value="3">
-            MTC-10003
-          </option>
-
-        </select>
-
-      </div>
-
-
-      <!-- =================================================
-           EFFECTIVE DATE
-      ================================================== -->
-      <div class="col-md-3">
-
-        <label class="form-label fw-semibold">
-          Submission Date
-          <span class="text-danger">*</span>
-        </label>
-
-        <input
-          type="date"
-          class="form-control">
-
-      </div>
-
-
-      <!-- =================================================
-           EXPIRATION DATE
-      ================================================== -->
-      <div class="col-md-3">
-
-        <label class="form-label fw-semibold">
-         	Follow-Up Date
-          <span class="text-danger">*</span>
-        </label>
-
-        <input
-          type="date"
-          class="form-control">
-
-      </div>
-
-
-      <!-- =================================================
-           CARRIER
-      ================================================== -->
-      <div class="col-md-6">
-
-       <label class="form-label fw-semibold">
-        Coverage Type
-          <span class="text-danger">*</span>
-        </label>
-
-        <input
-          type="text"
-          class="form-control">
-
-      </div>
-
-
-      <!-- =================================================
-           SUB CARRIER
-      ================================================== -->
-      <div class="col-md-6">
-
-      <label class="form-label fw-semibold">
-      
-         	Employee Assigned
-          <span class="text-danger">*</span>
-        </label>
-
-        <input
-          type="text"
-          class="form-control">
-
-      </div>
-    
-
-       <div class="col-md-6">
-
-      <label class="form-label fw-semibold">
-      
-         	Carrier
-          <span class="text-danger">*</span>
-        </label>
-
-        <input
-          type="text"
-          class="form-control">
-
-      </div>
-       <div class="col-md-6">
-
-      <label class="form-label fw-semibold">
-      
-         	Under Carrier
-          <span class="text-danger">*</span>
-        </label>
-
-        <input
-          type="text"
-          class="form-control">
-
-      </div>
-
-
-      <!-- =================================================
-           STATE
-      ================================================== -->
-     <div class="col-md-12">
   <label class="form-label fw-semibold">
-    Comment Section
+    Submission Date
     <span class="text-danger">*</span>
   </label>
 
-  <textarea
-  class="form-control"
-  rows="4"
-  
-  placeholder="Enter your comments..."
-></textarea>
+  <input
+    type="text"
+    class="form-control"
+    formControlName="SubmissionDate"
+    placeholder="MM/DD/YYYY"
+    maxlength="10"
+    autocomplete="off"
+    inputmode="numeric"
+    (blur)="formatDateOnBlur('SubmissionDate')">
+
 </div>
+
+
+<!-- FOLLOW UP DATE -->
+<div class="col-md-3">
+
+  <label class="form-label fw-semibold">
+    Follow-Up Date
+    <span class="text-danger">*</span>
+  </label>
+
+  <input
+    type="text"
+    class="form-control"
+    formControlName="FollowUpDate"
+    placeholder="MM/DD/YYYY"
+    maxlength="10"
+    autocomplete="off"
+    inputmode="numeric"
+    (blur)="formatDateOnBlur('FollowUpDate')">
+
+</div>
+
+
+        <!-- COVERAGE TYPE -->
+        <div class="col-md-6">
+
+          <label class="form-label fw-semibold">
+            Coverage Type
+            <span class="text-danger">*</span>
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            formControlName="CoverageType"
+            placeholder="Enter coverage type">
+
+        </div>
+
+
+        <!-- EMPLOYEE ASSIGNED -->
+        <div class="col-md-6">
+
+          <label class="form-label fw-semibold">
+            Employee Assigned
+            <span class="text-danger">*</span>
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+             [value]="LoginUserName"
+  readonly
+            placeholder="Enter employee name">
+
+        </div>
+
+
+        <!-- CARRIER -->
+        <div class="col-md-6">
+
+          <label class="form-label fw-semibold">
+            Carrier
+            <span class="text-danger">*</span>
+          </label>
+
+          <select
+            class="form-select"
+            formControlName="CarrierID"
+            (change)="getListOfSuCarrierb()">
+
+            <option [ngValue]="null">
+              Select Carrier
+            </option>
+
+            <option
+              *ngFor="let carrier of listOfCarrier"
+              [ngValue]="carrier.ID">
+
+              {{ carrier.CarrierName }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- UNDER CARRIER -->
+      <div class="col-md-6">
+
+  <label class="form-label fw-semibold">
+    Under Carrier
+    <span class="text-danger">*</span>
+  </label>
+
+  <select
+    class="form-select"
+    formControlName="UnderCarrier">
+
+    <option [ngValue]="null">
+      Select Under Carrier
+    </option>
+
+    <option
+      *ngFor="let subCarrier of listOfSubCarrier"
+      [ngValue]="subCarrier.ID">
+
+      {{ subCarrier.Address }}
+
+    </option>
+
+  </select>
+
+</div>
+
+
+        <!-- COMMENT -->
+        <div class="col-md-12">
+
+          <label class="form-label fw-semibold">
+            Comment Section
+          </label>
+
+          <textarea
+            class="form-control"
+            rows="4"
+            formControlName="comment"
+            placeholder="Enter your comments...">
+          </textarea>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="card-footer bg-white border-top py-3">
+
+      <div class="d-flex justify-content-end gap-2">
+
+        <!-- CANCEL -->
+        <button
+          type="button"
+          class="btn btn-light border px-4"
+          >
+
+          Cancel
+
+        </button>
+
+
+        <!-- CONTINUE -->
+        <button
+          type="submit"
+          class="btn btn-primary px-4">
+
+          Continue
+
+          <span class="ms-1">
+            →
+          </span>
+
+        </button>
+
+      </div>
 
     </div>
 
   </div>
 
-
-  <!-- =====================================================
-       FOOTER / BUTTONS
-  ====================================================== -->
-  <div class="card-footer bg-white border-top py-3">
-
-    <div class="d-flex justify-content-end gap-2">
-
-      <!-- Cancel -->
-      <button
-        type="button"
-        class="btn btn-light border px-4">
-
-        Cancel
-
-      </button>
-
-
-      <!-- Continue -->
-      <button
-        type="submit"
-        class="btn btn-primary px-4">
-
-        Continue
-
-        <span class="ms-1">
-          →
-        </span>
-
-      </button>
-
-    </div>
-
-  </div>
-
-</div>
+</form>

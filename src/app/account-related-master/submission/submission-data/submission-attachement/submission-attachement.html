@@ -30,7 +30,7 @@
 
         <button
           type="button"
-          (click)="openAddAccountDialog()"
+          (click)="addSubmissionData()"
           class="btn btn-primary btn-sm d-flex align-items-center gap-1">
 
           <i class="bi bi-plus-lg"></i>
@@ -45,97 +45,45 @@
 
 
   <!-- Compact File List -->
-  <div class="card-body p-2">
+ <div class="card-body p-2">
 
-    <div class="file-grid">
+ <div class="file-grid">
 
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>Applications</span>
-      </label>
+    <label
+      class="file-item"
+      *ngFor="let selection of fileSelections"
+    >
 
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>Units List</span>
-      </label>
+      <input
+        type="checkbox"
+        [checked]="selectedSelections.includes(selection)"
+        (change)="onSelectionChange($event, selection)"
+      >
 
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>Drivers List</span>
-      </label>
+      <span class="check-box"></span>
 
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>Owner License</span>
-      </label>
+      <span>{{ selection }}</span>
 
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>Owner MVR</span>
-      </label>
-
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>Driver Licenses</span>
-      </label>
-
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>MVRs</span>
-      </label>
-
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>IFTA</span>
-      </label>
-
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>Loss Runs</span>
-      </label>
-
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>Account Summary</span>
-      </label>
-
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>Accident Reports</span>
-      </label>
-
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>Business Search</span>
-      </label>
-
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>Carrier Software</span>
-      </label>
-
-      <label class="file-item">
-        <input type="checkbox">
-        <span class="check-box"></span>
-        <span>CAB Reports</span>
-      </label>
-
-    </div>
+    </label>
 
   </div>
+<div class="selection-header">
+  <div>
+    <h3>File Selections</h3>
+    <small>Select documents required for this submission</small>
+  </div>
+
+  <button
+    type="button"
+    class="save-selection-btn"
+    (click)="submitSelections()"
+  >
+    <mat-icon>save</mat-icon>
+    Save Selections
+  </button>
+</div>
+
+</div>
 
 </div>
 
@@ -146,44 +94,235 @@
  
   <div class="table-responsive custom-table-wrapper">
 
-    <table class="table table-hover align-middle mb-0 custom-table">
+   <div class="table-responsive custom-table-wrapper">
 
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>File  Name</th>
-          <th>Description</th>
-          <th>Enter Date</th>
-          <th>Enter By</th>
-          
-        </tr>
-      </thead>
+      <table
+        class="table table-hover align-middle mb-0 custom-table"
+      >
 
-      <tbody>
+        <thead>
 
-        <tr>
-          <td>1</td>
+          <tr>
 
-          <td (click)="addSubmissionData()">
-            <div class="fw-semibold"> FIle Data</div>
-         
-          </td>
-          <td>
-           
-            <small class="text-muted"> Document Imporest</small>
-          </td>
+            <th width="55">
+              #
+            </th>
 
-          <td>10/12/2026</td>
+            <th>
+              File Name
+            </th>
 
-          <td>Prashant</td>
+            <th>
+              Description
+            </th>
 
-         
-        
-        </tr>
+            <th>
+              Enter Date
+            </th>
 
-      </tbody>
+            <th>
+              Enter By
+            </th>
 
-    </table>
+            <th>
+              Size
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+
+          <!-- LOADING -->
+          <tr *ngIf="showSpiner">
+
+            <td
+              colspan="6"
+              class="text-center py-4"
+            >
+
+              <div
+                class="spinner-border spinner-border-sm text-primary"
+              ></div>
+
+              <span class="ms-2">
+                Loading files...
+              </span>
+
+            </td>
+
+          </tr>
+
+
+          <!-- DATA -->
+          <tr
+            *ngFor="
+              let file of filteredAttachments;
+              let i = index
+            "
+            (click)="onRowClick(file)"
+            class="file-row"
+          >
+
+            <!-- NUMBER -->
+            <td>
+
+              <span class="row-number">
+                {{ i + 1 }}
+              </span>
+
+            </td>
+
+
+            <!-- FILE NAME -->
+            <td>
+
+              <div
+                class="d-flex align-items-center gap-2"
+              >
+
+                <div class="file-type-icon">
+
+                  <i
+                    class="bi"
+                    [ngClass]="
+                      getFileIcon(file.FileName)
+                    "
+                  ></i>
+
+                </div>
+
+
+                <div class="file-name-wrapper">
+
+                  <div class="fw-semibold file-name">
+
+                    {{ file.FileName }}
+
+                  </div>
+
+                  <small
+                    class="text-muted"
+                  >
+
+                    {{ file.FileType }}
+
+                  </small>
+
+                </div>
+
+              </div>
+
+            </td>
+
+
+            <!-- DESCRIPTION -->
+            <td>
+
+              <span
+                class="description-text"
+                [title]="file.Description"
+              >
+
+                {{ file.Description || '-' }}
+
+              </span>
+
+            </td>
+
+
+            <!-- DATE -->
+            <td>
+
+              <span class="date-text">
+
+                {{ formatDate(file.EnteredDate) }}
+
+              </span>
+
+            </td>
+
+
+            <!-- ENTERED BY -->
+            <td>
+
+              <div
+                class="d-flex align-items-center gap-2"
+              >
+
+                <span class="user-icon">
+
+                  <i class="bi bi-person"></i>
+
+                </span>
+
+                <span>
+
+                  {{ file.EnteredBy || '-' }}
+
+                </span>
+
+              </div>
+
+            </td>
+
+
+            <!-- SIZE -->
+            <td>
+
+              <span class="file-size">
+
+                {{ formatFileSize(file.FileSizeInBytes) }}
+
+              </span>
+
+            </td>
+
+          </tr>
+
+
+          <!-- NO DATA -->
+          <tr
+            *ngIf="
+              !showSpiner &&
+              filteredAttachments.length === 0
+            "
+          >
+
+            <td
+              colspan="6"
+              class="text-center py-5"
+            >
+
+              <div class="empty-state">
+
+                <i
+                  class="bi bi-folder-x"
+                ></i>
+
+                <div class="mt-2 fw-semibold">
+                  No files found
+                </div>
+
+                <small class="text-muted">
+                  Upload a file to see it here.
+                </small>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+
+        </tbody>
+
+      </table>
+
+    </div>
 
   </div>
 

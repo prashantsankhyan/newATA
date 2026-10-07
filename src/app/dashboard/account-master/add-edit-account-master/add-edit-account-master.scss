@@ -1,0 +1,34 @@
+::ng-deep .success-snackbar {
+  --mdc-snackbar-container-color: #198754 !important;
+  --mdc-snackbar-supporting-text-color: #fff !important;
+}
+
+::ng-deep .success-snackbar .mdc-snackbar__surface {
+  background-color: #198754 !important;
+}
+
+::ng-deep .success-snackbar .mdc-snackbar__label {
+  color: #fff !important;
+}
+
+::ng-deep .success-snackbar .mat-mdc-snack-bar-action {
+  color: #fff !important;
+}
+
+
+::ng-deep .error-snackbar {
+  --mdc-snackbar-container-color: #dc3545 !important;
+  --mdc-snackbar-supporting-text-color: #fff !important;
+}
+
+::ng-deep .error-snackbar .mdc-snackbar__surface {
+  background-color: #dc3545 !important;
+}
+
+::ng-deep .error-snackbar .mdc-snackbar__label {
+  color: #fff !important;
+}
+
+::ng-deep .error-snackbar .mat-mdc-snack-bar-action {
+  color: #fff !important;
+}
