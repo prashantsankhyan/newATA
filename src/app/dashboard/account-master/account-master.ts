@@ -76,6 +76,8 @@ private hoverHideTimer: ReturnType<typeof setTimeout> | null = null;
   // ===============================
 
   ngOnInit(): void {
+     localStorage.removeItem('AccountID');
+      localStorage.removeItem('lookUpCode');
 
     this.searchText =
       localStorage.getItem('AccountName') || '';
@@ -122,130 +124,153 @@ onDocumentClick(event: MouseEvent): void {
   // GET ALL ACCOUNTS
   // ===============================
 
-  getAllAccount(): void {
+ getAllAccount(): void {
 
-    this.showSpiner = true;
+  this.http.getAllData(ApiUrl.getAllNewAccount).subscribe({
+    next: (res: any) => {
+      console.log('Account API Response:', res);
 
-    this.http
-      .getAllData(ApiUrl.getAllNewAccount)
-      .subscribe({
+      if (res?.response === 1) {
+        this.listOfSale = (res.newAccount || [])
+          .filter((account: any) => account.isDeleted !== true)
+          .map((account: any) => ({
+            ...account,
 
-        next: (res: any) => {
+            // Compatibility with existing HTML bindings
+            AccountID: account.accountID,
+            LookUpCode: account.lookUpCode,
+            AccountName: account.accountName,
+            DBA: account.dba,
+            AccountType: account.accountType,
+            CA: account.ca,
+            MC: account.mc,
+            RefferedBy: account.refferedBy,
+            AgentDetail: (account.agentDetail || []).map((agent: any) => ({
+              ...agent,
+              AgentID: agent.agentID,
+              AgentName: agent.agentName,
+              AgencyName: agent.agencyName,
+              AgentCode: agent.agentCode,
+              PhoneNumber: agent.phoneNumber,
+              Email: agent.email,
+              Address: agent.address,
+              Fax: agent.fax,
+              EODate: agent.eoDate
+            })),
+            TypeofBusiness: account.typeofBusiness,
+            BusinessNumber: account.businessNumber,
+            EmailAddress: account.emailAddress,
+            YearInBusiness: account.yearInBusiness,
+            TypeofOperation: account.typeofOperation,
+            MailingAddress: account.mailingAddress,
+            City: account.city,
+            State: account.state,
+            Zip: account.zip,
+            GaragingAddress: account.garagingAddress,
+            GaragingCity: account.garagingCity,
+            GaragingState: account.garagingState,
+            GaragingZip: account.garagingZip,
+            EffectiveDate: account.effectiveDate,
+            RadiusType: account.radiusType,
+            Radis: account.radis,
+            NoOfUnit: account.noOfUnit,
+            NoOfDriver: account.noOfDriver,
+            PolicyType: account.policyType,
+            TaxID: account.taxID,
+            ClientContact: account.clientContact,
+            EnteredBy: account.enteredBy,
+            UpdatedBy: account.updatedBy,
+            EnteredDateTime: account.enteredDateTime,
+            UpdatedDateTime: account.updatedDateTime,
+            IsDeleted: account.isDeleted
+          }));
 
-          console.log('Account API Response:', res);
+        this.originalList = [...this.listOfSale];
 
-          if (res?.Response === 1) {
-
-            this.listOfSale =
-              (res.NewAccount || [])
-                .filter(
-                  (account: any) =>
-                    account.IsDeleted !== true
-                );
-
-            this.originalList =
-              [...this.listOfSale];
-
-            // Apply saved search
-            if (this.searchText) {
-              this.applyFilter();
-            }
-
-          } else {
-
-            this.listOfSale = [];
-            this.originalList = [];
-
-          }
-
-          this.showSpiner = false;
-
-          this.cdr.detectChanges();
-
-        },
-
-        error: (error) => {
-
-          console.error(
-            'getAllAccount error:',
-            error
-          );
-
-          this.showSpiner = false;
-
-          this.listOfSale = [];
-          this.originalList = [];
-
-          this.cdr.detectChanges();
-
+        if (this.searchText) {
+          this.applyFilter();
         }
+      } else {
+        this.listOfSale = [];
+        this.originalList = [];
+      }
 
-      });
-  }
+      this.dataSource.data = this.listOfSale;
+      this.showSpiner = false;
+      this.cdr.detectChanges();
+    },
+
+    error: (error: any) => {
+      console.error('getAllAccount error:', error);
+
+      this.listOfSale = [];
+      this.originalList = [];
+      this.dataSource.data = [];
+
+      this.showSpiner = false;
+      this.cdr.detectChanges();
+    }
+  });
+}
 
   // ===============================
   // SEARCH
   // ===============================
 
-  applyFilter(): void {
+ applyFilter(): void {
+  const text = (this.searchText || '').trim().toLowerCase();
 
-    const text =
-      (this.searchText || '')
-        .trim()
-        .toLowerCase();
-
-    // Show all
-    if (!text) {
-
-      this.listOfSale =
-        [...this.originalList];
-
-      return;
-    }
-
-    this.listOfSale =
-      this.originalList.filter(
-        (item: any) => {
-
-          const searchableText = [
-
-            item.AccountName,
-            item.LookUpCode,
-            item.DBA,
-            item.AccountType,
-            item.EmailAddress,
-            item.BusinessNumber,
-            item.CA,
-            item.MC,
-            item.RefferedBy,
-            item.TypeofBusiness,
-            item.BusinessNumber,
-            item.ClientContact,
-            item.GaragingAddress,
-            item.GaragingCity,
-            item.GaragingState,
-            item.GaragingZip,
-            item.MailingAddress,
-            item.City,
-            item.State,
-            item.Zip,
-            item.EnteredBy,
-            item.UpdatedBy
-
-          ]
-            .filter(
-              (value: any) =>
-                value !== null &&
-                value !== undefined
-            )
-            .join(' ')
-            .toLowerCase();
-
-          return searchableText.includes(text);
-
-        }
-      );
+  if (!text) {
+    this.listOfSale = [...this.originalList];
+    this.dataSource.data = this.listOfSale;
+    return;
   }
+
+  this.listOfSale = this.originalList.filter((item: any) => {
+    const searchableText = [
+      item.accountName ?? item.AccountName,
+      item.lookUpCode ?? item.LookUpCode,
+      item.dba ?? item.DBA,
+      item.accountType ?? item.AccountType,
+      item.emailAddress ?? item.EmailAddress,
+      item.businessNumber ?? item.BusinessNumber,
+      item.ca ?? item.CA,
+      item.mc ?? item.MC,
+      item.refferedBy ?? item.RefferedBy,
+      item.typeofBusiness ?? item.TypeofBusiness,
+      item.yearInBusiness ?? item.YearInBusiness,
+      item.typeofOperation ?? item.TypeofOperation,
+      item.clientContact ?? item.ClientContact,
+      item.garagingAddress ?? item.GaragingAddress,
+      item.garagingCity ?? item.GaragingCity,
+      item.garagingState ?? item.GaragingState,
+      item.garagingZip ?? item.GaragingZip,
+      item.mailingAddress ?? item.MailingAddress,
+      item.city ?? item.City,
+      item.state ?? item.State,
+      item.zip ?? item.Zip,
+      item.enteredBy ?? item.EnteredBy,
+      item.updatedBy ?? item.UpdatedBy,
+
+      // Search agent information
+      ...(item.agentDetail ?? item.AgentDetail ?? []).flatMap((agent: any) => [
+        agent.agentName ?? agent.AgentName,
+        agent.agencyName ?? agent.AgencyName,
+        agent.agentCode ?? agent.AgentCode,
+        agent.phoneNumber ?? agent.PhoneNumber,
+        agent.email ?? agent.Email,
+        agent.address ?? agent.Address
+      ])
+    ]
+      .filter((value: any) => value !== null && value !== undefined)
+      .join(' ')
+      .toLowerCase();
+
+    return searchableText.includes(text);
+  });
+
+  this.dataSource.data = this.listOfSale;
+}
 
   // ===============================
   // CLEAR SEARCH
@@ -365,33 +390,33 @@ onDocumentClick(event: MouseEvent): void {
   // ACCOUNT CLICK
   // ===============================
 
-  selectAccount(account: any): void {
+selectAccount(account: any): void {
+  console.log('Selected Account:', account);
 
-    console.log(
-      'Selected Account:',
-      account
-    );
+  const accountID = account?.accountID ?? account?.AccountID;
+  const accountName = account?.accountName ?? account?.AccountName;
+  const lookUpCode = account?.lookUpCode ?? account?.lookUpCode;
 
-    if (account?.AccountID) {
-
-      localStorage.setItem(
-        'AccountID',
-        account.AccountID.toString()
-      );
-
-    }
-
-    if (account?.AccountName) {
-
-      localStorage.setItem(
-        'AccountName',
-        account.AccountName
-      );
-
-    }
-
-    this.goToAccountRelatedMaster();
+  if (accountID !== null && accountID !== undefined) {
+    localStorage.setItem('AccountID', accountID.toString());
   }
+
+  if (accountName !== null && accountName !== undefined) {
+    localStorage.setItem('AccountName', accountName.toString());
+  }
+
+  if (lookUpCode !== null && lookUpCode !== undefined) {
+    localStorage.setItem('lookUpCode', lookUpCode.toString());
+  }
+
+  this.goToAccountRelatedMaster();
+}
+
+clearAccountStorage(): void {
+  localStorage.removeItem('AccountID');
+  localStorage.removeItem('AccountName');
+  localStorage.removeItem('lookUpCode');
+}
 
   // ===============================
   // ACCOUNT RELATED MASTER

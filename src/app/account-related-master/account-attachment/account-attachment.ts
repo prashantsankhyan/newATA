@@ -60,6 +60,7 @@ export class AccountAttachment implements OnInit {
   ngOnInit(): void {
 
     this.accountId = localStorage.getItem('AccountID');
+ 
 
     this.accountName =
       localStorage.getItem('AccountName') || '';
@@ -81,7 +82,7 @@ export class AccountAttachment implements OnInit {
     this.showSpiner = true;
 
     this.http
-      .getAllData(ApiUrl.getNewAccountAttachement)
+      .getAllDataId(ApiUrl.getNewAccountFile,this.accountId)
       .subscribe({
 
         next: (data: any) => {
@@ -93,18 +94,18 @@ export class AccountAttachment implements OnInit {
 
 
           const attachments =
-            data?.AttachmentDetail || [];
+            data?.attachmentDetail || [];
 
 
           // Latest uploaded file first
           attachments.sort(
             (a: any, b: any) =>
               new Date(
-                b.EnteredDate || 0
+                b.enteredDate || 0
               ).getTime()
               -
               new Date(
-                a.EnteredDate || 0
+                a.enteredDate || 0
               ).getTime()
           );
 
@@ -354,7 +355,7 @@ export class AccountAttachment implements OnInit {
 
   onRowClick(file: any): void {
 
-    if (!file?.FileUrl) {
+    if (!file?.fileUrl) {
 
       return;
 
@@ -362,7 +363,7 @@ export class AccountAttachment implements OnInit {
 
 
     const httpsFileUrl =
-      file.FileUrl.replace(
+      file.fileUrl.replace(
         'http://',
         'https://'
       );

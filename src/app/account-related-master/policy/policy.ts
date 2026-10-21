@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { AddEditPolicy } from './add-edit-policy/add-edit-policy';
 
+
 @Component({
   selector: 'app-policy',
   imports: [],

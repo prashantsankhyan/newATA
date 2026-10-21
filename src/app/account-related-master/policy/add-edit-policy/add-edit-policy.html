@@ -1,383 +1,435 @@
-<div class="card border-0 shadow-sm endorsement-card">
 
-  <!-- =====================================================
-       HEADER
-  ====================================================== -->
-  <div class="card-header bg-white border-bottom py-3">
+<div class="card border-0 shadow-sm quote-card">
 
-    <div class="d-flex justify-content-between align-items-center">
+  <!-- ================= HEADER ================= -->
+  <div class="card-header quote-header">
 
-      <div>
-        <h5 class="mb-1 fw-semibold">
-          ENTER POLICY
-        </h5>
+    <div class="d-flex align-items-center gap-3">
 
-        <small class="text-muted">
-          Please enter policy details
-        </small>
+      <div class="quote-header-icon">
+        <i class="fas fa-file-invoice-dollar"></i>
       </div>
 
     </div>
+
+    <span class="quote-status">
+      <i class="fas fa-circle"></i>
+      ADD POLICY
+    </span>
 
   </div>
 
-
-  <!-- =====================================================
-       FORM BODY
-  ====================================================== -->
-  <div class="card-body endorsement-form">
-
-    <!-- =================================================
-         POLICY DETAILS
-    ================================================== -->
-    <div class="row g-3">
-
-      <!-- SELECT POLICY -->
-      <div class="col-md-6">
-
-        <label class="form-label fw-semibold">
-          Select Policy
-          <span class="text-danger">*</span>
-        </label>
-
-        <select class="form-select">
-
-          <option value="">
-            Select Policy
-          </option>
-
-          <option value="1">
-            AL-10001
-          </option>
-
-          <option value="2">
-            PD-10002
-          </option>
-
-          <option value="3">
-            MTC-10003
-          </option>
-
-        </select>
-
-      </div>
+<form [formGroup]="quoteForm" >
+  <!-- ================= BODY ================= -->
+  <div class="card-body quote-body">
 
 
-      <!-- POLICY NUMBER -->
-      <div class="col-md-6">
+    <!-- POLICY INFORMATION -->
+    <div class="form-section">
 
-        <label class="form-label fw-semibold">
-          Policy Number
-          <span class="text-danger">*</span>
-        </label>
-
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Enter policy number">
-
-      </div>
+     
 
 
-      <!-- EFFECTIVE DATE -->
-      <div class="col-md-3">
+      <div class="row">
 
-        <label class="form-label fw-semibold">
-          Effective Date
-          <span class="text-danger">*</span>
-        </label>
+        <!-- Policy -->
+        <div class="col-md-4">
 
-        <input
-          type="date"
-          class="form-control">
+          <label class="form-label">
+            Policy Type
+            <span>*</span>
+          </label>
 
-      </div>
+    <select class="form-select"  >
+  <option [ngValue]="null">Select Submission</option>
 
+  <option
+    *ngFor="let submission of listOfSubmission"
+    [ngValue]="submission.submissionID">
 
-      <!-- EXPIRATION DATE -->
-      <div class="col-md-3">
+    {{ submission.lineCode }}
+    - Submission: {{ submission.submissionDate | date:'MM/dd/yyyy' }}
+    - Follow-up: {{ submission.followUpDate | date:'MM/dd/yyyy' }}
+  </option>
+</select>
 
-        <label class="form-label fw-semibold">
-          Expiration Date
-          <span class="text-danger">*</span>
-        </label>
-
-        <input
-          type="date"
-          class="form-control">
-
-      </div>
+        </div>
 
 
-      <!-- CARRIER -->
-      <div class="col-md-6">
+        <!-- Effective -->
+        <div class="col-md-4">
 
-        <label class="form-label fw-semibold">
-          Carrier
-          <span class="text-danger">*</span>
-        </label>
+          <label class="form-label">
+            Effective Date
+            <span>*</span>
+          </label>
 
-        <select class="form-select">
+          <div class="input-icon">
+            <i class="far fa-calendar-alt"></i>
 
-          <option value="">
-            Select Carrier
-          </option>
+           <input
+    id="EffectiveDate"
+    type="text"
+    class="form-control"
+    formControlName="EffectiveDate"
+    placeholder="MM/DD/YYYY"
+    maxlength="10"
+    (input)="onEffectiveDateInput($event)"
+  />
+          </div>
 
-          <option value="1">
-            Carrier One
-          </option>
-
-          <option value="2">
-            Carrier Two
-          </option>
-
-          <option value="3">
-            Carrier Three
-          </option>
-
-        </select>
-
-      </div>
+        </div>
 
 
-      <!-- SUB CARRIER -->
-      <div class="col-md-6">
+        <!-- Expire -->
+        <div class="col-md-4">
 
-        <label class="form-label fw-semibold">
-          Sub-Carrier
-        </label>
+          <label class="form-label">
+            Expire Date
+            <span>*</span>
+          </label>
 
-        <select class="form-select">
+          <div class="input-icon">
+            <i class="far fa-calendar-alt"></i>
 
-          <option value="">
-            Select Sub-Carrier
-          </option>
+           <input
+    id="ExpireDate"
+    type="text"
+    class="form-control"
+    formControlName="ExpireDate"
+    placeholder="MM/DD/YYYY"
+    maxlength="10"
+    readonly
+  />
+          </div>
 
-          <option value="1">
-            Sub Carrier One
-          </option>
-
-          <option value="2">
-            Sub Carrier Two
-          </option>
-
-        </select>
-
-      </div>
+        </div>
 
 
-      <!-- STATE -->
-      <div class="col-md-6">
-
-        <label class="form-label fw-semibold">
-          State
-          <span class="text-danger">*</span>
-        </label>
-
-        <select class="form-select">
-
-          <option value="">
-            Select State
-          </option>
-
-          <option value="AL">
-            Alabama
-          </option>
-
-          <option value="CA">
-            California
-          </option>
-
-          <option value="FL">
-            Florida
-          </option>
-
-          <option value="NY">
-            New York
-          </option>
-
-          <option value="TX">
-            Texas
-          </option>
-
-        </select>
+        
 
       </div>
 
     </div>
 
 
-    <!-- =================================================
-         PREMIUM & FEES SECTION
-    ================================================== -->
+    <!-- ================= CARRIER ================= -->
 
-    <div class="border-top mt-4 pt-4">
+    <div class="form-section">
 
-      <div class="mb-3">
+      <div class="section-title">
 
-        <h6 class="mb-1 fw-semibold">
-          Premium & Fees
-        </h6>
+       
 
-        <small class="text-muted">
-          Enter premium, taxes and applicable policy fees
-        </small>
+       
+
+      </div>
+
+
+      <div class="row g-3">
+           <div class="col-md-4">
+
+          <label class="form-label">
+            Policy Number
+            <span>*</span>
+          </label>
+
+          <div class="input-icon">
+            <i class="far fa-calendar-alt"></i>
+
+           <input
+    
+    type="text"
+    class="form-control"
+    formControlName="PolicyNumber"
+   
+  />
+          </div>
+
+        </div>
+
+        <!-- Carrier -->
+        <div class="col-md-4">
+
+          <label class="form-label">
+            Carrier
+            <span>*</span>
+          </label>
+
+            <select
+            class="form-select"
+            formControlName="CarrierID"
+            (change)="getListOfSuCarrierb()">
+
+            <option [ngValue]="null">
+              Select Carrier
+            </option>
+
+            <option
+              *ngFor="let carrier of listOfCarrier"
+              [ngValue]="carrier.id">
+
+              {{ carrier.carrierName }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- Under Carrier -->
+        <div class="col-md-4">
+
+          <label class="form-label">
+            Under Carrier
+            <span>*</span>
+          </label>
+
+          <select
+    class="form-select"
+    formControlName="UnderCarrierID">
+
+    <option [ngValue]="null">
+      Select Under Carrier
+    </option>
+
+    <option
+      *ngFor="let subCarrier of listOfSubCarrier"
+      [ngValue]="subCarrier.id">
+
+      {{ subCarrier.address }}
+
+    </option>
+  </select>
+        </div>
+ <div class="col-md-4">
+          <label >
+            State
+          </label>
+           <select class="form-select formControl"  formControlName ="State"  >
+                            <option hidden value="">Select State </option>
+                            <option  value="AL">AL</option>
+                            <option value="Ak">Ak</option>
+                            <option value="AZ">AZ</option>
+                            <option value="AR">AR</option>
+                            <option value="CA">CA</option>
+                            <option value="CO">CO</option>
+                            <option value="CT">CT</option>
+                            <option value="DE">DE</option>
+                            <option value="FL">FL</option>
+                            <option value="GA">GA</option>
+                            <option value="HI">HI</option>
+                            <option value="ID">ID</option>
+                            
+                            <option value="IL">IL</option>
+                            <option value="IN">IN</option>
+                            <option value="IA">IA</option>
+                            <option value="KS">KS</option>
+                            <option value="KY">KY</option>
+                            <option value="LA">LA</option>
+                            <option value="ME">ME</option>
+                            <option value="MD">MD</option>
+            
+                            <option value="MA">MA</option>
+                            <option value="MI">MI</option>
+                            <option value="MN">MN</option>
+                            <option value="MS">MS</option>
+                            <option value="MO">MO</option>
+                            <option value="MT">MT</option>
+                            <option value="NE">NE</option>
+                            <option value="NV">NV</option>
+                            <option value="NH">NH</option>
+                            <option value="NJ">NJ</option>
+                            <option value="NM">NM</option>
+                            <option value="NY">NY</option>
+                            <option value="NM">NM</option>
+                            <option value="NY">NY</option>
+                            <option value="NC"> NC</option>
+            
+                            <option value="ND">ND</option>
+                            <option value="OH">OH</option>
+                            <option value="OK">OK</option>
+                            <option value="OR">OR</option>
+                            <option value="PA">PA</option>
+                            <option value="RI">RI</option>
+                            <option value="SC">SC</option>
+                            <option value="SD">SD</option>
+                            <option value="TN">TN</option>
+                            <option value="TX">TX</option>
+                            <option value="UT">UT</option>
+                            <option value="VT">VT</option>
+                            <option value="VA">VA</option>
+                            <option value="WA">WA</option>
+                            <option value="WV">WV</option>
+                            <option value="WI">WI</option>
+                            <option value="WY">WY</option>
+
+                            
+                           
+                          </select>
+
+        </div>
+
+        <!-- State -->
+       
+      
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= PREMIUM ================= -->
+
+    <div class="form-section">
+
+      <div class="section-title">
+
+       
+
+        <div>
+          <h6>Premium & Fees</h6>
+        </div>
 
       </div>
 
 
       <div class="row g-3">
 
-        <!-- PREMIUM -->
+        <!-- Premium -->
         <div class="col-md-3">
 
-          <label class="form-label fw-semibold">
+          <label class="form-label">
             Premium
-            <span class="text-danger">*</span>
+            <span>*</span>
           </label>
 
           <div class="input-group">
-
-            <span class="input-group-text">
-              $
-            </span>
+            <span class="input-group-text">$</span>
 
             <input
               type="text"
+              formControlName ="Premium"
               class="form-control"
               placeholder="0.00">
-
           </div>
 
         </div>
 
 
-        <!-- STAMPING FEE -->
+        <!-- Stamping -->
         <div class="col-md-3">
 
-          <label class="form-label fw-semibold">
+          <label class="form-label">
             Stamping Fee
-            <span class="text-danger">*</span>
+            <span>*</span>
           </label>
 
           <div class="input-group">
-
-            <span class="input-group-text">
-              $
-            </span>
+            <span class="input-group-text">$</span>
 
             <input
               type="text"
               class="form-control"
+              formControlName ="StampingFee"
               placeholder="0.00">
-
           </div>
 
         </div>
 
 
-        <!-- STATE TAX -->
+        <!-- State Tax -->
         <div class="col-md-3">
 
-          <label class="form-label fw-semibold">
+          <label class="form-label">
             State Tax
-            <span class="text-danger">*</span>
+            <span>*</span>
           </label>
 
           <div class="input-group">
-
-            <span class="input-group-text">
-              $
-            </span>
+            <span class="input-group-text">$</span>
 
             <input
               type="text"
               class="form-control"
+               formControlName ="StateTax"
               placeholder="0.00">
-
           </div>
 
         </div>
 
 
-        <!-- CARRIER FEE -->
+        <!-- Carrier Fee -->
         <div class="col-md-3">
 
-          <label class="form-label fw-semibold">
+          <label class="form-label">
             Carrier Fee
-            <span class="text-danger">*</span>
+            <span>*</span>
           </label>
 
           <div class="input-group">
-
-            <span class="input-group-text">
-              $
-            </span>
+            <span class="input-group-text">$</span>
 
             <input
               type="text"
               class="form-control"
+              formControlName ="CarrierFee"
               placeholder="0.00">
-
           </div>
 
         </div>
 
 
-        <!-- ATA FEE -->
+        <!-- ATA Fee -->
         <div class="col-md-3">
 
-          <label class="form-label fw-semibold">
+          <label class="form-label">
             ATA Fee
-            <span class="text-danger">*</span>
+            <span>*</span>
           </label>
 
           <div class="input-group">
-
-            <span class="input-group-text">
-              $
-            </span>
+            <span class="input-group-text">$</span>
 
             <input
               type="text"
               class="form-control"
+              formControlName ="ATAFee"
+              
               placeholder="0.00">
-
           </div>
 
         </div>
 
 
-        <!-- INSURANCE CARRIER POLICY FEE -->
+        <!-- Insurance Carrier Policy Fee -->
         <div class="col-md-4">
 
-          <label class="form-label fw-semibold">
+          <label class="form-label">
             Insurance Carrier Policy Fee
-            <span class="text-danger">*</span>
+            <span>*</span>
           </label>
 
           <div class="input-group">
-
-            <span class="input-group-text">
-              $
-            </span>
+            <span class="input-group-text">$</span>
 
             <input
               type="text"
               class="form-control"
+              formControlName ="InsuranceFee"
               placeholder="0.00">
-
           </div>
 
         </div>
 
 
-        <!-- TRIA -->
+        <!-- Tria -->
         <div class="col-md-2">
 
-          <label class="form-label fw-semibold">
+          <label class="form-label">
             TRIA
-            <span class="text-danger">*</span>
+            <span>*</span>
           </label>
 
           <div class="input-group">
@@ -385,34 +437,32 @@
             <input
               type="text"
               class="form-control"
+              formControlName ="TRIA"
               placeholder="0.00">
 
-            <span class="input-group-text">
-              %
-            </span>
+            <span class="input-group-text">%</span>
 
           </div>
 
         </div>
 
 
-        <!-- FLAT TRIA -->
+        <!-- Flat Tria -->
         <div class="col-md-3">
 
-          <label class="form-label fw-semibold">
+          <label class="form-label">
             Flat TRIA
-            <span class="text-danger">*</span>
+            <span>*</span>
           </label>
 
           <div class="input-group">
 
-            <span class="input-group-text">
-              $
-            </span>
+            <span class="input-group-text">$</span>
 
             <input
               type="text"
               class="form-control"
+               formControlName ="FlatTRIA"
               placeholder="0.00">
 
           </div>
@@ -423,18 +473,100 @@
 
     </div>
 
+
+    <!-- ================= DOWN PAYMENT ================= -->
+
+    <div class="form-section">
+
+      <div class="section-title">
+
+     
+
+        <div>
+          <h6>Down Payment Options</h6>
+        </div>
+
+      </div>
+
+
+      <div class="row g-3">
+
+        <!-- Option 1 Down Payment -->
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Option 1 Down Payment
+            <span>*</span>
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              $
+            </span>
+
+            <input
+              type="text"
+              class="form-control"
+               formControlName ="DownPayment_1"
+              placeholder="0.00">
+
+          </div>
+
+        </div>
+
+
+        <!-- Option 2 Down Payment -->
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Option 2 Down Payment
+            <span>*</span>
+          </label>
+
+          <div class="input-group">
+
+            <span class="input-group-text">
+              $
+            </span>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName ="DownPayment_2"
+              placeholder="0.00">
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= TOTAL ================= -->
+
+    <div class="quote-total">
+
+      <div>
+        <span>Total Quote Amount</span>
+        <small>Premium + applicable fees and taxes</small>
+      </div>
+
+      <strong> {{ formatCurrency(totalQuoteAmount) }}</strong>
+
+    </div>
+
   </div>
+</form>
 
+  <!-- ================= FOOTER ================= -->
 
-  <!-- =====================================================
-       FOOTER / BUTTONS
-  ====================================================== -->
-  <div class="card-footer bg-white border-top py-3">
-
+  <div class="card-footer quote-footer">
     <div class="d-flex justify-content-end gap-2">
 
-      <!-- CANCEL -->
-      <button
+         <button
         type="button"
         class="btn btn-light border px-4">
 
@@ -446,8 +578,8 @@
       <!-- CONTINUE -->
       <button
         type="submit"
-        class="btn btn-primary px-4">
-
+        class="btn btn-primary px-4" (click)="onSubmit()">
+       
         Continue
 
         <span class="ms-1">
@@ -457,7 +589,8 @@
       </button>
 
     </div>
-
+ 
   </div>
 
 </div>
+

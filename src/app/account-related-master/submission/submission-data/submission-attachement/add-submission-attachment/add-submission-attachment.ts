@@ -99,6 +99,7 @@ constructor(
     // Get Submission ID from dialog data
     this.submissionId = Number(this.data?.submissionId);
 
+   
     console.log('Dialog data:', this.data);
     console.log('Dialog Submission ID:', this.submissionId);
 
@@ -113,33 +114,16 @@ constructor(
   // =====================================================
 
 makeForm(): void {
-
   this.addEditAttachmentForm = this.fb.group({
-
-    abc: [
-      [],
-      Validators.required
-    ],
-
-    SubmissionID: [
-      this.submissionId,
-      Validators.required
-    ],
-
-    Description: [
-      '',
-      Validators.required
-    ],
-
-    EnteredBy: [
-      this.userName || ''
-    ]
-
+    abc: [[], Validators.required],
+    submissionID: [this.submissionId, Validators.required],
+    description: ['', Validators.required],
+    enteredBy: [this.userName || '']
   });
 
   console.log(
     'Form SubmissionID:',
-    this.addEditAttachmentForm.get('SubmissionID')?.value
+    this.addEditAttachmentForm.get('submissionID')?.value
   );
 }
 
@@ -175,7 +159,7 @@ makeForm(): void {
         next: (data: any) => {
 
           this.listOfAllFolder =
-            data?.Folders || [];
+            data?.folders || [];
 
         },
 
@@ -344,106 +328,51 @@ makeForm(): void {
   // =====================================================
 
   onSubmit(): void {
+  this.submit = true;
 
-   
-    this.submit = true;
-
-    if (
-      this.addEditAttachmentForm.invalid
-    ) {
-
-      this.addEditAttachmentForm
-        .markAllAsTouched();
-
-      return;
-
-    }
-
-
-    if (
-      !this.myFile ||
-      this.myFile.length === 0
-    ) {
-
-      this.addEditAttachmentForm
-        .get('abc')
-        ?.setErrors({
-          required: true
-        });
-
-      return;
-
-    }
-
-
-    const productFormData =
-      new FormData();
-
-
-    // ================================================
-    // FILES
-    // ================================================
-
-    for (
-      const file of this.myFile
-    ) {
-
-      productFormData.append(
-        'abc',
-        file,
-        file.name
-      );
-
-    }
-
-
-    // ================================================
-    // ACCOUNT ID
-    // ================================================
-
-    productFormData.append(
-      'SubmissionID',
-      this.addEditAttachmentForm
-        .get('SubmissionID')
-        ?.value || ''
-    );
-
-
-    // ================================================
-    // DESCRIPTION
-    // ================================================
-
-    productFormData.append(
-      'Description',
-      this.addEditAttachmentForm
-        .get('Description')
-        ?.value || ''
-    );
-
-
-    // ================================================
-    // ENTERED BY
-    // ================================================
-
-    productFormData.append(
-      'EnteredBy',
-      this.addEditAttachmentForm
-        .get('EnteredBy')
-        ?.value || ''
-    );
-
-
-    console.log(
-      'Uploading:',
-      this.myFile
-    );
-
-
-    this._addProduct(
-      productFormData
-    );
-
+  if (this.addEditAttachmentForm.invalid) {
+    this.addEditAttachmentForm.markAllAsTouched();
+    return;
   }
+
+  if (!this.myFile || this.myFile.length === 0) {
+    this.addEditAttachmentForm.get('abc')?.setErrors({
+      required: true
+    });
+    return;
+  }
+
+  const formValue = this.addEditAttachmentForm.getRawValue();
+  const productFormData = new FormData();
+
+  // Upload all selected files
+  for (const file of this.myFile) {
+    productFormData.append('abc', file, file.name);
+  }
+
+  // IMPORTANT: Names must match your API model
+  productFormData.append(
+    'submissionID',
+    String(formValue.submissionID)
+  );
+
+  productFormData.append(
+    'description',
+    formValue.description || ''
+  );
+
+  productFormData.append(
+    'enteredBy',
+    formValue.enteredBy || ''
+  );
+
+  console.log('Submission ID:', formValue.submissionID);
+  console.log('Description:', formValue.description);
+  console.log('Entered By:', formValue.enteredBy);
+  console.log('Files:', this.myFile);
+
+  this._addProduct(productFormData);
+}
 
 
   // =====================================================
@@ -451,25 +380,19 @@ makeForm(): void {
   // =====================================================
 
 private _addProduct(productData: FormData): void {
-
   this.showFiv = false;
 
   this.http
-    .addEditFormData(
+    .addEditFormDataNew(
       ApiUrl.newUploadSubmissionFile,
       productData
     )
     .subscribe({
-
       next: (data: any) => {
-
         console.log('UPLOAD SUCCESS:', data);
-
         this.dialogRef.close(true);
       },
-
       error: (error: any) => {
-
         console.error('UPLOAD ERROR:', error);
         console.error('Status:', error?.status);
         console.error('Error body:', error?.error);
@@ -477,22 +400,7 @@ private _addProduct(productData: FormData): void {
 
         this.showFiv = true;
       }
-
     });
-    console.log(
-  'SubmissionID:',
-  this.addEditAttachmentForm.get('SubmissionID')?.value
-);
-
-console.log(
-  'Description:',
-  this.addEditAttachmentForm.get('Description')?.value
-);
-
-console.log(
-  'EnteredBy:',
-  this.addEditAttachmentForm.get('EnteredBy')?.value
-);
 }
 
 

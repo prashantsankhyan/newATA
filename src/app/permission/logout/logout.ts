@@ -125,9 +125,9 @@ export class Logout {
 
     const responseObj = JSON.parse(JSON.stringify(data));
 
-    console.log('responseObj', responseObj.Data.Response);
+    console.log('responseObj', responseObj.response);
 
-    if (responseObj.Data.Response === 1) {
+    if (responseObj.response === 1) {
 
       this.clearLocalStorage();
 
@@ -147,7 +147,7 @@ export class Logout {
     } else {
 
       this.snackBar.open(
-        responseObj?.Data?.ErrorMessage ||
+        responseObj?.errorMessage ||
         'Invalid Username or Password',
         'Close',
         { duration: 3000 }

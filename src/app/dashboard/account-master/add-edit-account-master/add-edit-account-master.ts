@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {Component, Inject } from '@angular/core';
+import {ChangeDetectorRef, Component, Inject } from '@angular/core';
 import { MaterialModule } from '../../../material.module';
 import { RouterModule } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -19,7 +19,7 @@ import { ApiUrl } from '../../../_core/apiUrl';
 export interface IAccount {
   AccountID: number;
 
-  LookUpCode: string;
+  lookUpCode: any;
   AccountName: string;
   DBA: string;
   AccountType: string;
@@ -100,6 +100,7 @@ export class AddEditAccountMaster {
     private api: AllApiService,
    
      private snackBar: MatSnackBar,
+     private cdr: ChangeDetectorRef,
     private dialogRef: MatDialogRef<AddEditAccountMaster>
   ) {}
 
@@ -142,41 +143,41 @@ export class AddEditAccountMaster {
       // BASIC ACCOUNT
       // =====================================================
 
-      AccountID: [0],
+      accountID: [0],
 
-      LookUpCode: [''],
+      lookUpCode: [''],
 
-      AccountName: ['', Validators.required],
+      accountName: ['', Validators.required],
 
-      DBA: [''],
+      dba: [''],
 
-      AccountType: [''],
+      accountType: [''],
 
-      CA: [''],
+      ca: [''],
 
-      MC: [''],
+      mc: [''],
 
-      RefferedBy: [''],
+      refferedBy: [''],
 
-      TypeofBusiness: [''],
+      typeofBusiness: [''],
 
-      BusinessNumber: [''],
+      businessNumber: [''],
 
       // =====================================================
       // CONTACT
       // =====================================================
 
-      EmailAddress: [''],
+      emailAddress: [''],
 
-      ClientContact: [''],
+      clientContact: [''],
 
       // =====================================================
       // BUSINESS
       // =====================================================
 
-      YearInBusiness: [''],
+      yearInBusiness: [''],
 
-      TypeofOperation: [''],
+      typeofOperation: [''],
 
       
 
@@ -184,64 +185,64 @@ export class AddEditAccountMaster {
       // MAILING ADDRESS
       // =====================================================
 
-      MailingAddress: [''],
+      mailingAddress: [''],
 
-      City: [''],
+      city: [''],
 
-      State: [''],
+      state: [''],
 
-      Zip: [''],
+      zip: [''],
 
       // =====================================================
       // GARAGING ADDRESS
       // =====================================================
 
-      GaragingAddress: [''],
+      garagingAddress: [''],
 
-      GaragingCity: [''],
+      garagingCity: [''],
 
-      GaragingState: [''],
+      garagingState: [''],
 
-      GaragingZip: [''],
+      garagingZip: [''],
 
       // =====================================================
       // POLICY
       // =====================================================
 
-      EffectiveDate: [
+      effectiveDate: [
         this.formatToDisplayDate(usaDate),
         Validators.required
       ],
 
-      RadiusType: [''],
+      radiusType: [''],
 
-      Radis: [''],
+      radis: [''],
 
-      NoOfUnit: [''],
+      noOfUnit: [''],
 
-      NoOfDriver: [''],
+      noOfDriver: [''],
 
-      PolicyType: [''],
+      policyType: [''],
 
-      TaxID: [''],
+      taxID: [''],
 
       // =====================================================
       // AUDIT
       // =====================================================
 
-      EnteredBy: [this.userName],
+      enteredBy: [this.userName],
 
-      UpdatedBy: [''],
+      updatedBy: [''],
 
-      EnteredDateTime: [''],
+      enteredDateTime: [''],
 
-      UpdatedDateTime: [''],
+      updatedDateTime: [''],
 
-      IsDeleted: [false],
+      isDeleted: [false],
 
-      DeletedBy: [''],
+      deletedBy: [''],
 
-      DeletedTimeStamp: ['']
+      deletedTimeStamp: [null]
     });
   }
 
@@ -250,45 +251,41 @@ export class AddEditAccountMaster {
   // =========================================================
 
   getListOfAgent(): void {
+  this.api.getAllData(ApiUrl.getAllAgent).subscribe({
+    next: (res: any) => {
+      this.listOfAgent =
+        Number(res?.response) === 1 && Array.isArray(res?.agent)
+          ? res.agent
+          : [];
 
-    this.api.getAllData(ApiUrl.getAllAgent).subscribe({
+      // Update Angular view after the agent list changes
+      this.cdr.detectChanges();
 
-      next: (res: any) => {
-
-        this.listOfAgent =
-          res?.Response === 1
-            ? res.Agent || []
-            : [];
-
-        // After agent list is loaded,
-        // load account data for edit
-        if (this.AccountID) {
-          this.getDataByAccountId();
-        }
-
-      
-      },
-
-      error: (err) => {
-
-        console.error('Agent API Error:', err);
-
-        this.listOfAgent = [];
-
-        // Still load account if editing
-        if (this.AccountID) {
-          this.getDataByAccountId();
-        }
+      // Load account data for edit
+      if (Number(this.AccountID) > 0) {
+        this.getDataByAccountId();
       }
-    });
-  }
+    },
+
+    error: (err: any) => {
+      console.error('Agent API Error:', err);
+      this.listOfAgent = [];
+
+      this.cdr.detectChanges();
+
+      if (Number(this.AccountID) > 0) {
+        this.getDataByAccountId();
+      }
+    }
+  });
+}
 
   // =========================================================
   // GET ACCOUNT BY ID
   // =========================================================
 
-  getDataByAccountId(): void {
 
+getDataByAccountId(): void {
   if (
     !this.AccountID ||
     this.AccountID === 'undefined' ||
@@ -304,262 +301,169 @@ export class AddEditAccountMaster {
       this.AccountID
     )
     .subscribe({
-
       next: (res: any) => {
-
         console.log('Get Account By ID Response:', res);
 
-        // =================================================
-        // CHECK API RESPONSE
-        // =================================================
+        const accounts = Array.isArray(res?.newAccount)
+          ? res.newAccount
+          : [];
 
-        if (
-          res?.Response === 1 &&
-          res?.NewAccount?.length > 0
-        ) {
-
-          const data = res.NewAccount[0];
-
-          // Store complete response
-          this.listOfDataById = res.NewAccount;
-
-          console.log('Account Data:', data);
-
-          // =================================================
-          // PATCH ACCOUNT DATA
-          // =================================================
-
-          this.accountForm.patchValue({
-
-            AccountID:
-              data.AccountID ?? 0,
-
-            LookUpCode:
-              data.LookUpCode ?? '',
-
-            AccountName:
-              data.AccountName ?? '',
-
-            DBA:
-              data.DBA ?? '',
-
-            AccountType:
-              data.AccountType ?? '',
-
-            CA:
-              data.CA ?? '',
-
-            MC:
-              data.MC ?? '',
-
-            RefferedBy:
-              data.RefferedBy ?? '',
-
-            TypeofBusiness:
-              data.TypeofBusiness ?? '',
-
-            BusinessNumber:
-              data.BusinessNumber ?? '',
-
-            EmailAddress:
-              data.EmailAddress ??
-              data.EmailID ??
-              '',
-
-            YearInBusiness:
-              data.YearInBusiness ?? '',
-
-            TypeofOperation:
-              data.TypeofOperation ?? '',
-
-            MailingAddress:
-              data.MailingAddress ?? '',
-
-            City:
-              data.City ?? '',
-
-            State:
-              data.State ?? '',
-
-            Zip:
-              data.Zip ?? '',
-
-            GaragingAddress:
-              data.GaragingAddress ?? '',
-
-            GaragingCity:
-              data.GaragingCity ?? '',
-
-            GaragingState:
-              data.GaragingState ?? '',
-
-            GaragingZip:
-              data.GaragingZip ?? '',
-
-            EffectiveDate:
-              data.EffectiveDate
-                ? this.formatToDisplayDate(
-                    data.EffectiveDate
-                  )
-                : '',
-
-            RadiusType:
-              data.RadiusType ?? '',
-
-            Radis:
-              data.Radis ?? '',
-
-            NoOfUnit:
-              data.NoOfUnit ?? '',
-
-            NoOfDriver:
-              data.NoOfDriver ?? '',
-
-            PolicyType:
-              data.PolicyType ?? '',
-
-            TaxID:
-              data.TaxID ?? '',
-
-            ClientContact:
-              data.ClientContact ?? '',
-
-            EnteredBy:
-              data.EnteredBy ??
-              this.userName ??
-              '',
-
-            UpdatedBy:
-              data.UpdatedBy ?? '',
-
-            EnteredDateTime:
-              data.EnteredDateTime ?? '',
-
-            UpdatedDateTime:
-              data.UpdatedDateTime ?? '',
-
-            IsDeleted:
-              data.IsDeleted ?? false,
-
-            DeletedBy:
-              data.DeletedBy ?? '',
-
-            DeletedTimeStamp:
-              data.DeletedTimeStamp ?? ''
-
-          });
-
-         
-
-        } else {
-
+        if (Number(res?.response) !== 1 || accounts.length === 0) {
           console.log(
             'No account data found for AccountID:',
             this.AccountID
           );
-
+          return;
         }
 
+        const data = accounts[0];
+
+        this.listOfDataById = accounts;
+
+        // Agent dropdown mein ID string/number mismatch se bachne ke liye
+        const referredBy = data.refferedBy == null
+          ? ''
+          : String(data.refferedBy);
+
+        this.accountForm.patchValue({
+          accountID: data.accountID ?? 0,
+          lookUpCode: data.lookUpCode ?? '',
+          accountName: data.accountName ?? '',
+          dba: data.dba ?? '',
+          accountType: data.accountType ?? '',
+          ca: data.ca ?? '',
+          mc: data.mc ?? '',
+          refferedBy: referredBy,
+
+          typeofBusiness: data.typeofBusiness ?? '',
+          businessNumber: data.businessNumber ?? '',
+          emailAddress: data.emailAddress ?? '',
+          yearInBusiness: data.yearInBusiness ?? '',
+          typeofOperation: data.typeofOperation ?? '',
+
+          mailingAddress: data.mailingAddress ?? '',
+          city: data.city ?? '',
+          state: data.state ?? '',
+          zip: data.zip ?? '',
+
+          garagingAddress: data.garagingAddress ?? '',
+          garagingCity: data.garagingCity ?? '',
+          garagingState: data.garagingState ?? '',
+          garagingZip: data.garagingZip ?? '',
+
+          effectiveDate: data.effectiveDate
+            ? this.formatToDisplayDate(data.effectiveDate)
+            : '',
+
+          radiusType: data.radiusType ?? '',
+          radis: data.radis ?? '',
+          noOfUnit: data.noOfUnit ?? '',
+          noOfDriver: data.noOfDriver ?? '',
+          policyType: data.policyType ?? '',
+          taxID: data.taxID ?? '',
+          clientContact: data.clientContact ?? '',
+
+          enteredBy: data.enteredBy ?? this.userName ?? '',
+          updatedBy: data.updatedBy ?? '',
+          enteredDateTime: data.enteredDateTime ?? '',
+          updatedDateTime: data.updatedDateTime ?? '',
+
+          isDeleted: data.isDeleted ?? false,
+          deletedBy: data.deletedBy ?? '',
+          deletedTimeStamp: data.deletedTimeStamp ?? ''
+        });
+
+        console.log(
+          'Patched Form Values:',
+          this.accountForm.getRawValue()
+        );
       },
 
-      error: (err) => {
-
-        console.error(
-          'Get Account By ID API Error:',
-          err
-        );
-
+      error: (err: any) => {
+        console.error('Get Account By ID API Error:', err);
       }
-
     });
 }
+
 
   // =========================================================
   // DOT AUTO LOAD
   // =========================================================
 
- loadDOTData(): void {
+loadDOTData(): void {
+  const lookUpCode = String(
+    this.accountForm.get('lookUpCode')?.value ?? ''
+  ).trim();
 
-  const LookUpCode =
-    this.accountForm.get('LookUpCode')?.value?.trim();
-
-  if (!LookUpCode) {
+  if (!lookUpCode) {
     return;
   }
 
-  console.log('Calling Lookup API:', LookUpCode);
+  console.log('Calling Lookup API:', lookUpCode);
 
   this.api
-    .getAllDataId(
-      ApiUrl.getDataByDot,
-      LookUpCode
-    )
+    .getAllDataId(ApiUrl.getDataByDot, lookUpCode)
     .subscribe({
-
       next: (res: any) => {
-
         console.log('Lookup API Response:', res);
 
-        const d =
-          typeof res === 'string'
-            ? JSON.parse(res)
-            : res;
+        let d: any;
+
+        try {
+          d = typeof res === 'string' ? JSON.parse(res) : res;
+        } catch (error) {
+          console.error('Invalid DOT API JSON:', error);
+          return;
+        }
+
+        if (!d) {
+          return;
+        }
 
         this.accountForm.patchValue({
+          accountName: d.LegalName ?? '',
+          dba: d.DbaName ?? '',
 
-          AccountName:
-            d.LegalName || '',
+          mc: String(d.DocketNo1 ?? '').replace(/^MC/i, ''),
+          businessNumber: d.Phone ?? '',
 
-            DBA:
-             d.DbaName || '',
+          emailAddress: d.EmailAddress ?? '',
 
-             MC:
-             d.DocketNo1?.replace(/^MC/i, '') || '',
+          mailingAddress: d.MailAddress ?? '',
+          city: d.MailCity ?? '',
+          state: d.MailState ?? '',
+          zip: d.MailZip ?? '',
 
+          garagingAddress: d.PhyAddress ?? '',
+          garagingCity: d.PhyCity ?? '',
+          garagingState: d.PhyState ?? '',
+          garagingZip: d.PhyZip ?? '',
 
-             BusinessNumber:
-             d.Phone || '',
-
-          EmailAddress:
-            d.EmailAddress || '',
-
-          MailingAddress:
-            d.MailAddress || '',
-
-          City:
-            d.MailCity || '',
-
-          State:
-            d.MailState || '',
-
-          Zip:
-            d.MailZip || '',
-
-          GaragingAddress:
-            d.PhyAddress || '',
-
-          GaragingCity:
-            d.PhyCity || '',
-
-          GaragingState:
-            d.PhyState || '',
-
-          GaragingZip:
-            d.PhyZip || '',
-
-      ClientContact: [ d.CountyName, d.CompanyRep1, d.CompanyRep2 ].filter(x => x && x.trim()).join('\n'), CompanyRep1: d.CompanyRep1 || '', CompanyRep2: d.CompanyRep2 || '',
+          clientContact: [
+            d.CountyName,
+            d.CompanyRep1,
+            d.CompanyRep2
+          ]
+            .filter((value: any) =>
+              value != null && String(value).trim() !== ''
+            )
+            .join('\n')
         });
 
-      
+        console.log(
+          'DOT Data Patched:',
+          this.accountForm.getRawValue()
+        );
       },
 
-      error: (err) => {
+      error: (err: any) => {
+        console.error('Lookup API Error:', err);
 
-        console.error(
-          'Lookup API Error:',
-          err
+        this.snackBar.open(
+          'Unable to load DOT details.',
+          'Close',
+          { duration: 3000 }
         );
-
       }
     });
 }
@@ -619,30 +523,28 @@ export class AddEditAccountMaster {
   // SUBMIT
   // =========================================================
 
+normalizeDateTime(value: any): string | null {
+if (value == null || String(value).trim() === '') {
+return null;
+}
+
+const date = new Date(value);
+
+if (isNaN(date.getTime())) {
+return null;
+}
+
+return date.toISOString();
+}
 onSubmit(): void {
-
-  // =====================================================
-  // PREVENT DOUBLE SUBMIT
-  // =====================================================
-
   if (this.isLoading) {
     return;
   }
 
-  // Lock button immediately
-  this.isLoading = true;
-
   this.submit = true;
 
-  // =====================================================
-  // VALIDATION
-  // =====================================================
-
   if (this.accountForm.invalid) {
-
     this.accountForm.markAllAsTouched();
-
-    this.isLoading = false;
 
     this.snackBar.open(
       'Please fill all required fields.',
@@ -657,46 +559,79 @@ onSubmit(): void {
     return;
   }
 
-  // =====================================================
-  // FORM DATA
-  // =====================================================
 
-  const formValue =
-    this.accountForm.getRawValue();
+const formValue = this.accountForm.getRawValue();
 
-  const accountId =
-    Number(formValue.AccountID) || 0;
+const accountId = Number(formValue.accountID) || 0;
+const isUpdate = accountId > 0;
 
-  const isUpdate =
-    accountId > 0;
+const payload = {
+  ...formValue,
 
-  // =====================================================
-  // PAYLOAD
-  // =====================================================
+  accountID: accountId,
 
-  const payload: IAccount = {
+  effectiveDate: formValue.effectiveDate
+    ? this.convertToApiDate(formValue.effectiveDate)
+    : null,
 
-    ...formValue,
+  enteredDateTime: this.normalizeDateTime(formValue.enteredDateTime),
+  updatedDateTime: this.normalizeDateTime(formValue.updatedDateTime),
+  deletedTimeStamp: this.normalizeDateTime(formValue.deletedTimeStamp)
+};
 
-    AccountID: accountId,
+console.log('FINAL ACCOUNT PAYLOAD:', payload);
 
-    EffectiveDate:
-      this.convertToApiDate(
-        formValue.EffectiveDate
-      ),
+this.isLoading = true;
 
-    IsDeleted:
-      formValue.IsDeleted ?? false
-  };
+this.api
+  .addEditDataDetail(ApiUrl.addEditNewAccount, payload)
+  .subscribe({
+    next: (res: any) => {
+      console.log('SAVE ACCOUNT RESPONSE:', res);
 
-  console.log(
-    'FINAL ACCOUNT PAYLOAD:',
-    payload
-  );
+      const response =
+        res?.response ??
+        res?.data?.response ??
+        res?.Response ??
+        res?.Data?.Response;
 
-  // =====================================================
-  // API
-  // =====================================================
+      if (Number(response) === 1) {
+        this.snackBar.open(
+          isUpdate ? 'Account updated successfully.' : 'Account saved successfully.',
+          'Close',
+          { duration: 3000 }
+        );
+
+        this.dialogRef.close(true);
+        return;
+      }
+
+      this.isLoading = false;
+
+      this.snackBar.open(
+        res?.errorMessage ??
+        res?.data?.errorMessage ??
+        res?.ErrorMessage ??
+        res?.Data?.ErrorMessage ??
+        'Failed to save account.',
+        'Close',
+        { duration: 3000 }
+      );
+    },
+
+    error: (err: any) => {
+      console.error('Save Account API Error:', err);
+      console.error('Validation Errors:', err?.error?.errors);
+
+      this.isLoading = false;
+
+      this.snackBar.open(
+        err?.error?.title ?? 'Failed to save account.',
+        'Close',
+        { duration: 4000 }
+      );
+    }
+  });
 
   this.api
     .addEditDataDetail(
@@ -704,30 +639,20 @@ onSubmit(): void {
       payload
     )
     .subscribe({
-
       next: (res: any) => {
-
-        console.log(
-          'SAVE ACCOUNT RESPONSE:',
-          res
-        );
+        console.log('SAVE ACCOUNT RESPONSE:', res);
 
         const response =
-          res?.Data?.Response ??
-          res?.Response;
+          res?.response ??
+          res?.data?.response ??
+          res?.Response ??
+          res?.Data?.Response;
 
-        // =================================================
-        // SUCCESS
-        // =================================================
-
-        if (response === 1) {
-
-          const message = isUpdate
-            ? 'Account updated successfully.'
-            : 'Account saved successfully.';
-
+        if (Number(response) === 1) {
           this.snackBar.open(
-            message,
+            isUpdate
+              ? 'Account updated successfully.'
+              : 'Account saved successfully.',
             'Close',
             {
               duration: 3000,
@@ -737,27 +662,18 @@ onSubmit(): void {
             }
           );
 
-          // Close dialog
-          setTimeout(() => {
-            this.dialogRef.close(true);
-          }, 1000);
-
+          this.dialogRef.close(true);
           return;
         }
 
-        // =================================================
-        // API FAILURE
-        // =================================================
-
         this.isLoading = false;
 
-        const errorMessage =
-          res?.Data?.ErrorMessage ||
-          res?.ErrorMessage ||
-          'Failed to save account.';
-
         this.snackBar.open(
-          errorMessage,
+          res?.errorMessage ??
+          res?.data?.errorMessage ??
+          res?.ErrorMessage ??
+          res?.Data?.ErrorMessage ??
+          'Failed to save account.',
           'Close',
           {
             duration: 3000,
@@ -769,22 +685,15 @@ onSubmit(): void {
       },
 
       error: (err: any) => {
+        console.error('Save Account API Error:', err);
 
-        console.error(
-          'Save Account API Error:',
-          err
-        );
-
-        // Unlock button if API fails
         this.isLoading = false;
 
-        const errorMessage =
-          err?.error?.message ||
-          err?.error?.ErrorMessage ||
-          'Failed to save account.';
-
         this.snackBar.open(
-          errorMessage,
+          err?.error?.message ??
+          err?.error?.errorMessage ??
+          err?.error?.title ??
+          'Failed to save account.',
           'Close',
           {
             duration: 3000,
@@ -796,6 +705,7 @@ onSubmit(): void {
       }
     });
 }
+
 
   // =========================================================
   // CLOSE

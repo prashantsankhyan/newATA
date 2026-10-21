@@ -139,6 +139,8 @@ export class AddEditSubmission {
 // FORMAT: MM/DD/YYYY
 // =====================================================
 
+
+
 getUSAEasternDate(): string {
 
   const now = new Date();
@@ -333,39 +335,39 @@ formatDateOnBlur(controlName: string): void {
     this.addEditPolicyForm =
       this.fb.group({
 
-        SubmissionID: ['0'],
+        submissionID: ['0'],
 
-        AccountID: [this.accountId],
+        accountID: [this.accountId],
 
-        LineID: [''],
+        lineID: [''],
 
-        SubmissionDate: [
+        submissionDate: [
           submissionDate
         ],
 
-        FollowUpDate: [
+        followUpDate: [
           followUpDate
         ],
 
-        CoverageType: [''],
+        coverageType: [''],
 
-        CarrierID: [''],
+        carrierID: [''],
 
-        UnderCarrier: [''],
+        underCarrier: [''],
 
         comment: [''],
 
-        EnteredBy: [
+        enteredBy: [
           this.LoginUserName
         ],
 
-        EnteredDate: [
+        enteredDate: [
           new Date()
         ],
 
-        UpdatedBy: [''],
+        updatedBy: [''],
 
-        Updatedon: [null]
+        updatedon: [null]
 
       });
   }
@@ -375,35 +377,29 @@ formatDateOnBlur(controlName: string): void {
   // SUBMISSION DATE CHANGE
   // =====================================================
 
-  watchSubmissionDate(): void {
 
-    this.addEditPolicyForm
-      .get('SubmissionDate')
-      ?.valueChanges
-      .subscribe((date: string) => {
+watchSubmissionDate(): void {
+  this.addEditPolicyForm
+    .get('submissionDate')
+    ?.valueChanges
+    .subscribe((date: string) => {
+      if (!date) {
+        return;
+      }
 
-        if (!date) {
-          return;
+      const followUpDate = this.addDays(date, 4);
+
+      this.addEditPolicyForm.patchValue(
+        {
+          followUpDate: followUpDate
+        },
+        {
+          emitEvent: false
         }
+      );
+    });
+}
 
-        const followUpDate =
-          this.addDays(
-            date,
-            4
-          );
-
-        this.addEditPolicyForm.patchValue(
-          {
-            FollowUpDate:
-              followUpDate
-          },
-          {
-            emitEvent: false
-          }
-        );
-
-      });
-  }
 
 
   // =====================================================
@@ -421,7 +417,7 @@ formatDateOnBlur(controlName: string): void {
         next: (res: any) => {
 
           this.listOFLineName =
-            res?.LineNames || [];
+            res?.lineNames || [];
 
           this.cdr.detectChanges();
         },
@@ -451,12 +447,12 @@ formatDateOnBlur(controlName: string): void {
         next: (res: any) => {
 
           if (
-            res?.Response === 1 &&
-            Array.isArray(res.Carrier)
+            res?.response === 1 &&
+            Array.isArray(res.carrier)
           ) {
 
             this.listOfCarrier =
-              res.Carrier;
+              res.carrier;
 
           }
           else {
@@ -494,7 +490,7 @@ formatDateOnBlur(controlName: string): void {
 
     const carrierId =
       this.addEditPolicyForm
-        .get('CarrierID')
+        .get('carrierID')
         ?.value;
 
     console.log(
@@ -508,7 +504,7 @@ formatDateOnBlur(controlName: string): void {
 
       this.addEditPolicyForm.patchValue(
         {
-          UnderCarrier: null
+          underCarrier: null
         },
         {
           emitEvent: false
@@ -534,8 +530,8 @@ formatDateOnBlur(controlName: string): void {
           );
 
           this.listOfSubCarrier =
-            res?.Response === 1
-              ? res.SubCarrier || []
+            res?.response === 1
+              ? res.subCarrier || []
               : [];
 
 
@@ -546,7 +542,7 @@ formatDateOnBlur(controlName: string): void {
 
             this.addEditPolicyForm.patchValue(
               {
-                UnderCarrier:
+                underCarrier:
                   subCarrierId
               },
               {
@@ -618,201 +614,231 @@ formatDateOnBlur(controlName: string): void {
   // =====================================================
   // UPDATE / EDIT
   // =====================================================
+private formatDateForInput(value: string | null | undefined): string {
+  if (!value) {
+    return '';
+  }
 
-  update(): void {
+  // ISO date ko MM/DD/YYYY mein convert karein
+  const datePart = value.split('T')[0];
+  const parts = datePart.split('-');
 
+  if (parts.length !== 3) {
+    return '';
+  }
+
+  const [year, month, day] = parts;
+
+  return `${month}/${day}/${year}`;
+}
+
+update(): void {
   this.SubmissionID = this.data?.SubmissionID;
 
-  // ADD mode
   if (
     !this.SubmissionID ||
     this.SubmissionID === 0 ||
     this.SubmissionID === '0'
   ) {
-    this.watchCarrier();
     return;
   }
 
-  // EDIT mode
   this.http
     .getAllDataId(
       ApiUrl.updateSubmission,
       this.SubmissionID
     )
     .subscribe({
-
       next: (res: any) => {
-
         console.log('Submission API Response:', res);
 
-        const submission = res?.Submission?.[0];
+        const submission =
+          res?.submission?.[0] ??
+          res?.Submission?.[0];
 
         if (!submission) {
-          console.warn('Submission not found');
+          console.warn('Submission not found:', res);
           return;
         }
 
-        // Get Line
-        const line = submission?.LineDetail?.[0];
+        const line =
+          submission.lineDetail?.[0] ??
+          submission.LineDetail?.[0] ??
+          {};
 
-        // Get Carrier
-        const carrier = submission?.CarrierDetail?.[0];
+        const carrier =
+          submission.carrierDetail?.[0] ??
+          submission.CarrierDetail?.[0] ??
+          {};
 
-        // Get Under Carrier
         const underCarrier =
-          submission?.UnderCarrierDetail?.[0];
-
+          submission.underCarrierDetail?.[0] ??
+          submission.UnderCarrierDetail?.[0] ??
+          {};
 
         this.addEditPolicyForm.patchValue({
+          submissionID:
+            submission.submissionID ??
+            submission.SubmissionID ??
+            this.SubmissionID,
 
-          AccountID:
-            submission.AccountID ?? null,
+          accountID:
+            submission.accountID ??
+            submission.AccountID ??
+            null,
 
-          LineID:
-            line?.ID ?? null,
+          lineID:
+            line.id ?? line.ID ?? null,
 
-          CarrierID:
-            carrier?.ID ?? null,
+         submissionDate: this.formatDateForInput(
+  submission.submissionDate ?? submission.SubmissionDate
+),
 
-          UnderCarrier:
-            underCarrier?.ID ?? null,
+followUpDate: this.formatDateForInput(
+  submission.followUpDate ?? submission.FollowUpDate
+),
 
-          CoverageType:
-            submission.CoverageType ?? '',
+          coverageType:
+            submission.coverageType ??
+            submission.CoverageType ??
+            '',
+
+          carrierID:
+            carrier.id ?? carrier.ID ?? null,
+
+          underCarrier:
+            underCarrier.id ?? underCarrier.ID ?? null,
 
           comment:
-            submission.comment ?? ''
+            submission.comment ?? '',
 
+          enteredBy:
+            submission.enteredBy ??
+            submission.EnteredBy ??
+            '',
+
+          enteredDate:
+            submission.enteredDate ??
+            submission.EnteredDate ??
+            null,
+
+          updatedBy:
+            submission.updatedBy ??
+            submission.UpdatedBy ??
+            '',
+
+          updatedon:
+            submission.updatedon ??
+            submission.Updatedon ??
+            null
         });
 
-
-        // Account
         this.selectedAccountId =
-          submission.AccountID;
+          submission.accountID ??
+          submission.AccountID ??
+          null;
 
-        // If AccountName is returned in future
         this.selectedAccountName =
-          submission.AccountName ?? '';
+          submission.accountName ??
+          submission.AccountName ??
+          '';
 
-
-        // Load Under Carrier
-        if (underCarrier?.ID) {
-
+        if (carrier.id ?? carrier.ID) {
           this.getListOfSuCarrierb(
-            underCarrier.ID
+            underCarrier.id ?? underCarrier.ID ?? null
           );
-
         }
 
+        this.cdr.detectChanges();
       },
 
-      error: (err) => {
-
-        console.error(
-          'Update API error:',
-          err
-        );
-
+      error: (err: any) => {
+        console.error('Update API error:', err);
       }
-
     });
-
-  this.watchCarrier();
 }
+
 
 
   // =====================================================
   // SUBMIT
   // =====================================================
 
-  onSubmit(): void {
 
-    this.submit = true;
-
-    if (
-      this.addEditPolicyForm.invalid
-    ) {
-
-      this.addEditPolicyForm
-        .markAllAsTouched();
-
-      return;
-    }
-
-
-    const obj =
-      this.addEditPolicyForm
-        .getRawValue();
-
-
-    if (this.SubmissionID) {
-
-      obj['SubmissionID'] =
-        this.SubmissionID;
-
-    }
-
-
-    console.log(
-      'Submission Object:',
-      obj
-    );
-
-
-    this.isLoading = true;
-
-
-    this.http
-      .addEditData(
-        ApiUrl.NewSubmission,
-        obj
-      )
-      .subscribe({
-
-        next: (data: any) => {
-
-          this.isLoading = false;
-
-          const response =
-            data?.Data;
-
-          if (
-            response?.Response === 1
-          ) {
-
-            this.alertMessage =
-              response.ErrorMessage;
-
-            this.dialogRef.close(
-              true
-            );
-
-          }
-          else {
-
-            this.alertMessage =
-              response?.ErrorMessage ||
-              'Something went wrong';
-
-          }
-
-        },
-
-        error: (err) => {
-
-          this.isLoading = false;
-
-          console.error(
-            err
-          );
-
-          this.alertMessage =
-            'Server error occurred';
-
-        }
-
-      });
+  private toApiDate(value: any): string | null {
+  if (!value) {
+    return null;
   }
+
+  // Already ISO format: 2026-09-21T00:00:00
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) {
+    return value;
+  }
+
+  // Convert MM/DD/YYYY to YYYY-MM-DD
+  if (typeof value === 'string') {
+    const parts = value.split('/');
+
+    if (parts.length === 3) {
+      const [month, day, year] = parts;
+
+      if (
+        month.length > 0 &&
+        day.length > 0 &&
+        year.length === 4 &&
+        !isNaN(Number(month)) &&
+        !isNaN(Number(day))
+      ) {
+        return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}T00:00:00`;
+      }
+    }
+  }
+
+  return null;
+}
+
+onSubmit(): void {
+  if (this.addEditPolicyForm.invalid) {
+    this.addEditPolicyForm.markAllAsTouched();
+    return;
+  }
+
+  const obj = this.addEditPolicyForm.getRawValue();
+
+  obj.submissionDate = this.toApiDate(obj.submissionDate);
+  obj.followUpDate = this.toApiDate(obj.followUpDate);
+
+  if (this.SubmissionID) {
+    obj.submissionID = Number(this.SubmissionID);
+  }
+
+  console.log('Submission API Payload:', obj);
+
+  this.http.addEditData(ApiUrl.NewSubmission, obj).subscribe({
+    next: (data: any) => {
+      const response = data?.Data ?? data;
+
+      if (response?.response === 1 || response?.Response === 1) {
+        this.alertMessage =
+          response?.errorMessage ?? response?.ErrorMessage ?? 'Success';
+
+        this.dialogRef.close(true);
+      } else {
+        this.alertMessage =
+          response?.errorMessage ??
+          response?.ErrorMessage ??
+          'Something went wrong';
+      }
+    },
+    error: (err: any) => {
+      console.error('Submission API Error:', err);
+      console.error('Validation Errors:', err?.error?.errors);
+
+      this.alertMessage =
+        err?.error?.title ?? 'Unable to save submission.';
+    }
+  });
+}
 
 
   // =====================================================

@@ -75,7 +75,35 @@ export class AllApiService {
     json
   );
 }
+
+addEditDataUpdateAccout(
+  url: string,
+  json: any,
+  responseType: 'json' | 'text' = 'json'
+): Observable<any> {
+  const apiUrl = `${environment.apiBaseUrl}${url}`;
+
+  if (responseType === 'text') {
+    return this.http.post(apiUrl, json, {
+      responseType: 'text'
+    });
+  }
+
+  return this.http.post<any>(apiUrl, json);
+}
+
  
+addEditFormDataNew(
+  url: string,
+  productData: FormData
+): Observable<any> {
+
+  const apiUrl = `${environment.apiBaseUrl}${url}`;
+
+  return this.http.post(apiUrl, productData, {
+    responseType: 'text'
+  });
+}
 
 addEditDataCheck(
   url: string,

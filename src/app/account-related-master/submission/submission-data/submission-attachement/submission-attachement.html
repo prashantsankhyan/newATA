@@ -200,7 +200,7 @@
 
                   <div class="fw-semibold file-name">
 
-                    {{ file.FileName }}
+                    {{ file.fileName }}
 
                   </div>
 
@@ -208,7 +208,7 @@
                     class="text-muted"
                   >
 
-                    {{ file.FileType }}
+                    {{ file.fileType }}
 
                   </small>
 
@@ -227,7 +227,7 @@
                 [title]="file.Description"
               >
 
-                {{ file.Description || '-' }}
+                {{ file.description || '-' }}
 
               </span>
 
@@ -239,7 +239,7 @@
 
               <span class="date-text">
 
-                {{ formatDate(file.EnteredDate) }}
+                {{ formatDate(file.enteredDate) }}
 
               </span>
 
@@ -261,7 +261,7 @@
 
                 <span>
 
-                  {{ file.EnteredBy || '-' }}
+                  {{ file.enteredBy || '-' }}
 
                 </span>
 

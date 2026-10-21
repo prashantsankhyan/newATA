@@ -3,6 +3,11 @@ import { RouterModule, Routes } from '@angular/router';
 import { Dashboard } from './dashboard';
 
 const routes: Routes = [
+ {
+  path: '',
+  redirectTo: 'accountMaster',
+  pathMatch: 'full'
+},
   {
     path:'',component:Dashboard,children:[
        {

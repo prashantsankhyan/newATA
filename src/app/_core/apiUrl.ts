@@ -14,8 +14,33 @@ updateSubmission:'Submission/GetSubmissionById',
 deleteSubmission:'Submission/DeleteSubmission',
 newUploadSubmissionFile:'Submission/UploadSubmissionFiles',
 NewGetAllSubmissionFile:'Submission/GetAllSubmissionFiles',
+
+
 addSubmissionSection:'Submission/PostSubmissionSelections',
 getSubmissionSection:'Submission/GetAllSubmissionSelections',
+getNewAccountFile:'NewAccount/GetAllNewAccountFilesByAccountID',
+getNewSubmission:'Submission/GetSubmissionByAccountId',
+submissionFile:'Submission/GetAllSubmissionFilesBySubmissionId',
+
+
+//Quote//
+
+getAllQuote:'Quotes/GetAllNewQuote',
+getQuoteById:'Quotes/GetAllNewQuoteByQuoteID',
+getQuoteByAccountId:'Quotes/GetAllNewQuoteByAccountID',
+updateQuote:'Quotes/PostNewQuote',
+updateQuoteFIle:'Quotes/UploadMultiFiles',
+getQuoteFile:'Quotes/GetAllFileDetails',
+getFileOfQuoteWithQuote:'Quotes/GetAllFileDetailsByQuoteId',
+
+
+//NEw Piolicy //]
+addNewPolicy:'NewPolicy/PostNewPolicy',
+getNewPolicy:'GetAllNewPolicyByAccountID',
+editById:'GetAllNewPolicyByPolicyID',
+deleteNewPolicy:'NewPolicy/DeleteNewPolicy',
+
+
 
 
 

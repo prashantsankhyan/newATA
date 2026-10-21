@@ -10,14 +10,14 @@
       </div>
 
       <div>
-        <h5>Quotes</h5>
+        <h5>Account File</h5>
         <p>Upload and add a description for your file</p>
       </div>
 
     </div>
 
 
-    <form>
+    <form [formGroup] ="addEditAttachmentForm">
 
       <!-- Upload Section -->
       <div class="form-section">
@@ -145,6 +145,7 @@
 
   <button
     type="button"
+    (click)="onSubmit()"
     class="btn btn-upload"
     >
     <i class="fas fa-cloud-upload-alt"></i>

@@ -12,8 +12,24 @@ import { Router, RouterLink, RouterModule, RouterOutlet } from '@angular/router'
 export class AccountNavBar {
 sidebarCollapsed = false;
   mobileSidebarOpen = false;
+  accountName:any;
+  lookUpCode:any;
 
   constructor(private router: Router) {}
+   ngOnInit(): void {
+
+    this.accountName =
+      localStorage.getItem('AccountName') || '';
+
+       this.lookUpCode = localStorage.getItem('lookUpCode') || '';
+      
+if (!this.lookUpCode.trim()) {
+  this.router.navigateByUrl('/dashboard/accountMaster');
+  return;
+}
+      
+
+  }
 
   toggleSidebar(): void {
     this.sidebarCollapsed = !this.sidebarCollapsed;
@@ -41,6 +57,9 @@ sidebarCollapsed = false;
     this.router.navigate(['/login']);
   }
 
+ goBackToDashboard(): void {
+  this.router.navigate(['/dashboard/accountMaster']);
+}
   @HostListener('window:resize', ['$event'])
   onResize(event: Event): void {
     const width = (event.target as Window).innerWidth;

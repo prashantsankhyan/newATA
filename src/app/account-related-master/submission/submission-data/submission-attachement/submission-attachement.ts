@@ -148,16 +148,12 @@ submitSelections(): void {
 }
 
 getSubmissionSelections(): void {
-
   if (!this.submissionId) {
     console.log('Submission ID not available');
     return;
   }
 
-  console.log(
-    'Loading selections for:',
-    this.submissionId
-  );
+  console.log('Loading selections for:', this.submissionId);
 
   this.http
     .getAllDataId(
@@ -165,55 +161,40 @@ getSubmissionSelections(): void {
       this.submissionId
     )
     .subscribe({
-
       next: (response: any) => {
+        console.log('Submission Selections Response:', response);
 
-        console.log(
-          'Submission Selections Response:',
-          response
-        );
+        // Support lowercase and PascalCase responses
+        const selections =
+          response?.submissionSelections ??
+          response?.SubmissionSelections ??
+          [];
 
         const saved =
-          response?.SubmissionSelections?.[0]
-            ?.SelectedSelections;
+          selections?.[0]?.selectedSelections ??
+          selections?.[0]?.SelectedSelections ??
+          '';
 
-        if (saved) {
-
-          this.selectedSelections =
-            saved
+        this.selectedSelections = saved
+          ? saved
               .split(',')
               .map((x: string) => x.trim())
-              .filter((x: string) => x);
-
-        } else {
-
-          this.selectedSelections = [];
-
-        }
+              .filter((x: string) => x.length > 0)
+          : [];
 
         console.log(
           'Selected Selections:',
           this.selectedSelections
         );
 
-        // Force UI update
         this.cdr.detectChanges();
-
       },
 
       error: (error: any) => {
-
-        console.error(
-          'Get submission selections error:',
-          error
-        );
-
+        console.error('Get submission selections error:', error);
         this.selectedSelections = [];
-
         this.cdr.detectChanges();
-
       }
-
     });
 }
 
@@ -226,7 +207,7 @@ getSubmissionSelections(): void {
     this.showSpiner = true;
 
     this.http
-      .getAllData(ApiUrl.NewGetAllSubmissionFile)
+      .getAllDataId(ApiUrl.submissionFile,this.submissionId)
       .subscribe({
 
         next: (data: any) => {
@@ -238,18 +219,18 @@ getSubmissionSelections(): void {
 
 
           const attachments =
-            data?.AttachmentDetail || [];
+            data?.attachmentDetail || [];
 
 
           // Latest uploaded file first
           attachments.sort(
             (a: any, b: any) =>
               new Date(
-                b.EnteredDate || 0
+                b.enteredDate || 0
               ).getTime()
               -
               new Date(
-                a.EnteredDate || 0
+                a.enteredDate || 0
               ).getTime()
           );
 
@@ -295,77 +276,58 @@ getSubmissionSelections(): void {
   // SEARCH
   // =========================================================
 
-  get filteredAttachments(): any[] {
+get filteredAttachments(): any[] {
+  const list = this.listOfAllFatchData || [];
 
-    const term =
-      (this.searchTerm || '')
-        .trim()
-        .toLowerCase();
+  const term = (this.searchTerm || '')
+    .trim()
+    .toLowerCase();
 
+  if (!term) {
+    return list;
+  }
 
-    if (!term) {
-
-      return this.listOfAllFatchData;
-
+  return list.filter((item: any) => {
+    if (!item) {
+      return false;
     }
 
+    return Object.keys(item).some((key: string) => {
+      const value = item[key];
 
-    return this.listOfAllFatchData.filter(
-      (item: any) => {
-
-        return Object.keys(item).some(
-          (key: string) => {
-
-            const value = item[key];
-
-
-            if (value == null) {
-
-              return false;
-
-            }
-
-
-            // Date search
-            if (key === 'EnteredDate') {
-
-              const date =
-                new Date(value);
-
-
-              const formattedDate =
-                ('0' +
-                  (date.getMonth() + 1)
-                ).slice(-2)
-                + '/'
-                +
-                ('0' +
-                  date.getDate()
-                ).slice(-2)
-                + '/'
-                +
-                date.getFullYear();
-
-
-              return formattedDate
-                .toLowerCase()
-                .includes(term);
-
-            }
-
-
-            return value
-              .toString()
-              .toLowerCase()
-              .includes(term);
-
-          }
-        );
-
+      if (value === null || value === undefined) {
+        return false;
       }
-    );
 
-  }
+      // Date search
+      if (
+        key.toLowerCase() === 'entereddate' ||
+        key.toLowerCase() === 'entereddatetime'
+      ) {
+        const date = new Date(value);
+
+        if (isNaN(date.getTime())) {
+          return value.toString().toLowerCase().includes(term);
+        }
+
+        const mm = String(date.getMonth() + 1).padStart(2, '0');
+        const dd = String(date.getDate()).padStart(2, '0');
+        const yyyy = date.getFullYear();
+
+        const formattedDate = `${mm}/${dd}/${yyyy}`;
+        const isoDate = `${yyyy}-${mm}-${dd}`;
+
+        return (
+          formattedDate.includes(term) ||
+          isoDate.includes(term) ||
+          date.toDateString().toLowerCase().includes(term)
+        );
+      }
+
+      return String(value).toLowerCase().includes(term);
+    });
+  });
+}
 
 
   // =========================================================
@@ -507,7 +469,7 @@ getSubmissionSelections(): void {
 
 
     const httpsFileUrl =
-      file.FileUrl.replace(
+      file.fileUrl.replace(
         'http://',
         'https://'
       );

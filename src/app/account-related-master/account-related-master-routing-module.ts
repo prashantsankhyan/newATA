@@ -4,6 +4,11 @@ import { AccountRelatedMaster } from './account-related-master';
 
 const routes: Routes = [
   {
+
+    path:'',redirectTo:'accountFile',pathMatch:'full',
+
+  },
+  {
     path:'',component:AccountRelatedMaster,children:[
       {
          

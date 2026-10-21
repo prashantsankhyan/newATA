@@ -75,242 +75,111 @@ filteredSubmissionList: any[] = [];
   // GET ALL SUBMISSIONS
   // =========================================================
 
- getAllSubmission(): void {
 
+getAllSubmission(): void {
   this.showSpiner = true;
 
   this.http
-    .getAllData(ApiUrl.getAllSubmission)
+    .getAllDataId(ApiUrl.getNewSubmission,this.accountId)
     .subscribe({
-
       next: (data: any) => {
+        console.log('FULL SUBMISSION RESPONSE:', data);
 
-        console.log(
-          'FULL SUBMISSION RESPONSE:',
-          data
-        );
-
-
-        // =====================================================
-        // CHECK API RESPONSE
-        // =====================================================
+        // API response uses lowercase/camelCase property names
+        const submissions = data?.submission;
 
         if (
-          data?.Response !== 1 ||
-          !Array.isArray(data?.Submission)
+          data?.response !== 1 ||
+          !Array.isArray(submissions)
         ) {
-
           this.listOfAllFatchData = [];
           this.filteredSubmissionList = [];
-
           this.showSpiner = false;
-
           this.cdr.detectChanges();
-
           return;
         }
 
-
-        // =====================================================
-        // GET SUBMISSION DATA
-        // =====================================================
-
-        const submissions = data.Submission;
-
-
-        // =====================================================
-        // PREPARE SUBMISSION DATA
-        // =====================================================
-
-        this.listOfAllFatchData =
-          submissions.map((submission: any) => {
-
-            const line =
-              submission.LineDetail?.[0] || {};
-
-            const carrier =
-              submission.CarrierDetail?.[0] || {};
-
+        this.listOfAllFatchData = submissions.map(
+          (submission: any) => {
+            const line = submission.lineDetail?.[0] ?? {};
+            const carrier = submission.carrierDetail?.[0] ?? {};
             const underCarrier =
-              submission.UnderCarrierDetail?.[0] || {};
-
+              submission.underCarrierDetail?.[0] ?? {};
 
             return {
-
               ...submission,
 
-
-              // =================================================
               // BASIC
-              // =================================================
+              SubmissionID: submission.submissionID ?? null,
+              AccountID: submission.accountID ?? null,
+              CoverageType: submission.coverageType ?? '',
+              comment: submission.comment ?? '',
+              EnteredBy: submission.enteredBy ?? '',
+              EnteredDate: submission.enteredDate ?? null,
+              UpdatedBy: submission.updatedBy ?? '',
+              Updatedon: submission.updatedon ?? null,
 
-              SubmissionID:
-                submission.SubmissionID ?? null,
+              // DATES
+              SubmissionDate: submission.submissionDate ?? null,
+              FollowUpDate: submission.followUpDate ?? null,
 
-              AccountID:
-                submission.AccountID ?? null,
-
-              CoverageType:
-                submission.CoverageType ?? '',
-
-              comment:
-                submission.comment ?? '',
-
-              EnteredBy:
-                submission.EnteredBy ?? '',
-
-              EnteredDate:
-                submission.EnteredDate ?? null,
-
-              UpdatedBy:
-                submission.UpdatedBy ?? '',
-
-              Updatedon:
-                submission.Updatedon ?? null,
-
-
-              // =================================================
-              // DATE
-              // =================================================
-
-              SubmissionDate:
-                submission.SubmissionDate ?? null,
-
-              FollowUpDate:
-                submission.FollowUpDate ?? null,
-
-
-              // =================================================
               // LINE
-              // =================================================
+              LineID: line.id ?? null,
+              LineCode: line.lineCode ?? '',
+              LineName: line.lineName ?? '',
 
-              LineID:
-                line.ID ?? null,
-
-              LineCode:
-                line.LineCode ?? '',
-
-              LineName:
-                line.LineName ?? '',
-
-
-              // =================================================
               // CARRIER
-              // =================================================
+              CarrierID: carrier.id ?? null,
+              CarrierName: carrier.carrierName ?? '',
+              CarrierNAIC: carrier.naic ?? '',
+              CarrierEmail: carrier.emailID ?? '',
 
-              CarrierID:
-                carrier.ID ?? null,
-
-              CarrierName:
-                carrier.CarrierName ?? '',
-
-              CarrierNAIC:
-                carrier.NAIC ?? '',
-
-              CarrierEmail:
-                carrier.EmailID ?? '',
-
-
-              // =================================================
               // UNDER CARRIER
-              // =================================================
-
-              UnderCarrierID:
-                underCarrier.ID ?? null,
-
-              UnderCarrierName:
-                underCarrier.Address ?? '',
-
-              UnderCarrierNAIC:
-                underCarrier.NAIC ?? ''
-
+              UnderCarrierID: underCarrier.id ?? null,
+              UnderCarrierName: underCarrier.address ?? '',
+              UnderCarrierNAIC: underCarrier.naic ?? ''
             };
-
-          });
-
-
-        // =====================================================
-        // SORT LATEST SUBMISSION FIRST
-        // =====================================================
-
-        this.listOfAllFatchData.sort(
-          (a: any, b: any) => {
-
-            const dateA =
-              a.SubmissionDate
-                ? new Date(a.SubmissionDate).getTime()
-                : 0;
-
-            const dateB =
-              b.SubmissionDate
-                ? new Date(b.SubmissionDate).getTime()
-                : 0;
-
-            return dateB - dateA;
-
           }
         );
 
+        // Latest submission first
+        this.listOfAllFatchData.sort(
+          (a: any, b: any) => {
+            const dateA = a.SubmissionDate
+              ? new Date(a.SubmissionDate).getTime()
+              : 0;
 
-        // =====================================================
-        // INITIAL FILTERED LIST
-        // =====================================================
+            const dateB = b.SubmissionDate
+              ? new Date(b.SubmissionDate).getTime()
+              : 0;
+
+            return dateB - dateA;
+          }
+        );
 
         this.filteredSubmissionList = [
           ...this.listOfAllFatchData
         ];
 
-
-        // =====================================================
-        // LOG
-        // =====================================================
-
         console.log(
-          'SUBMISSION DATA:',
+          'MAPPED SUBMISSIONS:',
           this.listOfAllFatchData
         );
 
-
-        console.log(
-          'FILTERED SUBMISSION DATA:',
-          this.filteredSubmissionList
-        );
-
-
-        // =====================================================
-        // FINISHED
-        // =====================================================
-
         this.showSpiner = false;
-
         this.cdr.detectChanges();
-
       },
 
-
-      // =====================================================
-      // ERROR
-      // =====================================================
-
       error: (error: any) => {
-
-        console.error(
-          'Get submission error:',
-          error
-        );
+        console.error('Get submission error:', error);
 
         this.listOfAllFatchData = [];
-
         this.filteredSubmissionList = [];
-
         this.showSpiner = false;
 
         this.cdr.detectChanges();
-
       }
-
     });
-
 }
 
 

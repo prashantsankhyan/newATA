@@ -37,7 +37,7 @@
 
           <select
             class="form-select"
-            formControlName="LineID">
+            formControlName="lineID">
 
             <option [ngValue]="null">
               Select Line
@@ -45,9 +45,9 @@
 
             <option
               *ngFor="let line of listOFLineName"
-              [ngValue]="line.ID">
+              [ngValue]="line.id">
 
-              {{ line.LineName }}
+              {{ line.lineName }}
 
             </option>
 
@@ -67,12 +67,12 @@
   <input
     type="text"
     class="form-control"
-    formControlName="SubmissionDate"
+    formControlName="submissionDate"
     placeholder="MM/DD/YYYY"
     maxlength="10"
     autocomplete="off"
     inputmode="numeric"
-    (blur)="formatDateOnBlur('SubmissionDate')">
+    (blur)="formatDateOnBlur('submissionDate')">
 
 </div>
 
@@ -88,12 +88,12 @@
   <input
     type="text"
     class="form-control"
-    formControlName="FollowUpDate"
+    formControlName="followUpDate"
     placeholder="MM/DD/YYYY"
     maxlength="10"
     autocomplete="off"
     inputmode="numeric"
-    (blur)="formatDateOnBlur('FollowUpDate')">
+    (blur)="formatDateOnBlur('followUpDate')">
 
 </div>
 
@@ -109,7 +109,7 @@
           <input
             type="text"
             class="form-control"
-            formControlName="CoverageType"
+            formControlName="coverageType"
             placeholder="Enter coverage type">
 
         </div>
@@ -127,7 +127,7 @@
             type="text"
             class="form-control"
              [value]="LoginUserName"
-  readonly
+              readonly
             placeholder="Enter employee name">
 
         </div>
@@ -143,7 +143,7 @@
 
           <select
             class="form-select"
-            formControlName="CarrierID"
+            formControlName="carrierID"
             (change)="getListOfSuCarrierb()">
 
             <option [ngValue]="null">
@@ -152,9 +152,9 @@
 
             <option
               *ngFor="let carrier of listOfCarrier"
-              [ngValue]="carrier.ID">
+              [ngValue]="carrier.id">
 
-              {{ carrier.CarrierName }}
+              {{ carrier.carrierName }}
 
             </option>
 
@@ -173,7 +173,7 @@
 
   <select
     class="form-select"
-    formControlName="UnderCarrier">
+    formControlName="underCarrier">
 
     <option [ngValue]="null">
       Select Under Carrier
@@ -181,9 +181,9 @@
 
     <option
       *ngFor="let subCarrier of listOfSubCarrier"
-      [ngValue]="subCarrier.ID">
+      [ngValue]="subCarrier.id">
 
-      {{ subCarrier.Address }}
+      {{ subCarrier.address }}
 
     </option>
 

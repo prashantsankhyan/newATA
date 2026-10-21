@@ -106,7 +106,7 @@ export class AddAccountAttachment implements OnInit {
 
     this.userName =
       sessionStorage.getItem('UserName');
-      alert(this.userName)
+    
 
     this.AccountName =
       localStorage.getItem('AccountName');
@@ -131,17 +131,17 @@ export class AddAccountAttachment implements OnInit {
           Validators.required
         ],
 
-        NewAccountID: [
+        newAccountID: [
           this.accountId,
           Validators.required
         ],
 
-        Description: [
+        description: [
           '',
           Validators.required
         ],
 
-        EnteredBy: [
+        enteredBy: [
           this.userName || ''
         ]
 
@@ -351,7 +351,7 @@ export class AddAccountAttachment implements OnInit {
 
   onSubmit(): void {
 
-    alert('0')
+  
     this.submit = true;
 
     if (
@@ -408,9 +408,9 @@ export class AddAccountAttachment implements OnInit {
     // ================================================
 
     productFormData.append(
-      'NewAccountID',
+      'newAccountID',
       this.addEditAttachmentForm
-        .get('NewAccountID')
+        .get('newAccountID')
         ?.value || ''
     );
 
@@ -420,9 +420,9 @@ export class AddAccountAttachment implements OnInit {
     // ================================================
 
     productFormData.append(
-      'Description',
+      'description',
       this.addEditAttachmentForm
-        .get('Description')
+        .get('description')
         ?.value || ''
     );
 
@@ -432,9 +432,9 @@ export class AddAccountAttachment implements OnInit {
     // ================================================
 
     productFormData.append(
-      'EnteredBy',
+      'enteredBy',
       this.addEditAttachmentForm
-        .get('EnteredBy')
+        .get('enteredBy')
         ?.value || ''
     );
 
@@ -456,46 +456,36 @@ export class AddAccountAttachment implements OnInit {
   // API UPLOAD
   // =====================================================
 
-  private _addProduct(
-    productData: FormData
-  ): void {
 
-    this.showFiv = false;
+private _addProduct(productData: FormData): void {
+  this.showFiv = false;
 
-    this.http
-      .addEditFormData(
-        ApiUrl.ulloadnewAccount,
-        productData
-      )
-      .subscribe({
+  this.http
+    .addEditDataUpdateAccout(
+      ApiUrl.ulloadnewAccount,
+      productData,
+      'text'
+    )
+    .subscribe({
+      next: (response: string) => {
+        console.log('Upload response:', response);
 
-        next: (data: any) => {
+        this.changeLocation();
+        this.onNoClick1();
+      },
 
-          console.log(
-            'Upload response:',
-            data
-          );
+      error: (error: any) => {
+        console.error('File upload error:', {
+          status: error.status,
+          message: error.message,
+          response: error.error,
+          url: error.url
+        });
 
-          this.changeLocation();
-
-          this.onNoClick1();
-
-        },
-
-        error: (error) => {
-
-          console.error(
-            'File upload error:',
-            error
-          );
-
-          this.showFiv = true;
-
-        }
-
-      });
-
-  }
+        this.showFiv = true;
+      }
+    });
+}
 
 
   // =====================================================
