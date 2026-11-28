@@ -1,1 +1,74 @@
-<p>billing works!</p>
+<div class="billing-layout">
+
+  <!-- Navbar -->
+  <nav class="billing-navbar">
+
+    <div class="navbar-left">
+      <div class="brand">
+        <mat-icon>account_balance</mat-icon>
+        <span>Billing</span>
+      </div>
+    </div>
+
+    <div class="navbar-menu">
+
+      <!-- <a
+        routerLink="dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-item">
+        <mat-icon>dashboard</mat-icon>
+        <span>Dashboard</span>
+      </a> -->
+
+      <!-- <a
+        routerLink="sales"
+        routerLinkActive="active"
+        class="nav-item">
+        <mat-icon>point_of_sale</mat-icon>
+        <span>Sales</span>
+      </a> -->
+
+      <!-- <a
+        routerLink="purchase"
+        routerLinkActive="active"
+        class="nav-item">
+        <mat-icon>shopping_cart</mat-icon>
+        <span>Purchase</span>
+      </a> -->
+
+       <a
+        routerLink="./transaction"
+        routerLinkActive="active"
+
+        class="nav-item">
+        <mat-icon>payments</mat-icon>
+        <span>Payment</span>
+      </a>
+
+      <a
+        routerLink="billingAttachemnt"
+        routerLinkActive="active"
+        
+        class="nav-item">
+        <mat-icon>receipt_long</mat-icon>
+        <span>Attachment</span>
+      </a>
+
+     
+
+      
+
+    </div>
+
+  </nav>
+
+
+  <!-- Page Content -->
+  <main class="billing-content">
+
+    <router-outlet></router-outlet>
+
+  </main>
+
+</div>

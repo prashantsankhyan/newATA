@@ -1,0 +1,149 @@
+.custom-table-wrapper {
+  height: 450px;
+  max-height: 450px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border-top: 1px solid #dee2e6;
+}
+
+.custom-table {
+  min-width: 850px;
+  font-size: 14px;
+}
+
+.custom-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  background: #f8f9fa;
+  color: #495057;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  padding: 12px 16px;
+  white-space: nowrap;
+
+  border-bottom: 1px solid #dee2e6;
+}
+
+.custom-table tbody td {
+  padding: 12px 16px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.custom-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.custom-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.custom-table .btn {
+  width: 34px;
+  height: 34px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 6px;
+}
+
+.btn-primary {
+  border-radius: 7px;
+  font-weight: 500;
+}
+
+.custom-table-wrapper::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.custom-table-wrapper::-webkit-scrollbar-track {
+  background: #f1f3f5;
+}
+
+.custom-table-wrapper::-webkit-scrollbar-thumb {
+  background: #adb5bd;
+  border-radius: 10px;
+}
+
+.custom-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #868e96;
+}
+
+@media (max-width: 768px) {
+
+  .custom-table-wrapper {
+    height: 450px;
+    max-height: 450px;
+  }
+
+  .custom-table {
+    min-width: 750px;
+  }
+
+  .custom-table thead th,
+  .custom-table tbody td {
+    padding: 10px 12px;
+  }
+}
+
+.search-box {
+  max-width: 350px;
+}
+
+.search-icon {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #6c757d;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+}
+
+.search-icon::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 2px;
+  background: #6c757d;
+  transform: rotate(45deg);
+  right: -6px;
+  bottom: -3px;
+  border-radius: 2px;
+}
+
+.custom-table tbody tr {
+  cursor: pointer;
+}
+
+.custom-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+::ng-deep .mat-mdc-menu-panel {
+  background-color: #ffffff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+::ng-deep .mat-mdc-menu-item {
+  background-color: #ffffff !important;
+}
+
+::ng-deep .mat-mdc-menu-item:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.custom-table tbody tr.table-warning > td {
+  background-color: #fff3cd !important;
+}
+
+.custom-table tbody tr.table-normal > td {
+  background-color: #ffffff;
+}

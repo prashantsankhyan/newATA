@@ -49,6 +49,24 @@ const routes: Routes = [
         path:'endrosement',
         loadChildren:()=>import('./endrosement/endrosement-module').then(m=>m.EndrosementModule)
     
+      },
+       {
+         
+        path:'billing',
+        loadChildren:()=>import('./billing/billing-module').then(m=>m.BillingModule)
+    
+      },
+        {
+         
+        path:'claim',
+        loadChildren:()=>import('./claims/claims-module').then(m=>m.ClaimsModule)
+    
+      },
+       {
+         
+        path:'lossRun',
+        loadChildren:()=>import('./loss-run/loss-run-module').then(m=>m.LossRunModule)
+    
       }
     ]
   }

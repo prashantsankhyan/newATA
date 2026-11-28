@@ -35,6 +35,8 @@ fileSelections: string[] = [
   'Carrier Software',
   'CAB Reports'
 ];
+LineCode: string = '';
+LineName: string = '';
 
 constructor(
     private dialog: MatDialog,private router: Router,private route: ActivatedRoute,
@@ -49,6 +51,10 @@ ngOnInit(): void {
     console.log('ALL QUERY PARAMS:', params);
 
     const submissionId = params['SubmissionID'];
+
+      this.LineCode = params['LineCode'] || '';
+    this.LineName = params['LineName'] || '';
+    console.log('this.LineName',this.LineName)
 
     console.log('Raw SubmissionID:', submissionId);
 
@@ -498,7 +504,8 @@ addSubmissionData(): void {
       maxWidth: '95vw',
       maxHeight: '100vh',
       data: {
-        submissionId: this.submissionId
+        submissionId: this.submissionId,
+        LineName:this.LineName
       }
     }
   );

@@ -54,6 +54,25 @@
           </div>
         </div>
 
+        <div class="col-xl-3 col-lg-4 col-md-6">
+          <div class="form-floating">
+             <select
+              class="form-select"
+              id="producerID"
+              formControlName="producerID"
+            >
+              <option value="0">Select Producer By</option>
+              <option
+                *ngFor="let p of listOfProducer"
+                [value]="p.producerID"
+              >
+                {{ p.fieldName }} - ({{ p.assignEmployee }}) 
+              </option>
+            </select>
+            <label for="producerID">Producer</label>
+          </div>
+        </div>
+
         <!-- DBA -->
         <div class="col-xl-3 col-lg-4 col-md-6">
           <div class="form-floating">

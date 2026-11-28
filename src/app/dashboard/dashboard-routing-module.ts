@@ -14,6 +14,10 @@ const routes: Routes = [
         path:'accountMaster',
         loadChildren:()=>import('./account-master/account-master-module').then(m=>m.AccountMasterModule)
       },
+      {
+        path:'producser',
+        loadChildren:()=>import('./producer/producer-module').then(m=>m.ProducerModule)
+      },
     ]
   }
 ];

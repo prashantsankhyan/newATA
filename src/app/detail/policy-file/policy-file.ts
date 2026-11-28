@@ -11,7 +11,7 @@ import { AddEditPolicyFile } from './add-edit-policy-file/add-edit-policy-file';
   styleUrl: './policy-file.scss',
 })
 export class PolicyFile {
-constructor(
+ constructor(
     private dialog: MatDialog,private router: Router
   ) {}
 

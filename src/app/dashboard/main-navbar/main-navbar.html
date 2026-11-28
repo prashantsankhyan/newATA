@@ -75,6 +75,22 @@
         </span>
 
       </a>
+      <a
+        matRipple
+        routerLink="./producser"
+        routerLinkActive="active"
+        class="sidebar-item"
+        matTooltip="Reports"
+        [matTooltipDisabled]="!sidebarCollapsed"
+        (click)="closeMobileSidebar()">
+
+        <mat-icon>bar_chart</mat-icon>
+
+        <span class="menu-text">
+          PRODUCER
+        </span>
+
+      </a>
 
 
       <!-- ========================================= -->
@@ -311,6 +327,7 @@
         </span>
 
       </a>
+        
 
 
       <div class="menu-section-title mt-3">
@@ -498,9 +515,7 @@
         [matMenuTriggerFor]="userMenu"
         class="user-profile-button">
 
-        <div class="user-avatar">
-          PS
-        </div>
+       
 
         <div class="user-info">
 

@@ -98,6 +98,9 @@
       <th>
         Location
       </th>
+      <th>
+        Enter By
+      </th>
 
       <th>
         Status
@@ -133,9 +136,7 @@
       <td 
        
   (mouseenter)="showClientHover(account, $event)"
-  (mouseleave)="hideClientHover()"
- 
-  >
+  (mouseleave)="hideClientHover()">
         {{ i + 1 }}
       </td>
 
@@ -156,9 +157,14 @@
             {{ account.AccountName || 'N/A' }}
           </div>
 
+        
           <small class="text-muted">
-            {{ account.AccountType || 'Customer' }}
-          </small>
+  {{ account.producerDetail?.[0]?.fieldName }}
+  - 
+  {{ account.producerDetail?.[0]?.assignEmployee }}
+</small>
+
+
 
         </div>
 
@@ -301,6 +307,9 @@
 
         </ng-template>
 
+      </td>
+      <td>
+        {{account.enteredBy}}
       </td>
 
 

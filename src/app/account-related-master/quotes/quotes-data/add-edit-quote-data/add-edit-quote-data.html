@@ -46,7 +46,7 @@
             <span>*</span>
           </label>
 
-    <select class="form-select" formControlName="SubmissionID" (change)="onSubmissionChange($event)" >
+    <select class="form-select" formControlName="SubmissionID"  (change)="onSubmissionChange($event)"  [class.is-invalid]="f['SubmissionID'].invalid && f['SubmissionID'].touched" >
   <option [ngValue]="null">Select Submission</option>
 
   <option
@@ -57,7 +57,16 @@
     - Submission: {{ submission.submissionDate | date:'MM/dd/yyyy' }}
     - Follow-up: {{ submission.followUpDate | date:'MM/dd/yyyy' }}
   </option>
+  
 </select>
+  
+  <div
+    class="invalid-feedback"
+    *ngIf="f['SubmissionID'].hasError('required') && f['SubmissionID'].touched">
+
+    Please select Submission.
+
+  </div>
 
         </div>
 
@@ -81,7 +90,16 @@
     placeholder="MM/DD/YYYY"
     maxlength="10"
     (input)="onEffectiveDateInput($event)"
+    [class.is-invalid]="f['EffectiveDate'].invalid && f['EffectiveDate'].touched"
   />
+  
+ <div
+    class="invalid-feedback"
+    *ngIf="f['EffectiveDate'].hasError('required') && f['EffectiveDate'].touched">
+
+     Enter Date
+
+  </div>
           </div>
 
         </div>
@@ -144,7 +162,7 @@
             <select
             class="form-select"
             formControlName="CarrierID"
-            (change)="getListOfSuCarrierb()">
+            (change)="getListOfSuCarrierb()" [class.is-invalid]="f['CarrierID'].invalid && f['CarrierID'].touched">
 
             <option [ngValue]="null">
               Select Carrier
@@ -159,7 +177,13 @@
             </option>
 
           </select>
+ <div
+    class="invalid-feedback"
+    *ngIf="f['CarrierID'].hasError('required') && f['CarrierID'].touched">
 
+    Please select Carrier.
+
+  </div>
         </div>
 
 
@@ -201,7 +225,7 @@
             <span>*</span>
           </label>
 
-           <select class="form-select formControl mt-1"  formControlName ="State"  >
+           <select class="form-select formControl mt-1"  formControlName ="State" [class.is-invalid]="f['State'].invalid && f['State'].touched" >
                             <option hidden value=""    >Select State </option>
                             <option  value="AL">AL</option>
                             <option value="Ak">Ak</option>
@@ -262,6 +286,13 @@
                             
                            
                           </select>
+                          <div
+    class="invalid-feedback"
+    *ngIf="f['State'].hasError('required') && f['State'].touched">
+
+    Please select State.
+
+  </div>
 
         </div>
           <div class="col-md-4">
@@ -271,7 +302,7 @@
             <span>*</span>
           </label>
 
-           <select class="form-select formControl mt-1"  formControlName ="State"  >
+           <select class="form-select formControl mt-1"  formControlName="QuoteType" [class.is-invalid]="f['QuoteType'].invalid && f['QuoteType'].touched">
                             <option hidden value=""    >Select Quote Type </option>
                             <option  value="Admitted">Admitted (No -Surplus Lines & Stamping Fee)</option>
                             <option value="Non-Admitted">Non-Admitted (Yes -Surplus Lines & Stamping Fee)</option>
@@ -279,6 +310,13 @@
                           
                            
                           </select>
+                           <div
+    class="invalid-feedback"
+    *ngIf="f['QuoteType'].hasError('required') && f['QuoteType'].touched">
+
+    Please select Quote Type.
+
+  </div>
 
         </div>
         
@@ -319,8 +357,16 @@
             <input
               type="text"
               formControlName ="Premium"
+              [class.is-invalid]="f['Premium'].invalid && f['Premium'].touched"
               class="form-control"
               placeholder="0.00">
+               <div
+    class="invalid-feedback"
+    *ngIf="f['Premium'].hasError('required') && f['Premium'].touched">
+
+    Please select Submission.
+
+  </div>
           </div>
 
         </div>

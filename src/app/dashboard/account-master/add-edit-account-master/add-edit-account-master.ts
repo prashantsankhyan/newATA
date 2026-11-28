@@ -16,58 +16,7 @@ import {
 
 import { AllApiService } from '../../../_service/all-api.service';
 import { ApiUrl } from '../../../_core/apiUrl';
-export interface IAccount {
-  AccountID: number;
 
-  lookUpCode: any;
-  AccountName: string;
-  DBA: string;
-  AccountType: string;
-
-  CA: string;
-  MC: string;
-  RefferedBy: string;
-
-  TypeofBusiness: string;
-  BusinessNumber: string;
-
-  EmailAddress: string;
-  YearInBusiness: any;
-  TypeofOperation: string;
-
-  MailingAddress: string;
-  City: string;
-  State: string;
-  Zip: string;
-
-  GaragingAddress: string;
-  GaragingCity: string;
-  GaragingState: string;
-  GaragingZip: string;
-
-  EffectiveDate: string;
-
-  RadiusType: string;
-  Radis: any;
-
-  NoOfUnit: any;
-  NoOfDriver: any;
-
-  PolicyType: string;
-  TaxID: string;
-  ClientContact: string;
-
-  EnteredBy: string;
-  UpdatedBy: string;
-
-  EnteredDateTime: any;
-  UpdatedDateTime: any;
-
-  IsDeleted: boolean;
-
-  DeletedBy: string;
-  DeletedTimeStamp: any;
-}
 @Component({
   selector: 'app-add-edit-account-master',
   imports: [
@@ -89,7 +38,7 @@ export class AddEditAccountMaster {
 
   listOfAgent: any[] = [];
   listOfDataById: any[] = [];
-
+ listOfProducer: any[] = [];
   alertMessage = '';
 
   AccountID: any;
@@ -119,6 +68,7 @@ export class AddEditAccountMaster {
 
     // Load agent first
     this.getListOfAgent();
+    this.getAllProducer();
   }
 
   // =========================================================
@@ -148,6 +98,8 @@ export class AddEditAccountMaster {
       lookUpCode: [''],
 
       accountName: ['', Validators.required],
+
+      producerID:[0],
 
       dba: [''],
 
@@ -329,6 +281,7 @@ getDataByAccountId(): void {
           accountID: data.accountID ?? 0,
           lookUpCode: data.lookUpCode ?? '',
           accountName: data.accountName ?? '',
+          producerID:data.producerID ?? '',
           dba: data.dba ?? '',
           accountType: data.accountType ?? '',
           ca: data.ca ?? '',
@@ -536,13 +489,33 @@ return null;
 
 return date.toISOString();
 }
+
+getAllProducer(): void {
+  this.api.getAllData(ApiUrl.getAllProducer).subscribe({
+    next: (res: any) => {
+      console.log('Producer API Response:', res);
+
+      this.listOfProducer = res?.response === 1
+        ? res?.producers || []
+        : [];
+    },
+    error: (err: any) => {
+      console.error('Producer API Error:', err);
+      this.listOfProducer = [];
+    }
+  });
+}
+
 onSubmit(): void {
+
+  // Prevent duplicate submission
   if (this.isLoading) {
     return;
   }
 
   this.submit = true;
 
+  // Form validation
   if (this.accountForm.invalid) {
     this.accountForm.markAllAsTouched();
 
@@ -559,87 +532,36 @@ onSubmit(): void {
     return;
   }
 
+  const formValue = this.accountForm.getRawValue();
 
-const formValue = this.accountForm.getRawValue();
+  const accountId = Number(formValue.accountID) || 0;
+  const isUpdate = accountId > 0;
 
-const accountId = Number(formValue.accountID) || 0;
-const isUpdate = accountId > 0;
+  // Prepare payload
+  const payload = {
+    ...formValue,
+    accountID: accountId,
 
-const payload = {
-  ...formValue,
+    effectiveDate: formValue.effectiveDate
+      ? this.convertToApiDate(formValue.effectiveDate)
+      : null,
 
-  accountID: accountId,
+    enteredDateTime: this.normalizeDateTime(formValue.enteredDateTime),
+    updatedDateTime: this.normalizeDateTime(formValue.updatedDateTime),
+    deletedTimeStamp: this.normalizeDateTime(formValue.deletedTimeStamp)
+  };
 
-  effectiveDate: formValue.effectiveDate
-    ? this.convertToApiDate(formValue.effectiveDate)
-    : null,
+  console.log('FINAL ACCOUNT PAYLOAD:', payload);
 
-  enteredDateTime: this.normalizeDateTime(formValue.enteredDateTime),
-  updatedDateTime: this.normalizeDateTime(formValue.updatedDateTime),
-  deletedTimeStamp: this.normalizeDateTime(formValue.deletedTimeStamp)
-};
+  this.isLoading = true;
 
-console.log('FINAL ACCOUNT PAYLOAD:', payload);
-
-this.isLoading = true;
-
-this.api
-  .addEditDataDetail(ApiUrl.addEditNewAccount, payload)
-  .subscribe({
-    next: (res: any) => {
-      console.log('SAVE ACCOUNT RESPONSE:', res);
-
-      const response =
-        res?.response ??
-        res?.data?.response ??
-        res?.Response ??
-        res?.Data?.Response;
-
-      if (Number(response) === 1) {
-        this.snackBar.open(
-          isUpdate ? 'Account updated successfully.' : 'Account saved successfully.',
-          'Close',
-          { duration: 3000 }
-        );
-
-        this.dialogRef.close(true);
-        return;
-      }
-
-      this.isLoading = false;
-
-      this.snackBar.open(
-        res?.errorMessage ??
-        res?.data?.errorMessage ??
-        res?.ErrorMessage ??
-        res?.Data?.ErrorMessage ??
-        'Failed to save account.',
-        'Close',
-        { duration: 3000 }
-      );
-    },
-
-    error: (err: any) => {
-      console.error('Save Account API Error:', err);
-      console.error('Validation Errors:', err?.error?.errors);
-
-      this.isLoading = false;
-
-      this.snackBar.open(
-        err?.error?.title ?? 'Failed to save account.',
-        'Close',
-        { duration: 4000 }
-      );
-    }
-  });
-
+  // API CALL - ONLY ONCE
   this.api
-    .addEditDataDetail(
-      ApiUrl.addEditNewAccount,
-      payload
-    )
+    .addEditDataDetail(ApiUrl.addEditNewAccount, payload)
     .subscribe({
+
       next: (res: any) => {
+
         console.log('SAVE ACCOUNT RESPONSE:', res);
 
         const response =
@@ -649,6 +571,7 @@ this.api
           res?.Data?.Response;
 
         if (Number(response) === 1) {
+
           this.snackBar.open(
             isUpdate
               ? 'Account updated successfully.'
@@ -685,7 +608,9 @@ this.api
       },
 
       error: (err: any) => {
+
         console.error('Save Account API Error:', err);
+        console.error('Validation Errors:', err?.error?.errors);
 
         this.isLoading = false;
 
@@ -696,7 +621,7 @@ this.api
           'Failed to save account.',
           'Close',
           {
-            duration: 3000,
+            duration: 4000,
             horizontalPosition: 'center',
             verticalPosition: 'top',
             panelClass: ['error-snackbar']
@@ -705,6 +630,7 @@ this.api
       }
     });
 }
+
 
 
   // =========================================================

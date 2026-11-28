@@ -1,0 +1,218 @@
+.vehicle-table-card {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.vehicle-table-card .card-header {
+  padding: 11px 15px;
+  border-bottom: 1px solid #edf0f3 !important;
+}
+
+.vehicle-table-card h5 {
+  font-size: 15px;
+  color: #212529;
+}
+
+.vehicle-table-card small {
+  font-size: 10px;
+}
+
+.add-vehicle-btn {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.add-vehicle-btn i {
+  font-size: 12px;
+}
+
+/* Table */
+
+.vehicle-table {
+  width: 100%;
+  font-size: 11px;
+}
+
+.vehicle-table thead th {
+  height: 36px;
+  padding: 7px 11px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e5e7eb;
+
+  color: #4b5563;
+  font-size: small;
+ 
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+.vehicle-table tbody td {
+  height: 48px;
+  padding: 7px 11px;
+
+
+  border-bottom: 1px solid #edf0f3;
+  vertical-align: middle;
+
+  white-space: nowrap;
+}
+
+.vehicle-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.vehicle-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Vehicle fields */
+
+.vehicle-year {
+  font-weight: 600;
+  color: #212529;
+}
+
+.vehicle-main-text {
+  font-weight: 600;
+  color: #374151;
+  font-size: 14px;
+}
+
+.vin-number {
+  font-size: 10px;
+  font-family: monospace;
+  color: #4b5563;
+}
+
+.body-type {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 8px;
+
+  border-radius: 4px;
+
+  background: #f1f5f9;
+  color: #475569;
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.vehicle-value {
+  font-weight: 600;
+  color: #212529;
+}
+
+/* Actions */
+
+.vehicle-action-btn {
+  width: 28px;
+  height: 28px;
+
+  padding: 0;
+  margin: 0 2px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e1e5ea;
+  border-radius: 5px;
+
+  background: #fff;
+  color: #6b7280;
+
+  font-size: 11px;
+}
+
+.vehicle-action-btn:hover {
+  background: #f8fafc;
+  color: #0d6efd;
+  border-color: #cbd5e1;
+}
+
+.vehicle-action-btn.delete:hover {
+  color: #dc3545;
+  border-color: #f1b0b7;
+}
+
+@media (max-width: 768px) {
+
+  .vehicle-table-card .card-header {
+    padding: 10px;
+  }
+
+  .vehicle-table thead th,
+  .vehicle-table tbody td {
+    padding: 6px 8px;
+  }
+
+}
+.vehicle-navbar {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.vehicle-navbar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.vehicle-navbar-title i {
+  font-size: 15px;
+}
+
+.vehicle-navbar-menu {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vehicle-nav-link {
+  height: 100%;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6b7280;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  transition: 0.2s;
+}
+
+.vehicle-nav-link:hover {
+  color: #0d6efd;
+  background: #f8fafc;
+}
+
+.vehicle-nav-link.active {
+  color: #0d6efd;
+  border-bottom-color: #0d6efd;
+  background: #f8fafc;
+}
+
+.vehicle-nav-link i {
+  font-size: 13px;
+}

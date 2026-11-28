@@ -134,6 +134,11 @@ addEditDataCheck(
 }
 
  
+issueStatus(url: string, json: any): Observable<any> {
+  const apiUrl = `${environment.apiBaseUrl}${url}`;
+
+  return this.http.post<any>(apiUrl, json);
+}
 
 
 addEditDataATA(url: string, json: any): Observable<any> {

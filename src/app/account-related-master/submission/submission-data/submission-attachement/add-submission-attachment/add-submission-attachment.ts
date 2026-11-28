@@ -71,10 +71,11 @@ export class AddSubmissionAttachment {
 
   selectedFile: File | null = null;
  submissionId:any;
+ LineName:any;
 
 constructor(
     @Inject(MAT_DIALOG_DATA)
-    public data: { submissionId: number },
+    public data: { submissionId: number;LineName?: string; },
 
     private fb: FormBuilder,
     private http: AllApiService,
@@ -98,6 +99,9 @@ constructor(
 
     // Get Submission ID from dialog data
     this.submissionId = Number(this.data?.submissionId);
+      this.LineName = this.data?.LineName || '';
+  
+   
 
    
     console.log('Dialog data:', this.data);

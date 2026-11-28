@@ -34,7 +34,7 @@
       <!-- ADD POLICY -->
       <button
         type="button"
-        (click)="openAddAccountDialog()"
+        (click)="openAddAccountDialog($event)"
         class="btn btn-primary add-policy-btn">
 
         <i class="bi bi-plus-lg"></i>
@@ -51,123 +51,186 @@
   <!-- =====================================================
        TABLE
   ====================================================== -->
-  <div class="table-responsive custom-table-wrapper">
+  
+<div class="table-responsive custom-table-wrapper">
+  <table class="table table-hover align-middle mb-0 custom-table">
 
-    <table class="table table-hover align-middle mb-0 custom-table">
+    <thead>
+      <tr>
+        <th class="text-center">#</th>
+        <th>Policy Name</th>
+        <th>Policy Date</th>
+        <th>Policy Number</th>
+        <th>Carrier</th>
+        <th>Premium</th>
+        <th>stampingFee</th>
+        <th>stateTax</th>
+        <th>carrierFee</th>
+         <th>ATAFee</th>
+         <th>Commission</th>
+         
+         
+        <th>
 
-      <thead>
+        </th>
 
-        <tr>
+      </tr>
+    </thead>
 
-          <th class="text-center">#</th>
+    <tbody>
+      <!-- Loading -->
+      <tr *ngIf="showSpiner">
+        <td colspan="8" class="text-center py-4">
+          Loading policies...
+        </td>
+      </tr>
 
-          <th>Policy Name</th>
-
-          <th>Policy Date</th>
-
-          <th>Policy Number</th>
-
-          <th>Carrier</th>
-
-          <th>Sub-Carrier</th>
-
-          <th class="text-center">Status</th>
-
-          <th>Enter By</th>
-
-        </tr>
-
-      </thead>
-
-
-      <tbody>
-
-        <tr (dblclick)="details($event)">
-
-          <!-- # -->
-          <td class="text-center">
-            1
-          </td>
-
-
-          <!-- POLICY NAME -->
-          <td>
-
-            <div class="policy-name">
-              PD
-            </div>
-
-            <small class="text-muted">
-              Physical Damage
-            </small>
-
-          </td>
+      <!-- Policy records -->
+      <tr *ngFor="let policy of listOfAllFatchData; let i = index"  (dblclick)="attachementPolicy(policy)" [ngClass]="policy.status?.toLowerCase() === 'issue'
+    ? 'policy-issued-row'
+    : 'policy-pending-row'">
 
 
-          <!-- POLICY DATE -->
-          <td>
-            <span class="fw-semibold">
-              05-05-2026
-            </span>
+        <!-- # -->
+        <td class="text-center">
+          {{ i + 1 }}
+        </td>
 
-            <span class="date-separator">
-              -
-            </span>
+        <!-- POLICY NAME -->
+        <td>
+          <div class="policy-name">
+          {{ policy.quoteDetail?.submissionDet?.[0]?.lineDetail?.lineName || '-' }}
+          </div>
 
-            <span class="fw-semibold">
-              05-05-2027
-            </span>
-          </td>
+          <small class="text-muted">
+            State: {{ policy.state }}
+          </small>
+        </td>
+
+        <!-- POLICY DATE -->
+        <td>
+          <span class="fw-semibold">
+            {{ policy.effectiveDate
+                ? (policy.effectiveDate | date:'dd-MM-yyyy')
+                : '-' }}
+          </span>
+
+          <span class="date-separator mx-1">-</span>
+
+          <span class="fw-semibold">
+            {{ policy.expireDate
+                ? (policy.expireDate | date:'dd-MM-yyyy')
+                : '-' }}
+          </span>
+        </td>
+
+        <!-- POLICY NUMBER -->
+        <td>
+          <span class="policy-number">
+            {{ policy.policyNumber || '-' }}
+          </span>
+        </td>
+
+        <!-- CARRIER -->
+        <td>
+          <span >
+          
+                {{ policy.carrierDetail?.carrierName|| '-' }}
+          </span>
+        </td>
+
+        <!-- SUB CARRIER -->
+        <td>
+          
+            {{ policy.premium ?? 0 | currency:'USD':'symbol':'1.2-2' }}
+          
+        </td>
+         <td>
+          
+            {{ policy.stampingFee ?? 0 | currency:'USD':'symbol':'1.2-2' }}
+          
+        </td>
+         <td>
+          
+            {{ policy.stateTax ?? 0 | currency:'USD':'symbol':'1.2-2' }}
+          
+        </td>
+         <td>
+          
+            {{ policy.carrierFee ?? 0 | currency:'USD':'symbol':'1.2-2' }}
+          
+        </td>
+         <td>
+  {{ (policy.ataFee ?? 0) | currency:'USD':'symbol':'1.2-2' }}
+</td>
+       <td>
+  {{ (policy.commission ?? 0) }}%
+</td>
+
+        <!-- STATUS -->
+       
+
+        <!-- ENTER BY -->
+       
+         <td (click)="$event.stopPropagation()">
+  <button
+    mat-button
+    [matMenuTriggerFor]="userMenu"
+    class="user-name-btn">
+
+    
+
+    <mat-icon>arrow_drop_down</mat-icon>
+    {{ policy.enteredBy || '-' }}
+  </button>
+
+  <mat-menu #userMenu="matMenu" class="user-action-menu">
+
+    <button mat-menu-item  (click)="openAddAccountDialog(policy)">
+      <mat-icon>edit</mat-icon>
+      <span>Edit</span>
+    </button>
+
+         <button mat-menu-item (click)="goToDetails(policy)">
+      <mat-icon>post_add</mat-icon>
+      <span>Fill Details</span>
+    </button>
+
+    <button mat-menu-item  (click)="polictStatus(policy)">
+      <mat-icon>visibility</mat-icon>
+      <span>Confirm</span>
+    </button>
 
 
-          <!-- POLICY NUMBER -->
-          <td>
-            <span class="policy-number">
-              55455-JS-655
-            </span>
-          </td>
+    <!-- <button mat-menu-item (click)="goToDetails(quote)">
+      <mat-icon>delete</mat-icon>
+      <span>Fill Details</span>
+    </button> -->
 
+    
+         <!-- <button mat-menu-item (click)="goToDetails(quote)">
+      <mat-icon>description</mat-icon>
+      <span>File</span>
+    </button> -->
 
-          <!-- CARRIER -->
-          <td>
-            <span class="fw-semibold">
-              AIA
-            </span>
-          </td>
+  </mat-menu>
+</td>
+       
 
+        
 
-          <!-- SUB CARRIER -->
-          <td>
-            <span class="fw-semibold">
-              AIA
-            </span>
-          </td>
+      </tr>
 
+      <!-- No records -->
+      <tr *ngIf="!showSpiner && listOfAllFatchData.length === 0">
+        <td colspan="8" class="text-center py-4">
+          No policies found.
+        </td>
+      </tr>
 
-          <!-- STATUS -->
-          <td class="text-center">
+    </tbody>
+  </table>
+</div>
 
-            <span class="policy-status active">
-              <span class="status-dot"></span>
-              Active
-            </span>
-
-          </td>
-
-
-          <!-- ENTER BY -->
-          <td>
-            <span class="entered-by">
-              prashant
-            </span>
-          </td>
-
-        </tr>
-
-      </tbody>
-
-    </table>
-
-  </div>
 
 </div>

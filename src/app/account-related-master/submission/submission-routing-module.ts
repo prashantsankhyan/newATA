@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { Submission } from './submission';
 import { SubmissionList } from './submission-list/submission-list';
+import { ListOfExpireAndDeleteSubmission } from './list-of-expire-and-delete-submission/list-of-expire-and-delete-submission';
 
 const routes: Routes = [
  
@@ -19,7 +20,12 @@ const routes: Routes = [
         loadChildren: () =>
           import('./submission-data/submission-data-module')
             .then(m => m.SubmissionDataModule)
-      }
+      },
+       {
+        path: 'listOfExpireSubmission',
+        component: ListOfExpireAndDeleteSubmission
+      },
+
     ]
   }
 ];

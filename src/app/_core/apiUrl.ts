@@ -12,6 +12,7 @@ NewSubmission:'Submission/PostSubmission',
 getAllSubmission:'Submission/GetAllSubmission',
 updateSubmission:'Submission/GetSubmissionById',
 deleteSubmission:'Submission/DeleteSubmission',
+gelDeleSubmission:'Submission/GetLogSubmissionByAccountId',
 newUploadSubmissionFile:'Submission/UploadSubmissionFiles',
 NewGetAllSubmissionFile:'Submission/GetAllSubmissionFiles',
 
@@ -30,15 +31,80 @@ getQuoteById:'Quotes/GetAllNewQuoteByQuoteID',
 getQuoteByAccountId:'Quotes/GetAllNewQuoteByAccountID',
 updateQuote:'Quotes/PostNewQuote',
 updateQuoteFIle:'Quotes/UploadMultiFiles',
+deleteQuote:'Quotes/DeleteNewQuote',
+deleteQuoteData:'Quotes/GetAllLogNewQuote',
 getQuoteFile:'Quotes/GetAllFileDetails',
 getFileOfQuoteWithQuote:'Quotes/GetAllFileDetailsByQuoteId',
+
+issueQuoteStatus:'Quotes/ChangeStatus',
 
 
 //NEw Piolicy //]
 addNewPolicy:'NewPolicy/PostNewPolicy',
-getNewPolicy:'GetAllNewPolicyByAccountID',
-editById:'GetAllNewPolicyByPolicyID',
+getNewPolicy:'NewPolicy/GetAllNewPolicyByAccountID',
+editById:'NewPolicy/GetAllNewPolicyByPolicyID',
 deleteNewPolicy:'NewPolicy/DeleteNewPolicy',
+
+endrosementFileGetByPolicyId:'NewEndorsement/GetAllFileDetailsByPolicyID',
+uploadMultifile:'NewEndorsement/UploadMultiFiles',
+getEndorsementFileNew:'NewEndorsement/GetAllFileDetailsByPolicyID',
+
+updateStatus:'NewPolicy/ChangeStatus',
+endStatus:'NewEndorsement/ChangeStatus',
+
+uploadPolicyAttachmeney:'PolicyAttachment/UploadMultiFiles',
+getPolicyAttachmenetBuId:'PolicyAttachment/GetAllFileDetailsByPolicyID',
+getPolicyAllFile:'PolicyAttachment/GetAllFileDetails',
+
+
+
+VehiceAddManula:'NewVehicleDetail/AddNewVehicleDetail',
+vehilceAddExcel:'NewVehicleDetail/AddUpdateNewVehicleExcelFile',
+getVehicleByQuiteId:'NewVehicleDetail/GetAllNewVehicleDetailByQuoteID',
+getVehicleByEndrosement:'NewVehicleDetail/GetAllNewVehicleDetailByEndorsementId',
+getVehicleByQuiteIdAndPolicyId:'NewVehicleDetail/GetAllNewVehicleDetailByQuoteIDandPolicyID',
+getVehicleByAllId:'NewVehicleDetail/GetAllNewVehicleDetailByQuoteIDandPolicyIDandEndorsementId',
+
+AddNewRemarkDetail:'NewRemarkDetail/AddNewRemarkDetail',
+getRemakrsByQuiteId:'NewRemarkDetail/GetAllNewRemarkDetailByQuoteID',
+getRemarksByEndrosement:'NewRemarkDetail/GetAllNewRemarkDetailByEndorsementId',
+getRemakrsByQuiteIdAndPolicyId:'NewRemarkDetail/GetAllNewRemarkDetailByPolicyID',
+GetAllNewRemarkDetailByQuoteIDandPolicyIDandEndorsementId:'NewRemarkDetail/GetAllNewRemarkDetailByQuoteIDandPolicyIDandEndorsementId',
+
+
+AddNewDriver:'NewDriver/AddNewDriver',
+addNewDriverExcel:'NewDriver/ReadNewDriverExcelFile',
+getDriverByQuiteId:'NewDriver/GetAllNewDriverByQuoteID',
+getDriverbyPolicyId:'NewDriver/GetAllNewDriverByPolicyID',
+getDriverByEndrosememtId:'NewDriver/GetAllNewDriverByEndorsementId',
+getDriverByQuoteAndPlicyId:'NewDriver/GetAllNewDriverByQuoteIDandPolicyID',
+getAllDriverByAll:'NewDriver/GetAllNewDriverByQuoteIDandPolicyIDandEndorsementId',
+
+
+
+addEditTransactionBiling:'NewATA/PostNewATA',
+deleteTransactionBilling:'NewATA/DeleteNewATA',
+getTransactionByAccountIdAndInvociveId:'NewATA/GetAllNewATAByInvoiceID',
+getTransactionByAccountId:'NewATA/GetAllNewATAByAccountID',
+updateByNewTransactionId:'NewATA/GetAllNewATA',
+getAllTransaction:'NewATA/GetAllNewATA',
+updateReevngAmmount:'NewATA/UpdateTransactionReceiveAmount',
+genrateInvoiceIdForNew:'NewATA/UpdateTransactionInvoiceIDs',
+
+
+newBillingInovice:'NewBilling/UploadMultiFiles',
+getBiilingByAccountId:'NewBilling/GetAllFileDetailByAcccountID',
+uploadNewClaimFile:'ClaimAtt/UploadMultiFiles',
+getNewClaimById:'ClaimAtt/GetAllFileDetailByAcccountID',
+uploadNewLossRun:'LossRunAtt/UploadMultiFiles',
+getNewLossRun:'LossRunAtt/GetAllFileDetailByAcccountID',
+
+
+
+
+
+
+
 
 
 
@@ -393,8 +459,13 @@ getStuff:'FAttachmentReportTeam/GetAllStuff',
 
  addATASl:'FAttachmentPM/UploadMultiFilesATASLLicence',
  getATASL:'FAttachmentPM/GetAllFileATASLLicence',
- updateATLSL:'FAttachmentPM/UpdateATASLLicence'
+ updateATLSL:'FAttachmentPM/UpdateATASLLicence',
 
+
+  getAllProducer:'Producer/GetAllProducers',
+  getProducerById:'Producer/GetAllProducerByID',
+  addProducer:'Producer/AddNewProducer',
+  deleteProducdre:'Producer/DeleteProducer'
 
 
 

@@ -1,0 +1,128 @@
+
+<div class="quote-status-dialog">
+
+  <!-- Header -->
+  <div class="dialog-header">
+    <div class="header-content">
+      <div class="header-icon">
+        <i class="bi bi-shield-check"></i>
+      </div>
+
+      <div>
+        <h5>Confirm Quote</h5>
+        <p>Choose the final status for this quote</p>
+      </div>
+    </div>
+
+    <button type="button" class="close-btn" (click)="closeModel()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+
+  <form [formGroup]="updateForm" (ngSubmit)="onSubmit()">
+
+    <!-- Body -->
+    <div class="dialog-body">
+
+      <div class="section-heading">
+        <span class="step-number">01</span>
+        <div>
+          <h6>Quote Status</h6>
+          <small>Select one of the following options</small>
+        </div>
+      </div>
+
+      <div class="status-options">
+
+        <!-- Issue -->
+        <label
+          class="status-option issue-option"
+          [class.selected]="updateForm.get('Status')?.value === 'Issue'">
+
+          <input
+            type="radio"
+            formControlName="Status"
+            value="Issue">
+
+          <span class="status-icon">
+            <i class="bi bi-check-circle-fill"></i>
+          </span>
+
+          <span class="status-content">
+            <strong>Confirm</strong>
+            <small>Confirm that the Quote has been issued.</small>
+          </span>
+
+          <span class="radio-indicator"></span>
+        </label>
+
+        <!-- Not Issue -->
+        <label
+          class="status-option not-issue-option"
+          [class.selected]="updateForm.get('Status')?.value === 'Not Issue'">
+
+          <input
+            type="radio"
+            formControlName="Status"
+            value="Not Issue">
+
+          <span class="status-icon">
+            <i class="bi bi-clock-history"></i>
+          </span>
+
+          <span class="status-content">
+            <strong>Panding</strong>
+            <small>Mark this Quote Is Panding.</small>
+          </span>
+
+          <span class="radio-indicator"></span>
+        </label>
+
+      </div>
+
+      <div
+        *ngIf="submit && f['Status']?.errors"
+        class="validation-message">
+        <i class="bi bi-exclamation-circle"></i>
+        Please select a Quote status.
+      </div>
+
+      <div class="info-note">
+        <i class="bi bi-info-circle"></i>
+        <span>Please verify your selection before confirming the Quote status.</span>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="dialog-footer">
+
+      <button
+        type="button"
+        class="btn-cancel"
+        (click)="closeModel()"
+        [disabled]="loading">
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="btn-confirm"
+        [disabled]="loading">
+
+        <mat-spinner
+          *ngIf="loading"
+          diameter="17">
+        </mat-spinner>
+
+        <ng-container *ngIf="!loading">
+          <i class="bi bi-check2-circle"></i>
+          Confirm Status
+        </ng-container>
+
+      </button>
+
+    </div>
+
+  </form>
+</div>

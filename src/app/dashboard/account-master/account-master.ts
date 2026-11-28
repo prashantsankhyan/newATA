@@ -78,6 +78,7 @@ private hoverHideTimer: ReturnType<typeof setTimeout> | null = null;
   ngOnInit(): void {
      localStorage.removeItem('AccountID');
       localStorage.removeItem('lookUpCode');
+      localStorage.removeItem('agentDetail');
 
     this.searchText =
       localStorage.getItem('AccountName') || '';
@@ -390,24 +391,45 @@ onDocumentClick(event: MouseEvent): void {
   // ACCOUNT CLICK
   // ===============================
 
+// selectAccount(account: any): void {
+//   console.log('Selected Account:', account);
+
+//   const accountID = account?.accountID ?? account?.AccountID;
+//   const accountName = account?.accountName ?? account?.AccountName;
+//   const lookUpCode = account?.lookUpCode ?? account?.lookUpCode;
+//   const agentDetail = Array.isArray(account?.agentDetail)
+//     ? account.agentDetail
+//     : [];
+//   if (accountID !== null && accountID !== undefined) {
+//     localStorage.setItem('AccountID', accountID.toString());
+//   }
+
+//   if (accountName !== null && accountName !== undefined) {
+//     localStorage.setItem('AccountName', accountName.toString());
+//   }
+
+//   if (lookUpCode !== null && lookUpCode !== undefined) {
+//     localStorage.setItem('lookUpCode', lookUpCode.toString());
+//   }
+
+//    localStorage.setItem('agentDetail', JSON.stringify(agentDetail));
+//   this.goToAccountRelatedMaster();
+// }
 selectAccount(account: any): void {
+
   console.log('Selected Account:', account);
 
-  const accountID = account?.accountID ?? account?.AccountID;
-  const accountName = account?.accountName ?? account?.AccountName;
-  const lookUpCode = account?.lookUpCode ?? account?.lookUpCode;
+  localStorage.setItem('AccountID', account.accountID?.toString() ?? '');
+  
+  localStorage.setItem('AccountName', account.accountName ?? '');
+  localStorage.setItem('lookUpCode', account.lookUpCode ?? '');
 
-  if (accountID !== null && accountID !== undefined) {
-    localStorage.setItem('AccountID', accountID.toString());
-  }
+  const agentDetail = account.agentDetail ?? [];
 
-  if (accountName !== null && accountName !== undefined) {
-    localStorage.setItem('AccountName', accountName.toString());
-  }
+  localStorage.setItem('agentDetail', JSON.stringify(agentDetail));
 
-  if (lookUpCode !== null && lookUpCode !== undefined) {
-    localStorage.setItem('lookUpCode', lookUpCode.toString());
-  }
+  console.log('Saved AccountID:', localStorage.getItem('AccountID'));
+  console.log('Saved AgentDetail:', JSON.parse(localStorage.getItem('agentDetail') || '[]'));
 
   this.goToAccountRelatedMaster();
 }
@@ -416,6 +438,8 @@ clearAccountStorage(): void {
   localStorage.removeItem('AccountID');
   localStorage.removeItem('AccountName');
   localStorage.removeItem('lookUpCode');
+    localStorage.removeItem('agentDetail');
+
 }
 
   // ===============================

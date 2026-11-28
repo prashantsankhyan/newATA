@@ -26,8 +26,8 @@
 
       
 
-      <div class="logo-text">
-        <span class="logo-title"(click)="backtoPoclic()">Logo </span>
+      <div class="logo-text" (click)="backToQuote()">
+        <span class="logo-title">{{LineName}} </span>
         <span class="logo-subtitle">Policy Name</span>
       </div>
 
@@ -52,41 +52,10 @@
     
 
 
-     
-  <a 
-        matRipple
-        routerLink="./policyFile"
-        routerLinkActive="active"
-        class="sidebar-item"
-        matTooltip="File"
-        [matTooltipDisabled]="!sidebarCollapsed"
-        (click)="closeMobileSidebar()">
-
-        <mat-icon>bar_chart</mat-icon>
-
-        <span class="menu-text">
-         Policy  FIle
-        </span>
-
-      </a>
 
 
-       <a 
-        matRipple
-        routerLink="./endFileUpload"
-        routerLinkActive="active"
-        class="sidebar-item"
-        matTooltip="File"
-        [matTooltipDisabled]="!sidebarCollapsed"
-        (click)="closeMobileSidebar()">
 
-        <mat-icon>bar_chart</mat-icon>
-
-        <span class="menu-text">
-         Endorsement  FIle
-        </span>
-
-      </a>
+   
       <a
         matRipple
         routerLink="./vhilce"
@@ -103,23 +72,24 @@
         </span>
 
       </a>
-
-          <a
+       <a
         matRipple
-        routerLink="./Quotes"
+        routerLink="./driver"
         routerLinkActive="active"
         class="sidebar-item"
-        matTooltip="Reports"
+        matTooltip="vhilce"
         [matTooltipDisabled]="!sidebarCollapsed"
         (click)="closeMobileSidebar()">
 
-        <mat-icon>bar_chart</mat-icon>
+        <mat-icon>description</mat-icon>
 
         <span class="menu-text">
           Driver Details
         </span>
 
       </a>
+
+       
 
 
         <a
@@ -140,22 +110,7 @@
       </a>
 
        
-         <a
-        matRipple
-        routerLink="/reports"
-        routerLinkActive="active"
-        class="sidebar-item"
-        matTooltip="Reports"
-        [matTooltipDisabled]="!sidebarCollapsed"
-        (click)="closeMobileSidebar()">
-
-        <mat-icon>bar_chart</mat-icon>
-
-        <span class="menu-text">
-          Loss Run
-        </span>
-
-      </a>
+       
 
      
 
@@ -224,11 +179,11 @@
       <div class="navbar-title">
 
         <span class="main-title">
-         Account Name
+         {{accountName}}
         </span>
 
         <span class="breadcrumb-title">
-         10-10-2026  to  10-10-2027
+        {{lookUpCode}}
         </span>
 
       </div>

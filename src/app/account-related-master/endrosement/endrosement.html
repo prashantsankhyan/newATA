@@ -16,11 +16,12 @@
           <i class="bi bi-search"></i>
         </span>
 
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Search policy..."
-        />
+       <input
+  type="text"
+  class="form-control"
+  placeholder="Search policy..."
+  [(ngModel)]="searchText"
+/>
 
       </div>
 
@@ -38,74 +39,118 @@
         <tr>
           <th class="col-number">#</th>
           <th>Policy Name</th>
-          <th>Policy Date</th>
-          <th>Policy Number</th>
-          <th>Carrier</th>
-          <th>Sub-Carrier</th>
-          <th>Status</th>
-          <th>Enter By</th>
+        <th>Policy Date</th>
+        <th>Policy Number</th>
+        <th>Carrier</th>
+        <th>Premium</th>
+        <th>stampingFee</th>
+        <th>stateTax</th>
+        <th>carrierFee</th>
+         <th>ATAFee</th>
+         <th>Commission</th>
         </tr>
       </thead>
 
       <tbody>
+         <tr *ngIf="showSpiner">
+        <td colspan="8" class="text-center py-4">
+          Loading policies...
+        </td>
+      </tr>
+<ng-container *ngFor="let policy of filteredPolicies; let i = index">
+       
+        <tr *ngIf="policy.status === 'Issue'"
+    (dblclick)="endDetails(policy)">
 
-        <tr (dblclick)="endDetails()">
 
-          <td class="row-number">
-            1
-          </td>
+        <!-- # -->
+        <td class="text-center">
+          {{ i + 1 }}
+        </td>
 
-          <td>
-            <div class="policy-name">
-              PD
-            </div>
+        <!-- POLICY NAME -->
+        <td>
+          <div class="policy-name">
+          {{ policy.quoteDetail?.submissionDet?.[0]?.lineDetail?.lineName || '-' }}
+          </div>
 
-            <div class="policy-description">
-              Physical Damage
-            </div>
-          </td>
+          <small class="text-muted">
+            State: {{ policy.state }}
+          </small>
+        </td>
 
-          <td>
-            <div class="policy-date">
-              05-05-2026
-              <span>→</span>
-              05-05-2027
-            </div>
-          </td>
+        <!-- POLICY DATE -->
+        <td>
+          <span class="fw-semibold">
+            {{ policy.effectiveDate
+                ? (policy.effectiveDate | date:'dd-MM-yyyy')
+                : '-' }}
+          </span>
 
-          <td>
-            <span class="policy-number">
-              55455-JS-655
-            </span>
-          </td>
+          <span class="date-separator mx-1">-</span>
 
-          <td>
-            <span class="company-name">
-              AIA
-            </span>
-          </td>
+          <span class="fw-semibold">
+            {{ policy.expireDate
+                ? (policy.expireDate | date:'dd-MM-yyyy')
+                : '-' }}
+          </span>
+        </td>
 
-          <td>
-            <span class="company-name">
-              AIA
-            </span>
-          </td>
+        <!-- POLICY NUMBER -->
+        <td>
+          <span class="policy-number">
+            {{ policy.policyNumber || '-' }}
+          </span>
+        </td>
 
-          <td>
-            <span class="policy-status active">
-              <span class="status-dot"></span>
-              Active
-            </span>
-          </td>
+        <!-- CARRIER -->
+        <td>
+          <span >
+          
+                {{ policy.carrierDetail?.carrierName|| '-' }}
+          </span>
+        </td>
 
-          <td>
-            <span class="entered-by">
-              prashant
-            </span>
-          </td>
+        <!-- SUB CARRIER -->
+        <td>
+          
+            {{ policy.premium ?? 0 | currency:'USD':'symbol':'1.2-2' }}
+          
+        </td>
+         <td>
+          
+            {{ policy.stampingFee ?? 0 | currency:'USD':'symbol':'1.2-2' }}
+          
+        </td>
+         <td>
+          
+            {{ policy.stateTax ?? 0 | currency:'USD':'symbol':'1.2-2' }}
+          
+        </td>
+         <td>
+          
+            {{ policy.carrierFee ?? 0 | currency:'USD':'symbol':'1.2-2' }}
+          
+        </td>
+         <td>
+  {{ (policy.ataFee ?? 0) | currency:'USD':'symbol':'1.2-2' }}
+</td>
+       <td>
+  {{ (policy.commission ?? 0) }}%
+</td>
 
-        </tr>
+        <!-- STATUS -->
+       
 
+        <!-- ENTER BY -->
+       
+     
+       
+
+        
+
+      </tr>
+</ng-container>
       </tbody>
 
     </table>

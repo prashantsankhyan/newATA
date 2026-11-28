@@ -88,7 +88,7 @@
            *ngFor="
     let data of filteredSubmissionList;
     let i = index
-  " (click)="goToSubmission(data.SubmissionID)">
+  " (click)="goToSubmission(data)">
 
             <!-- # -->
             <td>
@@ -201,7 +201,7 @@
       <span>Confirm</span>
     </button>
 
-    <button mat-menu-item>
+    <button mat-menu-item (click)="deleteSubmission(data)">
       <mat-icon>delete</mat-icon>
       <span>Delete</span>
     </button>

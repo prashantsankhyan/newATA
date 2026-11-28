@@ -311,3 +311,54 @@
 .custom-table tbody tr {
   cursor: pointer;
 }
+
+/* Issue policy - Green */
+.policy-issued-row {
+  background-color: white !important;
+}
+
+/* Other statuses - Yellow */
+.policy-pending-row {
+  background-color: #fef3c7 !important;
+}
+
+/* Apply background to every cell */
+.policy-issued-row td {
+  background-color: white !important;
+}
+
+.policy-pending-row td {
+  background-color: #fef3c7 !important;
+}
+
+/* Hover effect */
+.policy-issued-row:hover td {
+  background-color: #bbf7d0 !important;
+}
+
+.policy-pending-row:hover td {
+  background-color: #fde68a !important;
+}
+
+
+::ng-deep .mat-mdc-menu-panel {
+  background-color: #ffffff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+::ng-deep .mat-mdc-menu-item {
+  background-color: #ffffff !important;
+}
+
+::ng-deep .mat-mdc-menu-item:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.custom-table tbody tr.table-warning > td {
+  background-color: #fff3cd !important;
+}
+
+.custom-table tbody tr.table-normal > td {
+  background-color: #ffffff;
+}

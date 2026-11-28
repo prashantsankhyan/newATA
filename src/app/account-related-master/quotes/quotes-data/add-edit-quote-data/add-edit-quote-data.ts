@@ -14,7 +14,8 @@ import {
   FormControl,
   FormGroup,
   FormsModule,
-  ReactiveFormsModule
+  ReactiveFormsModule,
+  Validators
 } from '@angular/forms';
 
 import {
@@ -200,6 +201,9 @@ update(): void {
             ),
 
             State: getValue('State') ?? '',
+             QuoteType: getValue('QuoteType') ?? '',
+
+            
 
             Premium: getValue('Premium'),
             StampingFee: getValue('StampingFee'),
@@ -292,16 +296,16 @@ makeForm(): void {
   this.quoteForm = this.fb.group({
     QuoteID: [0],
     AccountID: [this.accountId],
-    SubmissionID: [null],
-    CarrierID: [null],
+    SubmissionID: ['',Validators.required],
+    CarrierID: ['',Validators.required],
     UnderCarrierID: [null],
 
-    EffectiveDate: [''],
-    ExpireDate: [''],
+    EffectiveDate: ['',Validators.required],
+    ExpireDate: ['',],
+    QuoteType:['',Validators.required],
+    State: ['',Validators.required],
 
-    State: [''],
-
-    Premium: [null],
+    Premium: ['',Validators.required],
     StampingFee: [null],
     StateTax: [null],
     CarrierFee: [null],
@@ -772,6 +776,7 @@ onSubmit(): void {
     EffectiveDate: this.usaDateToIso(formValue.EffectiveDate),
     ExpireDate: this.usaDateToIso(formValue.ExpireDate),
 
+
     Premium: this.toNumberOrNull(formValue.Premium),
     StampingFee: this.toNumberOrNull(formValue.StampingFee),
     StateTax: this.toNumberOrNull(formValue.StateTax),
@@ -841,7 +846,9 @@ onSubmit(): void {
   });
 }
 
-
+  get f() {
+    return this.quoteForm.controls;
+  }
 
 private toNumberOrNull(value: any): number | null {
   if (value === '' || value === null || value === undefined) {

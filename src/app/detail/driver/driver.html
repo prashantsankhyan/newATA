@@ -1,0 +1,179 @@
+
+<nav class="vehicle-navbar">
+
+  <div class="vehicle-navbar-title">
+    <i class="bi bi-person-vcard-fill"></i>
+    <span>Driver Management</span>
+  </div>
+
+  <div class="vehicle-navbar-menu">
+    <a
+      class="vehicle-nav-link active"
+      routerLinkActive="active">
+
+      <i class="bi bi-person-vcard"></i>
+      Driver
+
+    </a>
+  </div>
+
+</nav>
+
+<div class="card border-0 shadow-sm vehicle-table-card">
+
+  <!-- Header -->
+  <div class="card-header bg-white border-0">
+
+    <div class="row align-items-end">
+
+      <!-- Search -->
+      <div class="col-lg-4 col-md-5 col-sm-12">
+
+        <div class="vehicle-header-left">
+
+          <h5 class="mb-2 fw-semibold">
+            Driver Manual
+          </h5>
+
+          <div class="input-group vehicle-search">
+
+            <span class="input-group-text">
+              <i class="bi bi-search"></i>
+            </span>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Search driver..."
+              [(ngModel)]="searchText"
+            />
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-4 col-md-2"></div>
+
+      <!-- Buttons -->
+      <div class="col-lg-4 col-md-5 col-sm-12
+                  d-flex justify-content-md-end
+                  flex-wrap gap-2 mt-3 mt-md-0">
+
+        <button
+          type="button"
+          class="btn btn-primary add-vehicle-btn"
+          (click)="openAddAccountDialog()">
+
+          <i class="bi bi-plus-lg"></i>
+          Add Driver Manual
+
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary add-vehicle-btn"
+          (click)="addDriverByExcel()"
+         >
+
+          <i class="bi bi-file-earmark-excel"></i>
+          Add Driver Excel
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive">
+
+    <table class="table vehicle-table mb-0">
+
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Date of Birth *</th>
+          <th>State</th>
+          <th>Driving Experience (Years) *</th>
+          <th>Description</th>
+          <th class="text-center">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let data of filteredDrivers">
+
+          <td>
+            <span class="vehicle-main-text">
+              {{ data.driverName }}
+            </span>
+          </td>
+
+          <td>
+            <span class="vehicle-main-text">
+              {{ data.dateOfBirth | date:'MM/dd/yyyy' }}
+            </span>
+          </td>
+
+          <td>
+            <span class="vehicle-main-text">
+              {{ data.state }}
+            </span>
+          </td>
+
+          <td>
+            <span class="vehicle-main-text">
+              {{ data.experience }}
+            </span>
+          </td>
+
+          <td>
+            <span class="vehicle-main-text">
+              {{ data.description }}
+            </span>
+          </td>
+
+          <td class="text-center">
+
+            <button
+              type="button"
+              class="vehicle-action-btn"
+              (click)="openAddAccountDialog(data)"
+              title="Edit">
+
+              <i class="bi bi-pencil"></i>
+
+            </button>
+
+            <button
+              type="button"
+              class="vehicle-action-btn delete"
+              
+              title="Delete">
+
+              <i class="bi bi-trash"></i>
+
+            </button>
+
+          </td>
+
+        </tr>
+
+        <tr *ngIf="filteredDrivers.length === 0">
+          <td colspan="6" class="text-center py-4 text-muted">
+            No drivers found.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

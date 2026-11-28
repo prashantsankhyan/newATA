@@ -1,0 +1,198 @@
+
+
+<div class="container-fluid">
+
+  <!-- ================= TOP HEADER ================= -->
+ 
+
+  <!-- ================= MAIN CARD ================= -->
+  <div class="card shadow-sm border-0">
+
+    <div class="card-header bg-white py-3">
+      <div class="row align-items-center g-2">
+
+        <div class="col-md-5">
+          <div class="input-group">
+            <span class="input-group-text bg-white">
+              <mat-icon>search </mat-icon>
+              {{ filteredTransactions.length }}
+            </span>
+
+            <input
+              type="search"
+              class="form-control"
+              placeholder="Search transaction..."
+              [(ngModel)]="searchText"
+              (input)="applyFilter()">
+          </div>
+        </div>
+
+        <div class="col-md-7 d-flex justify-content-md-end align-items-center gap-2">
+
+  <button
+    type="button"
+    class="btn btn-primary"
+   
+    [disabled]="selectedCount === 0"
+    (click)="submitForm()">
+    <mat-icon>receipt_long</mat-icon>
+    Generate Invoice ({{ selectedCount }})
+  </button>
+
+  <button
+    type="button"
+    class="btn btn-success"
+    (click)="addEditData()">
+    <mat-icon>add</mat-icon>
+    Billing
+  </button>
+
+</div>
+        
+
+      </div>
+    </div>
+
+    <!-- ================= LOADER ================= -->
+   
+
+    <!-- ================= TABLE ================= -->
+    <div  class="table-responsive">
+
+      <form [formGroup]="genrateInvoiceIdForm" (ngSubmit)="submitForm()">
+
+        <table class="table table-hover align-middle mb-0">
+
+          <thead class="table-light">
+            <tr>
+
+              <th style="width: 50px;">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  [checked]="isAllSelected"
+                  [indeterminate]="isPartiallySelected"
+                  (change)="toggleSelectAll($event)">
+              </th>
+
+              <th> ID</th>
+              <th>Transaction Type</th>
+              <th>Policy</th>
+              <th>Code</th>
+             
+              <th>Amount</th>
+              <th>Policy Fee</th>
+              <th>Total</th>
+              <th>Opening Balance</th>
+              <th>Entered By</th>
+              <th>Action</th>
+
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let item of filteredTransactions">
+
+              <td>
+               #{{item.invoiceID}}
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  [checked]="isSelected(item.transactionID)"
+                  (change)="cehckboxcehck($event, item.transactionID)">
+              </td>
+
+              <td class="fw-semibold">
+                # {{ item.transactionID }}
+              </td>
+
+              <td>
+                {{ item.transactionType || '-' }}
+              </td>
+
+              <td>
+                {{ item.policy || '-' }}
+              </td>
+
+              <td>
+                <span class="badge bg-info-subtle text-info">
+                  {{ item.transCode || '-' }}
+                </span>
+              </td>
+
+              <!-- <td>{{ item.paymentMode || '-' }}</td> -->
+
+              <td>{{ item.amount | currency:'USD':'symbol':'1.2-2' }}</td>
+
+              <td>{{ item.policyFee | currency:'USD':'symbol':'1.2-2' }}</td>
+
+              <td class="fw-bold text-success">
+                {{ item.total | currency:'USD':'symbol':'1.2-2' }}
+              </td>
+
+              <td>
+                {{ item.openingBalance | currency:'USD':'symbol':'1.2-2' }}
+              </td>
+
+              <td (click)="manageBalance(item)">{{ item.enteredBy || '-' }}</td>
+
+              <td>
+                <div class="d-flex gap-1">
+
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-primary"
+                    matTooltip="Edit Transaction"
+                    (click)="addEditData(item)">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger"
+                    matTooltip="Delete Transaction"
+                    (click)="DeleteEntryByTransactionId(item)">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="filteredTransactions.length === 0">
+              <td colspan="12" class="text-center py-5 text-muted">
+                <mat-icon>info</mat-icon>
+                <p class="mb-0">No transactions found.</p>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </form>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <div class="card-footer bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+      <span class="text-muted">
+        {{ selectedCount }} transaction(s) selected
+      </span>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="generateInvoice()"
+        [disabled]="selectedCount === 0">
+        Generate Invoice
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

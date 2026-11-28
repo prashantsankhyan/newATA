@@ -1,100 +1,179 @@
-
 <div class="container-fluid px-0">
   <div class="card border-0 shadow-sm endorsement-card">
 
     <!-- Header -->
     <div class="card-header bg-white endorsement-card-header">
-      <div class="d-flex align-items-center">
-        <div class="endorsement-icon">
-          <i class="bi bi-file-earmark-text"></i>
-        </div>
-
-        <div>
-          <h5 class="endorsement-title">Add Endorsement</h5>
-          <div class="endorsement-subtitle">
-            Add details for the policy endorsement
-          </div>
-        </div>
+      <div>
+        <h5 class="endorsement-title">Add Endorsement</h5>
       </div>
     </div>
 
-    <!-- Body -->
-    <div class="card-body endorsement-card-body">
+    <form [formGroup]="addEditAttachmentForm" (ngSubmit)="onSubmit()">
 
-      <div class="row">
+      <div class="card-body endorsement-card-body">
 
-        <!-- Endorsement Type -->
-        <div class="col-md-6">
-          <div class="form-field">
+        <div class="row">
 
-            <label class="form-label">
-              Endorsement Type
-              <span class="required">*</span>
-            </label>
+          <!-- Endorsement Type -->
+          <div class="col-md-12">
+            <div class="form-field">
 
-            <select class="form-select">
-              <option value="" selected disabled>
-                Select Endorsement Type
-              </option>
+              <label class="form-label">
+                Endorsement Type
+                <span class="required">*</span>
+              </label>
 
-              <option value="1">Add Vehicle</option>
-              <option value="2">Add Driver</option>
-              <option value="3">Other Changes</option>
-            </select>
+              <select class="form-select"
+                      formControlName ="EndrosementType">
 
-            <small class="form-hint">
-              Select the type of change required
-            </small>
+                <option value="" disabled>
+                  Select Endorsement Type
+                </option>
+
+                <option value="Vehicle">Vehicle</option>
+                <option value="Driver">Driver</option>
+                <option value="Limits">Limits</option>
+                <option value="Detectable">Detectable</option>
+                 <option value="Policy Changes">Policy Changes</option>
+                <option value="Account Changes">Account Changes</option>
+
+              </select>
+
+              <small class="text-danger"
+                *ngIf="submit && addEditAttachmentForm.get('EndrosementType')?.hasError('required')">
+                Please select endorsement type.
+              </small>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Upload File -->
+        <div class="form-section">
+
+          <label class="section-label">
+            Upload File <span class="required">*</span>
+          </label>
+
+          <div
+            class="file-upload-box"
+            [class.drag-active]="isDragOver"
+            (dragover)="onDragOver($event)"
+            (dragleave)="onDragLeave($event)"
+            (drop)="onDrop($event)"
+            (click)="fileInput.click()">
+
+            <div class="upload-icon">
+              <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+
+            <div class="upload-content">
+
+              <h6 *ngIf="myFile.length === 0">
+                Drag & Drop your files here
+              </h6>
+
+              <h6 *ngIf="myFile.length > 0">
+                {{ myFile.length }} file(s) selected
+              </h6>
+
+              <p *ngIf="myFile.length > 0">
+                or <strong>click here</strong> to browse
+              </p>
+
+              <p *ngIf="myFile.length > 0" class="file-selected-text">
+                <i class="fas fa-check-circle"></i>
+                Files selected successfully
+              </p>
+
+              <span>
+                XLS, XLSX, DOC, DOCX, PPT, PPTX, PDF, TXT, WAV & Images
+              </span>
+
+            </div>
+
+            <input
+              #fileInput
+              type="file"
+              class="file-input"
+              multiple
+              accept=".xlsx,.xls,image/*,.doc,.docx,.ppt,.pptx,.txt,.pdf,.wav"
+              (change)="onFileUpload($event)"
+              (click)="$event.stopPropagation()"
+            />
 
           </div>
+
+          <!-- Selected Files -->
+          <div *ngFor="let file of myFile; let i = index"
+               class="selected-file mt-2">
+
+            <div class="file-icon">
+              <i class="fas fa-file-alt"></i>
+            </div>
+
+            <div class="file-info">
+              <span class="file-label">Selected File</span>
+              <strong>{{ file.name }}</strong>
+            </div>
+
+            <i class="fas fa-check-circle file-check"></i>
+
+          </div>
+
+          <small class="text-danger"
+            *ngIf="submit && (!myFile || myFile.length === 0)">
+            Please select at least one file.
+          </small>
+
+        </div>
+
+        <!-- Description -->
+        <div class="row">
+
+          <div class="col-12">
+            <div class="form-field">
+
+              <label class="form-label">
+                Description
+              </label>
+
+              <textarea
+                class="form-control description-control"
+                formControlName="Description"
+                rows="4"
+                placeholder="Enter endorsement description...">
+              </textarea>
+
+            </div>
+          </div>
+
         </div>
 
       </div>
 
-      <!-- Description -->
-      <div class="row">
-        <div class="col-12">
-          <div class="form-field">
+      <!-- Footer -->
+      <div class="card-footer bg-white endorsement-card-footer">
 
-            <label class="form-label">
-              Description
-            </label>
+        <button
+          type="button"
+          class="btn btn-cancel"
+          (click)="dialogRef.close(false)">
+          <i class="bi bi-x-lg me-1"></i>
+          Cancel
+        </button>
 
-            <textarea
-              class="form-control description-control"
-              rows="4"
-              placeholder="Enter endorsement description...">
-            </textarea>
+        <button
+          type="submit"
+          class="btn btn-save">
+          <i class="bi bi-check-lg me-1"></i>
+          Save Endorsement
+        </button>
 
-            <small class="form-hint">
-              Provide details about the endorsement
-            </small>
-
-          </div>
-        </div>
       </div>
 
-    </div>
-
-    <!-- Footer -->
-    <div class="card-footer bg-white endorsement-card-footer">
-
-      <button
-        type="button"
-        class="btn btn-cancel">
-        <i class="bi bi-x-lg me-1"></i>
-        Cancel
-      </button>
-
-      <button
-        type="button"
-        class="btn btn-save">
-        <i class="bi bi-check-lg me-1"></i>
-        Save Endorsement
-      </button>
-
-    </div>
+    </form>
 
   </div>
 </div>
-

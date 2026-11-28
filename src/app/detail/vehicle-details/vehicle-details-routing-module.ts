@@ -3,6 +3,11 @@ import { RouterModule, Routes } from '@angular/router';
 import { VehicleDetails } from './vehicle-details';
 
 const routes: Routes = [
+ {
+  path: '',
+  redirectTo: 'vehicleManual',
+  pathMatch: 'full'
+},
   {
     path:'',component:VehicleDetails,children:[
        {

@@ -11,6 +11,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MaterialModule } from '../../material.module';
+import { LogoutService } from '../../_service/logout.service';
+
 
 @Component({
   selector: 'app-main-navbar',
@@ -21,8 +23,17 @@ import { MaterialModule } from '../../material.module';
 export class MainNavbar {
  sidebarCollapsed = false;
   mobileSidebarOpen = false;
+  userName:any;
 
-  constructor(private router: Router) {}
+  constructor(private router: Router,private logoutService: LogoutService,) {}
+
+   
+  ngOnInit(){
+ this.userName = (sessionStorage.getItem('UserName') || '').trim().toLowerCase();
+
+
+  }
+ 
 
   toggleSidebar(): void {
     this.sidebarCollapsed = !this.sidebarCollapsed;
@@ -42,7 +53,12 @@ export class MainNavbar {
   }
 
   logout(): void {
-    // Add your logout logic here
+      
+    const userData = {
+      userName: sessionStorage.getItem('UserName'),
+      Password: sessionStorage.getItem('Password')
+    };
+    this.logoutService.performLogout(userData)
 
     localStorage.removeItem('token');
     sessionStorage.clear();
@@ -58,4 +74,5 @@ export class MainNavbar {
       this.mobileSidebarOpen = false;
     }
   }
+  
 }

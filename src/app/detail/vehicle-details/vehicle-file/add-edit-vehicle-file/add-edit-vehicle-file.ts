@@ -1,9 +1,18 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { MaterialModule } from '../../../../material.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-add-edit-vehicle-file',
-  imports: [CommonModule],
+  imports: [
+    CommonModule,
+    MaterialModule,
+    RouterModule,
+    FormsModule,
+    ReactiveFormsModule
+  ],
   templateUrl: './add-edit-vehicle-file.html',
   styleUrl: './add-edit-vehicle-file.scss',
 })

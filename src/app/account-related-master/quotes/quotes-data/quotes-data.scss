@@ -125,3 +125,25 @@
 .custom-table tbody tr:hover {
   background-color: #f8f9fa;
 }
+
+::ng-deep .mat-mdc-menu-panel {
+  background-color: #ffffff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+::ng-deep .mat-mdc-menu-item {
+  background-color: #ffffff !important;
+}
+
+::ng-deep .mat-mdc-menu-item:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.custom-table tbody tr.table-warning > td {
+  background-color: #fff3cd !important;
+}
+
+.custom-table tbody tr.table-normal > td {
+  background-color: #ffffff;
+}

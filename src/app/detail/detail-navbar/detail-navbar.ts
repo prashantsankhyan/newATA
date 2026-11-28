@@ -13,12 +13,61 @@ export class DetailNavbar {
 sidebarCollapsed = false;
   mobileSidebarOpen = false;
     isEndorsement = false;
+    PolicyId: any;
+EndorsementId: any;
+QuoteId: any;
+Quote:any;
+Policy:any;
+Endrosement:any;
+LineName:any;
+accountName:any;
+lookUpCode:any;
 
   constructor(private router: Router) {}
   ngOnInit(): void {
 const endrosememt = localStorage.getItem('end');
 
-this.isEndorsement = endrosememt === 'end';
+  this.isEndorsement = endrosememt === 'end';
+      this.accountName =
+      localStorage.getItem('AccountName') || '';
+
+       this.lookUpCode = localStorage.getItem('lookUpCode') || '';
+      
+
+  this.PolicyId = localStorage.getItem('PolicyId');
+  this.EndorsementId = localStorage.getItem('EndorsementId');
+  this.QuoteId = localStorage.getItem('QuoteId');
+   this.Quote = localStorage.getItem('Quote');
+   this.Policy = localStorage.getItem('Policy');
+   this.LineName = localStorage.getItem('LineName');
+   
+    this.Endrosement = localStorage.getItem('Endrosement');
+    if (
+  !this.Quote &&
+  !this.Policy &&
+  !this.Endrosement
+) {
+  this.router.navigate(['/accountRelatedMaster/accountFile']);
+  return;
+}
+   
+
+     
+   
+
+  
+  
+
+
+    
+ 
+
+  console.log('PolicyId:', this.PolicyId);
+  console.log('EndorsementId:', this.EndorsementId);
+  console.log('QuoteId:', this.QuoteId);
+
+
+ 
 
 
 }
@@ -40,8 +89,25 @@ this.isEndorsement = endrosememt === 'end';
     this.closeMobileSidebar();
   }
 
-backtoPoclic(): void {
-  this.router.navigate(['/accountRelatedMaster/policy']);
+backToQuote(): void {
+
+  // QUOTE
+if (this.Quote === 'Quote') {
+  this.router.navigate(['/accountRelatedMaster/Quotes/quotesData']);
+  return;
+}
+
+// POLICY
+if (this.Policy === 'Policy') {
+  this.router.navigate(['/accountRelatedMaster/Policy/policyData']);
+  return;
+}
+
+// ENDORSEMENT
+if (this.Endrosement === 'Endrosement') {
+  this.router.navigate(['/accountRelatedMaster/endrosement/endDetails']);
+  return;
+}
 }
   logout(): void {
     // Add your logout logic here

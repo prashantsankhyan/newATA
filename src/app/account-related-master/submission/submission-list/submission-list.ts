@@ -8,6 +8,7 @@ import { AllApiService } from '../../../_service/all-api.service';
 import { FormsModule } from '@angular/forms';
 import { ApiUrl } from '../../../_core/apiUrl';
 import { ConfirmSubmission } from '../confirm-submission/confirm-submission';
+import { DeleteSubmission } from '../delete-submission/delete-submission';
 
 @Component({
   selector: 'app-submission-list',
@@ -280,6 +281,29 @@ getAllSubmission(): void {
   });
 }
 
+ deleteSubmission(data:any): void {
+
+  const dialogRef = this.dialog.open(
+    DeleteSubmission,
+    {
+      width: '650px',
+      maxWidth: '95vw',
+      maxHeight: '100vh',
+      data: {
+        SubmissionID:data.SubmissionID
+      }
+    }
+  );
+
+  dialogRef.afterClosed().subscribe(result => {
+
+    if (result) {
+      this.getAllSubmission();
+    }
+
+  });
+}
+
 
  permissionData(data:any): void {
 
@@ -303,15 +327,29 @@ getAllSubmission(): void {
 }
   
   
-goToSubmission(submissionId: number): void {
+// goToSubmission(submissionId: number): void {
+//   this.router.navigate(
+//     ['/accountRelatedMaster/submission/submissionData'],
+//     {
+//       queryParams: {
+//         SubmissionID: submissionId
+//       }
+//     }
+//   );
+// }
+goToSubmission(data: any): void {
+
   this.router.navigate(
     ['/accountRelatedMaster/submission/submissionData'],
     {
       queryParams: {
-        SubmissionID: submissionId
+        SubmissionID: data.submissionID,
+        LineCode: data.lineDetail?.[0]?.lineCode || '',
+        LineName: data.lineDetail?.[0]?.lineName || ''
       }
     }
   );
+
 }
 
 }

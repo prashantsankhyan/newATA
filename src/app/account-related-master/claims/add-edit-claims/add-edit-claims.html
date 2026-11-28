@@ -1,1 +1,161 @@
-<p>add-edit-claims works!</p>
+<div class="container-fluid attachment-page">
+
+  <div class="attachment-card">
+
+    <!-- Header -->
+    <div class="attachment-header">
+
+      <div class="header-icon">
+        <i class="fas fa-paperclip"></i>
+      </div>
+
+      <div>
+       <h5 class="line-highlight mt-2" >
+ Claim Related File
+</h5>
+        <p>Upload and add a description for your file</p>
+      </div>
+
+    </div>
+
+
+    <form [formGroup] ="addEditAttachmentForm">
+
+      <!-- Upload Section -->
+      <div class="form-section">
+
+        <label class="section-label">
+          Upload File
+        </label>
+
+
+        <!-- DRAG & DROP AREA -->
+        <div
+          class="file-upload-box"
+          [class.drag-active]="isDragOver"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onDrop($event)"
+          (click)="fileInput.click()"
+        >
+
+          <!-- Icon -->
+          <div class="upload-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+          </div>
+
+
+          <!-- Text -->
+          <div class="upload-content">
+
+            <h6 *ngIf="!selectedFile">
+              Drag & Drop your file here
+            </h6>
+
+            <h6 *ngIf="selectedFile">
+              {{ selectedFile.name }}
+            </h6>
+
+            <p *ngIf="!selectedFile">
+              or <strong>click here</strong> to browse
+            </p>
+
+            <p *ngIf="selectedFile" class="file-selected-text">
+              <i class="fas fa-check-circle"></i>
+              File selected successfully
+            </p>
+
+            <span>
+              XLS, XLSX, DOC, DOCX, PPT, PPTX, PDF, TXT, WAV & Images
+            </span>
+
+          </div>
+
+
+          <!-- Hidden Input -->
+          <input
+            #fileInput
+            type="file"
+            class="file-input"
+            multiple
+            accept=".xlsx,.xls,image/*,.doc,.docx,.ppt,.pptx,.txt,.pdf,.wav"
+            (change)="onFileUpload($event)"
+          />
+
+        </div>
+
+
+        <!-- Selected File -->
+        <div
+          *ngIf="selectedFile"
+          class="selected-file"
+        >
+
+          <div class="file-icon">
+            <i class="fas fa-file-alt"></i>
+          </div>
+
+          <div class="file-info">
+
+            <span class="file-label">
+              Selected File
+            </span>
+
+            <strong>
+              {{ selectedFile.name }}
+            </strong>
+
+          </div>
+
+          <i class="fas fa-check-circle file-check"></i>
+
+        </div>
+
+      </div>
+
+
+      <!-- Description -->
+      <div class="form-section">
+
+        <label class="section-label">
+          Description
+          <span class="required">*</span>
+        </label>
+
+        <textarea
+          class="form-control description-box"
+          rows="4"
+          formControlName="Description"
+          placeholder="Enter a description for this attachment..."
+        ></textarea>
+
+      </div>
+
+    </form>
+
+
+    <!-- Footer -->
+    <div class="attachment-footer">
+
+  <button
+    type="button"
+    class="btn btn-cancel"
+    mat-dialog-close>
+    <i class="fas fa-times"></i>
+    <span>Cancel</span>
+  </button>
+
+  <button
+    type="button"
+    (click)="onSubmit()"
+    class="btn btn-upload"
+    >
+    <i class="fas fa-cloud-upload-alt"></i>
+    <span>Update Billing File</span>
+  </button>
+
+</div>
+
+  </div>
+
+</div>

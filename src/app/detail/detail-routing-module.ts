@@ -4,6 +4,9 @@ import { Detail } from './detail';
 
 const routes: Routes = [
   {
+     path:'',redirectTo:'vhilce',pathMatch:'full'
+  },
+  {
     path:'',component:Detail,children:[
       {
         path:'policyFile',
@@ -12,6 +15,10 @@ const routes: Routes = [
     {
         path:'vhilce',
         loadChildren:()=>import('./vehicle-details/vehicle-details-module').then(m=>m.VehicleDetailsModule)
+    },
+    {
+        path:'driver',
+        loadChildren:()=>import('./driver/driver-module').then(m=>m.DriverModule)
     },
      {
         path:'remarks',

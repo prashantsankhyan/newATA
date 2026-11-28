@@ -1,0 +1,105 @@
+
+<div class="card border-0 shadow-sm">
+
+  <div class="card-header bg-white border-0 py-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <h5 class="mb-1 fw-semibold">Expire Or Delete Data Of Submission</h5>
+
+        <div class="input-group search-box">
+          <span class="input-group-text bg-white">
+            <span class="search-icon"></span>
+          </span>
+
+          <input
+            type="text"
+            class="form-control"
+            [value]="searchText"
+            (input)="onSearch($event)"
+            placeholder="Search..."
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive custom-table-wrapper">
+    <table class="table table-hover align-middle mb-0 custom-table">
+
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Line Details</th>
+          <th>Carrier Name</th>
+          
+          <th>Submission Date</th>
+          <th>Follow Up Date</th>
+          <th>Coverage Type</th>
+          <th>Comment</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let submission of filteredQuotes; let i = index">
+
+          <td>{{ i + 1 }}</td>
+
+          <!-- Line Details -->
+          <td>
+            <div class="fw-semibold">
+              {{ submission.lineDetail?.[0]?.lineName || '-' }}
+            </div>
+            <small class="text-muted">
+              {{ submission.lineDetail?.[0]?.lineCode || '-' }}
+            </small>
+          </td>
+
+          <!-- Carrier Name -->
+          <td>
+            <div class="fw-semibold">
+              {{ submission.carrierDetail?.[0]?.carrierName || '-' }}
+            </div>
+            <div class="fw-semibold">
+              {{ submission.underCarrierDetail?.[0]?.address || '-' }}
+            </div>
+            <small class="text-muted">
+              NAIC: {{ submission.underCarrierDetail?.[0]?.naic || '-' }}
+            </small>
+          </td>
+
+         
+        
+
+          <td>
+            {{ submission.submissionDate | date:'MM/dd/yyyy' }}
+          </td>
+
+          <td>
+            {{ submission.followUpDate | date:'MM/dd/yyyy' }}
+          </td>
+
+          <td>{{ submission.coverageType || '-' }}</td>
+
+          <td>{{ submission.comment || '-' }}</td>
+
+          <td>
+            <span class="badge bg-danger">
+              {{ submission.status || '-' }}
+            </span>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="filteredQuotes.length === 0">
+          <td colspan="9" class="text-center py-4 text-muted">
+            No submission records found.
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+</div>

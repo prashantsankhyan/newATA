@@ -56,6 +56,7 @@ export class AddQuotesAttcement {
 
   selectedFile: File | null = null;
 quoteID:any;
+LineName:any;
 
   constructor(
     @Inject(MAT_DIALOG_DATA)
@@ -83,6 +84,7 @@ quoteID:any;
   ngOnInit(): void {
 
     this.quoteID = Number(this.data?.quoteID || 0);
+    this.LineName = this.data?.LineName;
    
     this.accountId =
       localStorage.getItem('AccountID');

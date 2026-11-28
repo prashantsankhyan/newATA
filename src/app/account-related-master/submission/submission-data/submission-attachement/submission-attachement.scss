@@ -333,3 +333,16 @@
     box-shadow: none;
   }
 }
+
+.line-highlight {
+  display: inline-block;
+  background: #e8f0ff;
+  color: #2457c5;
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  border: 1px solid #c9d9ff;
+  margin: 0 auto 12px;
+}

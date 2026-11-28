@@ -15,6 +15,8 @@
   <input
     type="text"
     class="form-control"
+     [value]="searchText"
+    (input)="onSearch($event)"
     placeholder="Search..."
   />
 
@@ -37,49 +39,133 @@
     <thead>
       <tr>
         <th>#</th>
+        <th>Type</th>
         <th>Carrier Name</th>
-        <th>Effective Date</th>
-        <th>Expiry Date</th>
-        <th>Commission</th>
-        <th class="text-end">Action</th>
+        <th>Effective - Expiry Date</th>
+        <th>Premium</th>
+        <th>Stamping Fee</th>
+        <th>stateTax</th>
+        <th>carrierFee</th>
+        <th>ataFee</th>
+        <th >Details</th>
       </tr>
     </thead>
 
     <tbody>
-      <tr *ngFor="let quote of listOfAllFatchData; let i = index"(dblclick)="attachementQuote(quote)"> 
+      <tr *ngFor="let quote of filteredQuotes; let i = index"(dblclick)="attachementQuote(quote)" 
+      [ngClass]="{
+    'table-warning': quote.status === null || quote.status === 'Not Issue',
+    'table-normal': quote.status !== null && quote.status !== 'Not Issue'
+  }"> 
         <td (click)="attachementQuote(quote)">{{ i + 1 }}</td>
+       <td>
+  <div class="fw-semibold">
+    {{ quote.submissionDet?.[0]?.lineDetail?.lineName || '-' }}
+    <br/>
+    {{quote.quoteType}}
+  </div>
+</td>
+
 
         <td>
-          <div class="fw-semibold">
+          <div >
             {{ quote.carrierDet?.[0]?.carrierName || '-' }}
           </div>
         </td>
-
+       
         <td>
-          {{ quote.effectiveDate | date:'MM/dd/yyyy' }}
+          {{ quote.effectiveDate | date:'MM/dd/yyyy' }} - {{ quote.expireDate | date:'MM/dd/yyyy' }}
         </td>
 
-        <td>
-          {{ quote.expireDate | date:'MM/dd/yyyy' }}
+       
+
+       <td style="text-align: right;">
+  {{ quote.premium | currency:'USD':'symbol':'1.2-2' }}
+</td>
+         <td style="text-align: right;">
+          {{ quote.stampingFee | currency:'USD':'symbol':'1.2-2'  }}
+        </td>
+          <td style="text-align: right;">
+          {{ quote.stateTax | currency:'USD':'symbol':'1.2-2'  }}
+        </td>
+         <td style="text-align: right;">
+          {{ quote.carrierFee | currency:'USD':'symbol':'1.2-2'  }}
+        </td>
+          <td style="text-align: right;">
+          {{ quote.ataFee | currency:'USD':'symbol':'1.2-2'  }}
         </td>
 
-        <td>
-          {{ quote.carrierDet?.[0]?.commission ?? '-' }}
-        </td>
+        
+        
+       
 
-        <td class="text-end">
-          <button
-            mat-button
-            color="primary"
-            (click)="openAddAccountDialog(quote)"
-           >
-            Edit
-          </button>
-        </td>
+           <td (click)="$event.stopPropagation()">
+              
+  <button
+    mat-button
+    [matMenuTriggerFor]="userMenu"
+    class="user-name-btn">
+
+    <!-- {{ quote.EnteredBy || '-' }} -->
+
+    <mat-icon>arrow_drop_down</mat-icon>
+  </button>
+
+  <mat-menu #userMenu="matMenu" class="user-action-menu">
+  <button mat-menu-item *ngIf="quote.status !== 'Issue'" (click)="goToDetails(quote)" >
+      <mat-icon>add</mat-icon>
+      <span>Vehicle - Driver -Remakrs</span>
+    </button>
+    <button mat-menu-item *ngIf="quote.status !== 'Issue'" (click)="openAddAccountDialog(quote)">
+      <mat-icon>edit</mat-icon>
+      <span>Edit</span>
+    </button>
+     <button mat-menu-item *ngIf="quote.status !== 'Issue'" (click)="deleteQuote(quote)">
+      <mat-icon>delete</mat-icon>
+      <span>Delete</span>
+    </button>
+    
+
+       <!-- Admitted -->
+<button
+  mat-menu-item
+  *ngIf="quote.quoteType === 'Admitted'"
+  (click)="showAdmited(quote)"
+>
+  <mat-icon>post_add</mat-icon>
+  <span>Fill Admitted</span>
+</button>
+
+<!-- Non Admitted -->
+<button
+  mat-menu-item
+  *ngIf="quote.quoteType !== 'Admitted'"
+  (click)="showNonAdmited(quote)"
+>
+  <mat-icon>post_add</mat-icon>
+  <span>Fill Non Admitted</span>
+</button>
+
+    <button mat-menu-item (click)="quoteStatus(quote)">
+      <mat-icon>visibility</mat-icon>
+      <span>Confirm</span>
+    </button>
+
+
+    <!-- <button mat-menu-item (click)="goToDetails(quote)">
+      <mat-icon>delete</mat-icon>
+      <span>Fill Details</span>
+    </button> -->
+
+    
+     
+
+  </mat-menu>
+</td>
       </tr>
 
       <tr *ngIf="!showSpiner && listOfAllFatchData.length === 0">
-        <td colspan="6" class="text-center py-3">
+        <td colspan="10" class="text-center py-3">
           No quotes found.
         </td>
       </tr>

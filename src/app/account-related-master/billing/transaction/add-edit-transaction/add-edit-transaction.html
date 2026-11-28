@@ -1,0 +1,935 @@
+<div class="container-fluid ">
+ 
+
+    <!-- ================= HEADER ================= -->
+   
+  
+    <!-- ================= BODY ================= -->
+    
+
+      <form
+        [formGroup]="addEditTransactionForm"
+       
+      >
+<mat-dialog-content class="dialog-content">
+        <div class="row">
+
+
+          <!-- =====================================
+               TRANSACTION TYPE
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="transactionType"
+              class="form-label fw-semibold"
+            >
+              Transaction Type
+              <span class="text-danger">*</span>
+            </label>
+
+            <select
+              id="transactionType"
+              class="form-select custom-input"
+              formControlName="TransactionType"
+                (change)="onTransactionTypeChange($event)"
+            >
+
+              <option value="">
+                Select Type
+              </option>
+
+              <option value="Initial Payment">
+                Initial Payment
+              </option>
+
+              <option value="Endorsement Payment">
+                Endorsement Payment
+              </option>
+
+            </select>
+
+          </div>
+
+
+
+          <!-- =====================================
+               SELECT POLICY
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              
+              class="form-label fw-semibold"
+            >
+              Select Policy
+              <span class="text-danger">*</span>
+            </label>
+
+            <select
+              id="policy"
+              class="form-select custom-input"
+              formControlName="Policy"
+              (change)="onPolicyChange($event)"
+ 
+
+            >
+
+              <option [ngValue]="null">
+                Select Policy
+              </option>
+
+              <option
+                *ngFor="let policy of listOfAllPolicyAttachData"
+                [value]="policy.policyID"
+              >
+
+                Policy #{{ policy.policyNumber || policy.policyID }}
+
+                -
+                {{
+                  policy.quoteDetail?.submissionDet?.[0]
+                    ?.lineDetail?.lineName || '-'
+                }} -
+
+               Amount: {{ policy.premium | currency:'USD':'symbol':'1.2-2' }}
+
+              </option>
+
+            </select>
+
+          </div>
+
+
+
+          <!-- =====================================
+               SELECT ENDORSEMENT / SERVICE
+          ====================================== -->
+   <div class="col-md-3" *ngIf="showEndorsement">
+
+  <label class="form-label fw-semibold">
+    Select Endorsement <span class="text-danger">*</span>
+  </label>
+
+  <select
+  id="service"
+    class="form-select"
+    formControlName="Service">
+
+    <option [ngValue]="null">
+      Select Endorsement
+    </option>
+
+    <option
+      *ngFor="let item of allEndorsements"
+       [value]="item.endorsementID">
+
+      {{ item.endorsementType }}
+
+    </option>
+
+  </select>
+
+</div>
+
+
+
+          <!-- =====================================
+               TRANSACTION CODE
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="transCode"
+              class="form-label fw-semibold"
+            >
+              Code
+            </label>
+
+            <select
+              id="transCode"
+              class="form-select custom-input"
+              formControlName="TransCode"
+            >
+
+              <option value="">
+                Select Code
+              </option>
+
+              <option value="NEW">
+                New Policy
+              </option>
+
+              <option value="ADD_ENDORSEMENT">
+                Add Endorsement
+              </option>
+
+              <option value="DELETE">
+                Delete
+              </option>
+
+              <option value="COMPANY_FINANCE">
+                Company Finance
+              </option>
+
+              <option value="CANCELLATION">
+                Cancellation
+              </option>
+
+              <option value="ANNUAL_AUDIT">
+                Annual Audit
+              </option>
+
+              <option value="REINSTATEMENT">
+                Reinstatement
+              </option>
+
+              <option value="RENEWAL">
+                Renewal
+              </option>
+
+              <option value="REWRITE">
+                Rewrite
+              </option>
+
+            </select>
+
+          </div>
+
+
+
+          <!-- =====================================
+               PAYMENT MODE
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="paymentMode"
+              class="form-label fw-semibold"
+            >
+              Payment Mode
+            </label>
+
+            <select
+              id="paymentMode"
+              class="form-select custom-input"
+              formControlName="PaymentMode"
+            >
+
+              <option value="">
+                Select Payment Mode
+              </option>
+
+              <option value="Cash">
+                Cash
+              </option>
+
+              <option value="Cheque">
+                Cheque
+              </option>
+
+              <option value="Online">
+                Online
+              </option>
+
+              <option value="NEFT">
+                NEFT
+              </option>
+
+              <option value="Credit Card">
+                Credit Card
+              </option>
+
+              <option value="Debit Card">
+                Debit Card
+              </option>
+
+            </select>
+
+          </div>
+
+
+
+          <!-- =====================================
+               AMOUNT
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="amount"
+              class="form-label fw-semibold"
+            >
+              Amount
+            </label>
+
+            <input
+              id="amount"
+              type="number"
+              step="0.01"
+              min="0"
+              class="form-control"
+              formControlName="Amount"
+              placeholder="Enter Amount"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               STATE
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="state"
+              class="form-label fw-semibold"
+            >
+              State
+            </label>
+
+          
+             <select
+              id="state"
+    class="form-select formControl"
+    formControlName="State"
+    aria-label="Select State"
+>
+
+    <option value="" disabled>Select State</option>
+   
+
+    <option value="AK">AK</option>
+    <option value="AL">AL</option>
+    <option value="AR">AR</option>
+    <option value="AZ">AZ</option>
+    <option value="CA">CA</option>
+    <option value="CO">CO</option>
+    <option value="CT">CT</option>
+    <option value="DC">DC</option>
+    <option value="DE">DE</option>
+    <option value="FL">FL</option>
+    <option value="GA">GA</option>
+    <option value="HI">HI</option>
+    <option value="IA">IA</option>
+    <option value="ID">ID</option>
+    <option value="IL">IL</option>
+    <option value="IN">IN</option>
+    <option value="KS">KS</option>
+    <option value="KY">KY</option>
+    <option value="LA">LA</option>
+    <option value="MA">MA</option>
+    <option value="MD">MD</option>
+    <option value="ME">ME</option>
+    <option value="MI">MI</option>
+    <option value="MN">MN</option>
+    <option value="MO">MO</option>
+    <option value="MS">MS</option>
+    <option value="MT">MT</option>
+    <option value="NC">NC</option>
+    <option value="ND">ND</option>
+    <option value="NE">NE</option>
+    <option value="NH">NH</option>
+    <option value="NJ">NJ</option>
+    <option value="NM">NM</option>
+    <option value="NV">NV</option>
+    <option value="NY">NY</option>
+    <option value="OH">OH</option>
+    <option value="OK">OK</option>
+    <option value="OR">OR</option>
+    <option value="PA">PA</option>
+    <option value="PR">PR</option>
+    <option value="RI">RI</option>
+    <option value="SC">SC</option>
+    <option value="SD">SD</option>
+    <option value="TN">TN</option>
+    <option value="TX">TX</option>
+    <option value="UT">UT</option>
+    <option value="VA">VA</option>
+    <option value="VI">VI</option>
+    <option value="VT">VT</option>
+    <option value="WA">WA</option>
+    <option value="WI">WI</option>
+    <option value="WV">WV</option>
+    <option value="WY">WY</option>
+  </select>
+
+          </div>
+
+
+
+          <!-- =====================================
+               POLICY FEE
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="policyFee"
+              class="form-label fw-semibold"
+            >
+              Policy Fee
+            </label>
+
+            <input
+              id="policyFee"
+              type="number"
+              step="0.01"
+              min="0"
+              class="form-control"
+              formControlName="PolicyFee"
+              placeholder="Enter Policy Fee"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               SURPLUS TAX
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="surpluxTax"
+              class="form-label fw-semibold"
+            >
+              Surplus Tax
+            </label>
+
+            <input
+              id="surpluxTax"
+              type="number"
+              step="0.01"
+              min="0"
+              class="form-control"
+              formControlName="SurpluxTax"
+              placeholder="Enter Surplus Tax"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               COMPANY FINANCED
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="companyFinanced"
+              class="form-label fw-semibold"
+            >
+              Company Financed
+            </label>
+
+            <input
+              id="companyFinanced"
+              type="text"
+              class="form-control"
+              formControlName="CompanyFinanced"
+              placeholder="Enter Company Financed"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               AGENCY DISCOUNT
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="agencyDiscount"
+              class="form-label fw-semibold"
+            >
+              Agency Discount (%)
+            </label>
+
+            <input
+              id="agencyDiscount"
+              type="number"
+              step="0.01"
+              min="0"
+              class="form-control"
+              formControlName="AgencyDiscount"
+              placeholder="Enter Agency Discount"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               AGENCY FEES
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="agencyFees"
+              class="form-label fw-semibold"
+            >
+              Agency Fees
+            </label>
+
+            <input
+              id="agencyFees"
+              type="number"
+              step="0.01"
+              min="0"
+              class="form-control"
+              formControlName="AgencyFees"
+              placeholder="Enter Agency Fees"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               STAMPING FEES
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="stamingFee"
+              class="form-label fw-semibold"
+            >
+              Stamping Fees
+            </label>
+
+            <input
+              id="stamingFee"
+              type="number"
+              step="0.01"
+              min="0"
+              class="form-control"
+              formControlName="StamingFee"
+              placeholder="Enter Stamping Fees"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               COMMISSION
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="commission"
+              class="form-label fw-semibold"
+            >
+              Commission (%)
+            </label>
+
+            <input
+              id="commission"
+              type="number"
+              step="0.01"
+              min="0"
+              class="form-control"
+              formControlName="Commission"
+              placeholder="Enter Commission"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               CHANGE / EFFECTIVE DATE
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="effectiveDate"
+              class="form-label fw-semibold"
+            >
+              Effective Date
+            </label>
+
+            <input
+              id="effectiveDate"
+              type="text"
+              class="form-control"
+              formControlName="EffectiveDate"
+              placeholder="Select Date"
+              bsDatepicker
+              autocomplete="off"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               INVOICE DATE
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="generateInvoice"
+              class="form-label fw-semibold"
+            >
+              Invoice Date
+            </label>
+
+            <input
+              id="generateInvoice"
+              type="text"
+              class="form-control"
+              formControlName="GenerateInvoice"
+              placeholder="Select Invoice Date"
+              bsDatepicker
+              autocomplete="off"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               INVOICE DUE DATE
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="arDue"
+              class="form-label fw-semibold"
+            >
+              Invoice Due
+            </label>
+
+            <input
+              id="arDue"
+              type="text"
+              class="form-control"
+              formControlName="ARDue"
+              placeholder="Select Due Date"
+             
+              autocomplete="off"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               BILLING EFFECTIVE
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="billingEffective"
+              class="form-label fw-semibold"
+            >
+              Billing Effective
+            </label>
+
+            <input
+              id="billingEffective"
+              type="text"
+              class="form-control"
+              formControlName="BillingEffective"
+              placeholder="Select Billing Date"
+              bsDatepicker
+              autocomplete="off"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               ACCOUNT MONTH
+          ====================================== -->
+          <!-- <div class="col-md-3">
+
+            <label
+              for="accountMonth"
+              class="form-label fw-semibold"
+            >
+              Account Month
+            </label>
+
+            <input
+              id="accountMonth"
+              type="text"
+              class="form-control"
+              formControlName="AccountMonth"
+              placeholder="Enter Account Month"
+            />
+
+          </div> -->
+
+
+
+          <!-- =====================================
+               PRODUCTION MONTH
+          ====================================== -->
+          <!-- <div class="col-md-3">
+
+            <label
+              for="productionMonth"
+              class="form-label fw-semibold"
+            >
+              Production Month
+            </label>
+
+            <input
+              id="productionMonth"
+              type="text"
+              class="form-control"
+              formControlName="ProductionMonth"
+              placeholder="Enter Production Month"
+            />
+
+          </div> -->
+
+
+
+          <!-- =====================================
+               DRIVER SERVICE
+          ====================================== -->
+          <!-- <div class="col-md-3">
+
+            <label
+              for="driverService"
+              class="form-label fw-semibold"
+            >
+              Driver Service
+            </label>
+
+            <input
+              id="driverService"
+              type="number"
+              class="form-control"
+              formControlName="DriverService"
+              placeholder="Enter Driver Service"
+            />
+
+          </div> -->
+
+
+
+          <!-- =====================================
+               TRIA
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="tria"
+              class="form-label fw-semibold"
+            >
+               TRIA (%)
+            </label>
+
+           
+             <select id="tria" class="form-control" formControlName="Tria">
+    <option [ngValue]="0">Select Tax</option>
+     
+      <option [ngValue]="2">2%</option>
+      <option [ngValue]="2.5">2.5%</option>
+      <option [ngValue]="3">3%</option>
+      <option [ngValue]="3.5">3.5%</option>
+      <option [ngValue]="4">4%</option>
+      <option [ngValue]="4.5">4.5%</option>
+      <option [ngValue]="6">6%</option>
+      <option [ngValue]="6.5">6.5%</option>
+      <option [ngValue]="7">7%</option>
+      <option [ngValue]="7.5">7.5%</option>
+      <option [ngValue]="8">8%</option>
+      <option [ngValue]="8.5">8.5%</option>
+  </select>
+
+          </div>
+
+
+
+          <!-- =====================================
+               FLAT TRIA
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="flatTira"
+              class="form-label fw-semibold"
+            >
+              Flat TRIA
+            </label>
+
+            <input
+              id="flatTira"
+              type="text"
+              class="form-control"
+              formControlName="Flat_Tira"
+              placeholder="Enter Flat TRIA"
+            />
+            
+
+          </div>
+
+
+
+          <!-- =====================================
+               EXTRA TAX
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="extraTax"
+              class="form-label fw-semibold"
+            >
+              Extra Tax
+            </label>
+
+            <input
+              id="extraTax"
+              type="number"
+              step="0.01"
+              min="0"
+              class="form-control"
+              formControlName="ExtraTax"
+              placeholder="Enter Extra Tax"
+            />
+
+          </div>
+
+
+
+          <!-- =====================================
+               RECEIVE AMOUNT
+          ====================================== -->
+          <!-- <div class="col-md-3">
+
+            <label
+              for="receiveAmount"
+              class="form-label fw-semibold"
+            >
+              Receive Amount
+            </label>
+
+            <input
+              id="receiveAmount"
+              type="number"
+              step="0.01"
+              min="0"
+              class="form-control"
+              formControlName="ReceiveAmount"
+              placeholder="Enter Receive Amount"
+            />
+
+          </div> -->
+
+
+
+          <!-- =====================================
+               TOTAL
+          ====================================== -->
+         <div class="col-md-3">
+  <label for="total" class="form-label fw-semibold">
+    Total
+  </label>
+
+  <input
+    id="total"
+    type="number"
+    step="0.01"
+    class="form-control fw-bold text-success"
+    formControlName="Total"
+    readonly
+  />
+</div>
+
+
+
+          <!-- =====================================
+               OPENING BALANCE
+          ====================================== -->
+          <!-- <div class="col-md-3">
+
+            <label
+              for="openingBalance"
+              class="form-label fw-semibold"
+            >
+              Opening Balance
+            </label>
+
+            <input
+              id="openingBalance"
+              type="number"
+              step="0.01"
+              class="form-control"
+              formControlName="OpeningBalance"
+              placeholder="Enter Opening Balance"
+            />
+
+          </div> -->
+
+
+
+          <!-- =====================================
+               NOTES
+          ====================================== -->
+          <div class="col-md-3">
+
+            <label
+              for="notes"
+              class="form-label fw-semibold"
+            >
+              Notes
+            </label>
+
+            <textarea
+              id="notes"
+              class="form-control"
+              rows="2"
+              formControlName="Notes"
+              placeholder="Enter Notes"
+            ></textarea>
+
+          </div>
+
+        </div>
+
+</mat-dialog-content>
+ <mat-dialog-actions align="end">
+        <!-- ================= BUTTONS ================= -->
+        <div class="text-end ">
+
+          <button
+            type="submit"
+            class="btn btn-primary me-2"
+            (click)="onSubmit()"
+          
+
+          >
+
+            <span
+              *ngIf="isLoading"
+              class="spinner-border spinner-border-sm me-1"
+            ></span>
+
+            {{ isLoading ? 'Saving...' : 'Save' }}
+
+          </button>
+
+
+          <button
+            type="button"
+            class="btn btn-outline-danger"
+            mat-dialog-close
+            [disabled]="isLoading"
+          >
+            Cancel
+          </button>
+
+        </div>
+</mat-dialog-actions>
+      </form>
+
+
+
+</div>

@@ -298,3 +298,41 @@
   cursor: pointer;
   transition: all 0.15s ease;
 }
+::ng-deep .mat-mdc-menu-panel {
+  background-color: #ffffff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+::ng-deep .mat-mdc-menu-item {
+  background-color: #ffffff !important;
+}
+
+::ng-deep .mat-mdc-menu-item:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.custom-table tbody tr.table-warning > td {
+  background-color: #fff3cd !important;
+}
+
+.custom-table tbody tr.table-normal > td {
+  background-color: #ffffff;
+}
+
+/* Issue - Full row green */
+
+
+/* Pending / Not Issue - Full row yellow */
+.endorsement-table tbody tr.policy-pending-row > td {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+}
+
+/* Issue hover */
+
+
+/* Pending hover */
+.endorsement-table tbody tr.policy-pending-row:hover > td {
+  background-color: #fde68a !important;
+}

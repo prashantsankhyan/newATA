@@ -34,6 +34,7 @@ export class QuotesAttachemet {
   searchTerm = '';
 
   teamName: any;
+  LineName:any;
 
 constructor(
     private dialog: MatDialog, private route: ActivatedRoute,
@@ -48,6 +49,8 @@ ngOnInit(): void {
     this.quoteID = Number(params['quoteID'] || 0);
 
     console.log('Quote ID:', this.quoteID);
+    
+    this.LineName = params['LineName'] || '';
 
     if (this.quoteID > 0) {
       this.getAllFile();
@@ -62,7 +65,7 @@ ngOnInit(): void {
 
  getAllFile(): void {
 
-    this.showSpiner = true;
+  
 
     this.http
       .getAllDataId(ApiUrl.getFileOfQuoteWithQuote,this.quoteID)
@@ -380,7 +383,8 @@ addSubmissionData(): void {
     maxWidth: '95vw',
     maxHeight: '100vh',
     data: {
-      quoteID: this.quoteID
+      quoteID: this.quoteID,
+      LineName:this.LineName
     }
   });
 

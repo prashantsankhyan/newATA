@@ -289,57 +289,178 @@
         </span>
 
       </a>
-      <a
-        matRipple
-        routerLink="./submission"
-        routerLinkActive="active"
-        class="sidebar-item"
-        matTooltip="submission"
-        [matTooltipDisabled]="!sidebarCollapsed"
-        (click)="closeMobileSidebar()">
+     <div class="sidebar-menu-group">
 
-        <mat-icon>description</mat-icon>
+  <!-- Parent Menu -->
+  <a
+    matRipple
+     routerLink="./submission"
+     routerLinkActive="active"
+    class="sidebar-item"
+    matTooltip="Submission"
+    [matTooltipDisabled]="!sidebarCollapsed"
+    (click)="toggleSubmissionMenu()">
 
-        <span class="menu-text">
-          Submission
-        </span>
+    <mat-icon>description</mat-icon>
 
-      </a>
+    <span class="menu-text">Submission</span>
 
-          <a
-        matRipple
-        routerLink="./Quotes"
-        routerLinkActive="active"
-        class="sidebar-item"
-        matTooltip="Reports"
-        [matTooltipDisabled]="!sidebarCollapsed"
-        (click)="closeMobileSidebar()">
+    <mat-icon class="dropdown-arrow" *ngIf="!sidebarCollapsed">
+      {{ submissionMenuOpen ? 'expand_less' : 'expand_more' }}
+    </mat-icon>
 
-        <mat-icon>bar_chart</mat-icon>
+  </a>
 
-        <span class="menu-text">
-          Quotes
-        </span>
+<div
+  class="sidebar-submenu"
+  *ngIf="submissionMenuOpen && !sidebarCollapsed">
 
-      </a>
+  <!-- Submission -->
+  <a
+    matRipple
+    routerLink="./submission"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="sidebar-item submenu-item"
+    (click)="closeMobileSidebar()">
+
+    <mat-icon>description</mat-icon>
+    <span class="menu-text">Submission</span>
+  </a>
+
+  <!-- Expire Submission -->
+  <a
+    matRipple
+    routerLink="/accountRelatedMaster/submission/listOfExpireSubmission"
+    routerLinkActive="active"
+    class="sidebar-item submenu-item"
+    (click)="closeMobileSidebar()">
+
+    <mat-icon>event_busy</mat-icon>
+    <span class="menu-text">Expire Submission</span>
+  </a>
+
+</div>
+
+</div>
+<div class="sidebar-menu-group">
+
+  <!-- Parent Menu -->
+  <a
+    matRipple
+    routerLink="/accountRelatedMaster/Quotes/quotesData"
+  routerLinkActive="active"
+    class="sidebar-item"
+    matTooltip="Quote"
+    [matTooltipDisabled]="!sidebarCollapsed"
+    (click)="toggleQuoteMenu()">
+
+    <mat-icon>request_quote</mat-icon>
+    <span class="menu-text">Quote</span>
+
+    <mat-icon class="dropdown-arrow" *ngIf="!sidebarCollapsed">
+      {{ quoteMenuOpen ? 'expand_less' : 'expand_more' }}
+    </mat-icon>
+  </a>
+
+  <!-- Submenu -->
+<div
+  class="sidebar-submenu"
+  *ngIf="quoteMenuOpen && !sidebarCollapsed">
+
+  <!-- Quote -->
+<a
+  matRipple
+  routerLink="/accountRelatedMaster/Quotes/quotesData"
+  routerLinkActive="active"
+  
+  #rla="routerLinkActive"
+  [class.active]="rla.isActive"
+  class="sidebar-item submenu-item"
+  (click)="closeMobileSidebar()">
+
+  <mat-icon>description</mat-icon>
+  <span class="menu-text">Quote</span>
+</a>
+
+  <!-- Expire Quote -->
+  <a
+    matRipple
+    routerLink="./Quotes/expireQuote"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    class="sidebar-item submenu-item"
+    (click)="closeMobileSidebar()">
+
+    <mat-icon>event_busy</mat-icon>
+    <span class="menu-text">Expire Quote</span>
+  </a>
+
+</div>
+</div>
+<div class="sidebar-menu-group">
+
+  <!-- Parent Policy Menu -->
+  <a
+    matRipple
+     routerLink="./policy"
+      routerLinkActive="active"
+    class="sidebar-item"
+    
+    matTooltip="Policy"
+    [matTooltipDisabled]="!sidebarCollapsed"
+    (click)="togglePolicyMenu()">
+
+    <mat-icon>policy</mat-icon>
+
+    <span class="menu-text">Policy</span>
+
+    <mat-icon class="dropdown-arrow" *ngIf="!sidebarCollapsed">
+      {{ policyMenuOpen ? 'expand_less' : 'expand_more' }}
+    </mat-icon>
+
+  </a>
+
+  <!-- Child Menus -->
+  <div
+    class="sidebar-submenu"
+    *ngIf="policyMenuOpen && !sidebarCollapsed">
+
+    <!-- Policy -->
+    <a
+      matRipple
+      routerLink="./policy"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="sidebar-item submenu-item"
+      (click)="closeMobileSidebar()">
+
+      <mat-icon>description</mat-icon>
+      <span class="menu-text">Policy</span>
+
+    </a>
+
+    <!-- Expire Policy -->
+    <a
+      matRipple
+      routerLink="/accountRelatedMaster/policy/expirePolicy"
+      routerLinkActive="active"
+      
+      class="sidebar-item submenu-item"
+      (click)="closeMobileSidebar()">
+
+      <mat-icon>event_busy</mat-icon>
+      <span class="menu-text">Expire Policy</span>
+
+    </a>
+
+  </div>
+</div>
+
+   
 
 
-        <a
-        matRipple
-        routerLink="./policy"
-        routerLinkActive="active"
-        class="sidebar-item"
-        matTooltip="Reports"
-        [matTooltipDisabled]="!sidebarCollapsed"
-        (click)="closeMobileSidebar()">
-
-        <mat-icon>bar_chart</mat-icon>
-
-        <span class="menu-text">
-          Policy
-        </span>
-
-      </a>
+   
 
          <a
         matRipple
@@ -357,9 +478,25 @@
         </span>
 
       </a>
+        <a
+        matRipple
+        routerLink="./billing"
+        routerLinkActive="active"
+        class="sidebar-item"
+        matTooltip="billing"
+        [matTooltipDisabled]="!sidebarCollapsed"
+        (click)="closeMobileSidebar()">
+
+        <mat-icon>bar_chart</mat-icon>
+
+        <span class="menu-text">
+          Billing
+        </span>
+
+      </a>
          <a
         matRipple
-        routerLink="/reports"
+        routerLink="./claim"
         routerLinkActive="active"
         class="sidebar-item"
         matTooltip="Reports"
@@ -376,7 +513,7 @@
 
        <a
         matRipple
-        routerLink="/reports"
+        routerLink="./lossRun"
         routerLinkActive="active"
         class="sidebar-item"
         matTooltip="Reports"
@@ -391,22 +528,7 @@
 
       </a>
       
-        <a
-        matRipple
-        routerLink="/reports"
-        routerLinkActive="active"
-        class="sidebar-item"
-        matTooltip="Reports"
-        [matTooltipDisabled]="!sidebarCollapsed"
-        (click)="closeMobileSidebar()">
-
-        <mat-icon>bar_chart</mat-icon>
-
-        <span class="menu-text">
-          Billing
-        </span>
-
-      </a>
+      
 
     
 

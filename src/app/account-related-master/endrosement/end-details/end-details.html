@@ -1,3 +1,4 @@
+
 <div class="card border-0 shadow-sm policy-endorsement-card">
 
   <!-- Header -->
@@ -6,8 +7,11 @@
     <div class="policy-header">
 
       <div class="policy-title">
+
         <h5>Endorsements List</h5>
-         <div class="input-group search-box">
+
+        <!-- Search -->
+        <div class="input-group search-box">
 
           <span class="input-group-text">
             <i class="bi bi-search"></i>
@@ -16,21 +20,32 @@
           <input
             type="text"
             class="form-control"
-            placeholder="Search endorsement..."
+            placeholder="Search by type, file, description, status..."
+            [(ngModel)]="searchText"
+            (input)="filterEndorsements()"
           />
 
+          <button
+            *ngIf="searchText"
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="clearSearch()">
+
+            <i class="bi bi-x-lg"></i>
+
+          </button>
+
         </div>
+
       </div>
 
+      <!-- Add Endorsement -->
       <div class="policy-header-actions">
 
-        <!-- Search -->
-       
-
-        <!-- Add Endorsement -->
         <button
           type="button"
-          class="btn btn-primary add-endorsement-btn" (click)="openAddAccountDialog()">
+          class="btn btn-primary add-endorsement-btn"
+          (click)="openAddAccountDialog()">
 
           <i class="bi bi-plus-lg"></i>
           Add Endorsement
@@ -43,7 +58,6 @@
 
   </div>
 
-
   <!-- Table -->
   <div class="table-responsive custom-table-wrapper">
 
@@ -55,55 +69,119 @@
           <th>Entered</th>
           <th>Endorsement Type</th>
           <th>Description</th>
-          <th>Effective Date</th>
+          <th>File Name</th>
           <th>Stage</th>
-          <th>Enter By</th>
+          <th style="text-align: right;">Action</th>
         </tr>
       </thead>
 
       <tbody>
 
-        <tr (dblclick) ="details($event)">
+        <!-- Loading -->
+       
+        <!-- No Data -->
+        <tr *ngIf="!showSpiner && listOfAllFatchData.length === 0">
+
+          <td colspan="7" class="text-center py-4">
+
+            <i class="bi bi-inbox me-2"></i>
+
+            {{ searchText ? 'No matching endorsements found.' : 'No endorsement records found.' }}
+
+          </td>
+
+        </tr>
+
+        <!-- Records -->
+        <tr
+          *ngFor="let item of listOfAllFatchData; let i = index"
+          [ngClass]="item.status?.trim()?.toLowerCase() === 'issue'
+            ? 'policy-issued-row'
+            : 'policy-pending-row'">
 
           <td class="row-number">
-            1
+            {{ i + 1 }}
           </td>
 
           <td>
             <span class="policy-date">
-              05-05-2026
+              {{ item.enteredDate | date:'dd-MM-yyyy' }}
             </span>
           </td>
 
           <td>
             <span class="policy-name">
-              Add Vehicle
+              {{ item.endorsementType || '-' }}
             </span>
           </td>
 
           <td>
             <span class="policy-description">
-              Added new vehicle to policy
+              {{ item.description || '-' }}
             </span>
           </td>
 
           <td>
             <span class="policy-date">
-              10-05-2026
+              {{ item.fileName || '-' }}
             </span>
           </td>
 
           <td>
             <span class="endorsement-stage">
+
               <span class="stage-dot"></span>
-              Pending
+
+              {{ item.status || 'Pending' }}
+
             </span>
           </td>
 
-          <td>
-            <span class="entered-by">
-              prashant
-            </span>
+          <!-- Actions -->
+          <td
+            style="text-align: right;"
+            (click)="$event.stopPropagation()">
+
+            <button
+              mat-button
+              [matMenuTriggerFor]="userMenu"
+              class="user-name-btn">
+
+              {{ item.enteredBy || '-' }}
+
+              <mat-icon>arrow_drop_down</mat-icon>
+
+            </button>
+
+            <mat-menu
+              #userMenu="matMenu"
+              class="user-action-menu">
+
+              <!-- Download -->
+              <button
+                mat-menu-item
+                (click)="downloadFile(item.fileUrl, item.fileName)"
+                [disabled]="!item.fileUrl">
+
+                <mat-icon>download</mat-icon>
+
+                <span>Download File</span>
+
+              </button>
+
+              <!-- Confirm -->
+              <button
+                mat-menu-item
+                (click)="endStatus(item)">
+
+                <mat-icon>check_circle</mat-icon>
+
+                <span>Change Status</span>
+
+              </button>
+
+            </mat-menu>
+
           </td>
 
         </tr>

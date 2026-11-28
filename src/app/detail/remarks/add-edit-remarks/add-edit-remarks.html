@@ -1,1 +1,79 @@
-<p>add-edit-remarks works!</p>
+
+<div class="remarks-card">
+
+  <!-- Header -->
+  <div class="remarks-header">
+
+    <div class="remarks-icon">
+      <i class="bi bi-chat-left-text-fill"></i>
+    </div>
+
+    <div>
+      <h5>{{ isEditMode ? 'Edit Remarks' : 'Add Remarks' }}</h5>
+      <small>Enter additional notes or comments</small>
+    </div>
+
+  </div>
+
+  <!-- Form -->
+  <form [formGroup]="detailsForm" (ngSubmit)="onSubmit()">
+
+   <div class="mb-3 p-2">
+
+  <label for="remarks" class="form-label">
+    Remarks <span class="text-danger">*</span>
+  </label>
+
+  <textarea
+    id="remarks"
+    class="form-control remarks-textarea"
+    formControlName="RemarksDetails"
+    rows="5"
+    maxlength="1000"
+    placeholder="Write your remarks here...">
+  </textarea>
+
+  <div class="d-flex justify-content-between mt-2">
+
+    <small
+      class="text-danger"
+      *ngIf="detailsForm.get('RemarksDetails')?.touched &&
+             detailsForm.get('RemarksDetails')?.hasError('required')">
+      Please enter remarks
+    </small>
+
+    <small class="text-muted ms-auto">
+      {{ detailsForm.get('RemarksDetails')?.value?.length || 0 }}/1000
+    </small>
+
+  </div>
+
+</div>
+
+    <!-- Footer -->
+    <div class="remarks-footer">
+
+      <button
+        type="button"
+        class="btn btn-light"
+        (click)="onCancel()"
+        [disabled]="isLoading">
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="isLoading">
+
+        <i class="bi bi-check-circle me-1"></i>
+
+        {{ isLoading ? 'Saving...' : (isEditMode ? 'Update Remarks' : 'Save Remarks') }}
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

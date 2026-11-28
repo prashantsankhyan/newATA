@@ -30,7 +30,22 @@ if (!this.lookUpCode.trim()) {
       
 
   }
+submissionMenuOpen = false;
 
+toggleSubmissionMenu(): void {
+  this.submissionMenuOpen = !this.submissionMenuOpen;
+}
+policyMenuOpen = false;
+quoteMenuOpen = false;
+
+togglePolicyMenu(): void {
+  this.policyMenuOpen = !this.policyMenuOpen;
+  console.log(window.location.pathname);
+}
+
+toggleQuoteMenu(): void {
+  this.quoteMenuOpen = !this.quoteMenuOpen;
+}
   toggleSidebar(): void {
     this.sidebarCollapsed = !this.sidebarCollapsed;
   }

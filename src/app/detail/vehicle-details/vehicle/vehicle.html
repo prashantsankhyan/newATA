@@ -1,44 +1,74 @@
+
 <div class="card border-0 shadow-sm vehicle-table-card">
 
   <!-- Header -->
   <div class="card-header bg-white border-0">
 
-    <div class="d-flex justify-content-between align-items-center gap-3">
+   
 
-      <div class="vehicle-header-left">
+    <div class="row align-items-end">
 
-        <h5 class="mb-2 fw-semibold">
-          Vehicle Manual
-        </h5>
+      <!-- Search -->
+      <div class="col-lg-4 col-md-5 col-sm-12">
 
-        <!-- Search -->
-        <div class="input-group vehicle-search">
+        <div class="vehicle-header-left">
 
-          <span class="input-group-text">
-            <i class="bi bi-search"></i>
-          </span>
+          <h5 class="mb-2 fw-semibold">
+            Driver Manual
+          </h5>
 
-          <input
-            type="text"
-            class="form-control"
-            placeholder="Search vehicle..."
-          />
+          <div class="input-group vehicle-search">
+
+            <span class="input-group-text">
+              <i class="bi bi-search"></i>
+            </span>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Search driver..."
+              [(ngModel)]="searchText"
+            />
+
+          </div>
 
         </div>
 
       </div>
 
-      <!-- Add Vehicle -->
-      <button
-        type="button"
-        class="btn btn-primary add-vehicle-btn" (click)="openAddAccountDialog()">
-        
-        <i class="bi bi-plus-lg"></i>
-        Add Vehicle
+      <div class="col-lg-4 col-md-2"></div>
 
-      </button>
+      <!-- Buttons -->
+      <div class="col-lg-4 col-md-5 col-sm-12
+                  d-flex justify-content-md-end
+                  flex-wrap gap-2 mt-3 mt-md-0">
+
+        <button
+          type="button"
+          class="btn btn-primary add-vehicle-btn"
+          (click)="openAddAccountDialog()">
+
+          <i class="bi bi-plus-lg"></i>
+          Add Vehicle Manual
+
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary add-vehicle-btn"
+          (click)="addVehicleByExcel()"
+         >
+
+          <i class="bi bi-file-earmark-excel"></i>
+          Add Vehicle Excel
+
+        </button>
+
+      </div>
 
     </div>
+
+ 
 
   </div>
 
@@ -61,89 +91,32 @@
 
       <tbody>
 
-        <tr>
+        <!-- Vehicle Records -->
+        <tr *ngFor="let data of filteredVehicles">
 
           <td>
-            <span class="vehicle-year">2024</span>
+            <span class="vehicle-year">{{data.year}}</span>
           </td>
 
           <td>
-            <span class="vehicle-main-text">Freightliner</span>
+            <span class="vehicle-main-text">{{data.make}}</span>
           </td>
 
           <td>
-            <span class="vehicle-main-text">Cascadia</span>
+            <span class="vehicle-main-text">{{data.model}}</span>
           </td>
 
           <td>
-            <span class="vin-number">
-              1FUJHHDR5RLAB1234
-            </span>
+            <span class="vehicle-main-text">{{data.vinNumber}}</span>
           </td>
 
           <td>
-            <span class="body-type">
-              Tractor
-            </span>
-          </td>
-
-          <td>
-            <span class="vehicle-value">
-              $85,000.00
-            </span>
-          </td>
-
-          <td class="text-center">
-
-            <button
-              type="button"
-              class="vehicle-action-btn"
-              title="Edit">
-              <i class="bi bi-pencil"></i>
-            </button>
-
-            <button
-              type="button"
-              class="vehicle-action-btn delete"
-              title="Delete">
-              <i class="bi bi-trash"></i>
-            </button>
-
-          </td>
-
-        </tr>
-
-        <tr>
-
-          <td>
-            <span class="vehicle-year">2023</span>
-          </td>
-
-          <td>
-            <span class="vehicle-main-text">Utility</span>
+            <span class="vehicle-main-text">{{data.bodyType}}</span>
           </td>
 
           <td>
             <span class="vehicle-main-text">
-              Dry Freight Van
-            </span>
-          </td>
-
-          <td>
-            <span class="vin-number">
-              1UYVS2533P2971010
-            </span>
-          </td>
-
-          <td>
-            <span class="body-type">
-              Dry Trailer
-            </span>
-          </td>
-
-          <td>
-            <span class="vehicle-value">
-              $42,500.00
+             {{ data.vehicleValue | currency:'USD':'symbol':'1.2-2' }}
             </span>
           </td>
 
@@ -152,6 +125,7 @@
             <button
               type="button"
               class="vehicle-action-btn"
+              (click)="openAddAccountDialog(data)"
               title="Edit">
               <i class="bi bi-pencil"></i>
             </button>
@@ -166,6 +140,12 @@
           </td>
 
         </tr>
+
+        <!-- Loading -->
+      
+
+        <!-- No Records -->
+        
 
       </tbody>
 

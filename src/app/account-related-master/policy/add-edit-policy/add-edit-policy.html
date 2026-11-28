@@ -32,28 +32,57 @@
 
       <div class="row">
 
-        <!-- Policy -->
-        <div class="col-md-4">
+  
+<div class="col-md-4">
+  <label class="form-label">
+    Policy Type <span>*</span>
+  </label>
 
-          <label class="form-label">
-            Policy Type
-            <span>*</span>
-          </label>
+  <select
+    class="form-select"
+    formControlName="QuoteID"
+    (change)="onQuoteSelect($event)">
 
-    <select class="form-select"  >
-  <option [ngValue]="null">Select Submission</option>
+    <option value="">
+      {{
+        showSpiner
+          ? 'Loading quotes...'
+          : listOfAllFatchData.length
+            ? 'Select Policy Type'
+            : 'No quotes available'
+      }}
+    </option>
+    <ng-container *ngFor="let quote of listOfAllFatchData">
 
   <option
-    *ngFor="let submission of listOfSubmission"
-    [ngValue]="submission.submissionID">
+    *ngIf="quote.status === 'Issue'"
+    [value]="quote.quoteID">
 
-    {{ submission.lineCode }}
-    - Submission: {{ submission.submissionDate | date:'MM/dd/yyyy' }}
-    - Follow-up: {{ submission.followUpDate | date:'MM/dd/yyyy' }}
+    {{ quote.submissionDet?.[0]?.lineDetail?.lineName }}
+
+    - Effective Date:
+    {{ quote.effectiveDate ? (quote.effectiveDate | date:'MM/dd/yyyy') : 'N/A' }}
+
+    -
+    {{ quote.expireDate ? (quote.expireDate | date:'MM/dd/yyyy') : 'N/A' }}
+
   </option>
-</select>
 
-        </div>
+</ng-container>
+
+    <!-- <option
+      *ngFor="let quote of listOfAllFatchData"
+      [value]="quote.quoteID"  *ngIf="quote.status === 'Issue'">
+
+      {{ quote.submissionDet?.[0]?.lineDetail?.lineName }}
+     
+     
+      - Effective Date:
+      {{ quote.effectiveDate ? (quote.effectiveDate | date:'MM/dd/yyyy') : 'N/A' }} -   {{ quote.expireDate ? (quote.expireDate | date:'MM/dd/yyyy') : 'N/A' }}
+    </option> -->
+  </select>
+</div>
+
 
 
         <!-- Effective -->
@@ -271,6 +300,24 @@
 
         </div>
 
+          <div class="col-md-3">
+
+          <label class="form-label">
+            Commision
+            <span>*</span>
+          </label>
+
+          <div class="input-group">
+            <span class="input-group-text">%</span>
+
+            <input
+              type="text"
+              formControlName ="Commission"
+              class="form-control"
+              placeholder="0.00">
+          </div>
+
+        </div>
         <!-- State -->
        
       

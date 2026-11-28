@@ -1,0 +1,100 @@
+
+<div class="container-fluid py-3">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0">Producer List</h5>
+
+    <button type="button" class="btn btn-primary btn-sm"
+      (click)="addEditProducer()">
+      <i class="fa fa-plus me-1"></i> Add Producer
+    </button>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body">
+
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <input
+            type="text"
+            class="form-control form-control-sm"
+            placeholder="Search producer..."
+            [(ngModel)]="searchText">
+        </div>
+
+        
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle mb-0">
+
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              
+              <th> Name</th>
+              <th>Assign Employee</th>
+              <th>Detail</th>
+              <!-- <th>Entered Date</th> -->
+              <th class="text-end">Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let row of filteredProducers; let i = index">
+              <td>{{ i + 1 }}</td>
+            
+              <td>{{ row.fieldName }}</td>
+              <td>{{ row.assignEmployee || '-' }}</td>
+              <td>{{ row.detail || '-' }}</td>
+
+              <!-- <td>
+                {{ row.enteredDateTime ? (row.enteredDateTime | date:'dd-MM-yyyy hh:mm a') : '-' }}
+              </td> -->
+
+             
+               <td class="text-end">
+
+        <!-- Edit -->
+        <button
+          type="button"
+          class="btn btn-sm btn-light border me-1"
+           (click)="editProducer(row, $event)"
+          matTooltip="Edit"
+        >
+          <i class="bi bi-pencil"></i>
+        </button>
+
+
+        <!-- Delete -->
+        <button
+          type="button"
+          class="btn btn-sm btn-light border text-danger"
+          (click)="deleteProducer(row, $event)"
+          matTooltip="Delete"
+        >
+          <i class="bi bi-trash"></i>
+        </button>
+
+      </td>
+            </tr>
+
+            <tr *ngIf="!showSpiner && filteredProducers.length === 0">
+              <td colspan="7" class="text-center text-muted py-4">
+                No producer records found.
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <!-- <div *ngIf="showSpiner" class="text-center py-3">
+        <span class="spinner-border spinner-border-sm text-primary"></span>
+        Loading...
+      </div> -->
+
+    </div>
+  </div>
+</div>

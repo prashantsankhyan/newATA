@@ -21,7 +21,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   styleUrl: './add-edit-policy.scss',
 })
 export class AddEditPolicy {
- showSpiner = true;
+  showSpiner = true;
   submit = false;
   isLoading = false;
   accountId:any;
@@ -32,12 +32,13 @@ export class AddEditPolicy {
   quoteForm!: FormGroup;
   
   listOFLineName: any[] = [];
-  listOfSubmission: any[] = [];
-  
+  listOfAllFatchData: any[] = [];
+ 
+  listOfQuote:any[] =[];
   listOfCarrier: any[] = [];
   listOfSubCarrier: any[] = [];
   listOfBroker: any[] = [];
-  quoteId:any
+  policyID:any
 
   constructor(
       @Inject(MAT_DIALOG_DATA) public data: any,
@@ -63,68 +64,53 @@ export class AddEditPolicy {
       this.makeForm();
       this.getLineName();
       this.getListOfCarrier();
-      this.getSubmissionByAccount();
+      this.getListOfQuotes();
       this.update()
   }
 
+
 update(): void {
-  const quoteId =
-    this.data?.quoteID ??
-    this.data?.QuoteID ??
-    this.data?.quoteId ??
-    0;
+  const policyID = Number(
+    this.data?.policyID ??
+    this.data?.PolicyID ??
+    0
+  );
 
-  this.quoteId = Number(quoteId);
+  this.policyID = policyID;
 
-  // Stop if this is a new quote.
-  if (!Number.isFinite(this.quoteId) || this.quoteId <= 0) {
-    console.log('New quote: no QuoteID provided.');
+  if (!Number.isFinite(policyID) || policyID <= 0) {
+    console.log('New policy: no policyID provided.');
     return;
   }
 
   if (!this.quoteForm) {
-    console.error('Quote form has not been initialized.');
+    console.error('Policy form has not been initialized.');
     return;
   }
 
   this.http
-    .getAllDataId(ApiUrl.getQuoteById, this.quoteId)
+    .getAllDataId(ApiUrl.editById, policyID)
     .subscribe({
       next: (res: any) => {
-        console.log('Get Quote API Response:', res);
+        console.log('Get Policy API Response:', res);
 
-        // Your API returns: { response: 1, errorMessage: 'Success', newQuote: [...] }
-        const quoteData =
-          res?.newQuote ??
-          res?.NewQuote ??
-          res?.quote ??
-          res?.Quote ??
-          res?.quotes ??
-          res?.Quotes ??
-          res?.quoteDetail ??
-          res?.QuoteDetail ??
-          res?.data?.newQuote ??
-          res?.data?.NewQuote ??
-          res?.data ??
-          res?.responseData ??
+        // API returns newPolicy
+        const policyData =
+          res?.newPolicy ??
+          res?.NewPolicy ??
+          res?.data?.newPolicy ??
+          res?.data?.NewPolicy ??
           null;
 
-        // Accept either an array or a single quote object.
-        const quote = Array.isArray(quoteData)
-          ? quoteData[0]
-          : quoteData;
+        const policy = Array.isArray(policyData)
+          ? policyData[0]
+          : policyData;
 
-        if (
-          !quote ||
-          typeof quote !== 'object' ||
-          Array.isArray(quote)
-        ) {
-          console.error('Quote record not found:', res);
+        if (!policy || typeof policy !== 'object') {
+          console.error('Policy record not found:', res);
 
           this.snackBar.open(
-            res?.errorMessage ??
-              res?.ErrorMessage ??
-              'Quote details not found.',
+            res?.errorMessage ?? 'Policy details not found.',
             'Close',
             { duration: 4000 }
           );
@@ -132,91 +118,77 @@ update(): void {
           return;
         }
 
-        console.log('Quote record:', quote);
+        console.log('Policy Record:', policy);
 
-        // Read fields without depending on uppercase/lowercase names.
-        const getValue = (...keys: string[]): any => {
-          for (const key of keys) {
-            const actualKey = Object.keys(quote).find(
-              (property) =>
-                property.toLowerCase() === key.toLowerCase()
-            );
+        // Patch API data into matching form controls
+        this.quoteForm.patchValue({
+          PolicyID: Number(policy.policyID ?? policy.PolicyID ?? policyID),
 
-            if (
-              actualKey !== undefined &&
-              quote[actualKey] !== undefined &&
-              quote[actualKey] !== null
-            ) {
-              return quote[actualKey];
-            }
-          }
+          QuoteID: policy.quoteId ?? policy.QuoteID ?? '',
 
-          return null;
-        };
+          AccountID: policy.accountID ?? policy.AccountID ?? this.accountId,
 
-        const carrierId = getValue('CarrierID');
-        const underCarrierId = getValue('UnderCarrierID');
+          PolicyNumber: policy.policyNumber ?? policy.PolicyNumber ?? '',
 
-        const accountId =
-          getValue('AccountID') ?? this.accountId;
+          EffectiveDate: this.apiDateToUsaDate(
+            policy.effectiveDate ?? policy.EffectiveDate
+          ),
 
-        // Patch the actual controls defined in makeForm().
-        this.quoteForm.patchValue(
-          {
-            QuoteID:
-              Number(getValue('QuoteID') ?? this.quoteId),
+          ExpireDate: this.apiDateToUsaDate(
+            policy.expireDate ?? policy.ExpireDate
+          ),
 
-            AccountID: accountId,
+          CarrierID: policy.carrierID ?? policy.CarrierID ?? null,
 
-            SubmissionID: getValue('SubmissionID'),
+          UnderCarrierID:
+            policy.underCarrierID ?? policy.UnderCarrierID ?? null,
 
-            CarrierID: carrierId,
-            UnderCarrierID: underCarrierId,
+          State: policy.state ?? policy.State ?? '',
 
-            EffectiveDate: this.apiDateToUsaDate(
-              getValue('EffectiveDate')
-            ),
+          Premium: policy.premium ?? policy.Premium ?? null,
 
-            ExpireDate: this.apiDateToUsaDate(
-              getValue('ExpireDate')
-            ),
+          StampingFee: policy.stampingFee ?? policy.StampingFee ?? null,
 
-            State: getValue('State') ?? '',
+          StateTax: policy.stateTax ?? policy.StateTax ?? null,
 
-            Premium: getValue('Premium'),
-            StampingFee: getValue('StampingFee'),
-            StateTax: getValue('StateTax'),
-            CarrierFee: getValue('CarrierFee'),
-            ATAFee: getValue('ATAFee'),
-            InsuranceFee: getValue('InsuranceFee'),
+          CarrierFee: policy.carrierFee ?? policy.CarrierFee ?? null,
 
-            TRIA: getValue('TRIA'),
-            FlatTRIA: getValue('FlatTRIA'),
+          ATAFee: policy.ataFee ?? policy.ATAFee ?? null,
 
-            DownPayment_1: getValue('DownPayment_1'),
-            DownPayment_2: getValue('DownPayment_2')
-          },
-          { emitEvent: true }
-        );
+          InsuranceFee: policy.insuranceFee ?? policy.InsuranceFee ?? null,
 
-        // Load sub-carriers for the selected carrier.
-        if (
-          carrierId !== null &&
-          carrierId !== undefined &&
-          carrierId !== ''
-        ) {
+          TRIA: policy.tria ?? policy.TRIA ?? null,
+
+          FlatTRIA: policy.flatTRIA ?? policy.FlatTRIA ?? null,
+
+          DownPayment_1:
+            policy.downPayment_1 ?? policy.DownPayment_1 ?? null,
+
+          DownPayment_2:
+            policy.downPayment_2 ?? policy.DownPayment_2 ?? null,
+
+          Commission: policy.commission ?? policy.Commission ?? null,
+
+          Status: policy.status ?? policy.Status ?? '',
+
+          EnterBy: policy.enteredBy ?? policy.EnterBy ?? this.userName
+        }, { emitEvent: false });
+
+        const carrierId =
+          policy.carrierID ?? policy.CarrierID ?? null;
+
+        const underCarrierId =
+          policy.underCarrierID ?? policy.UnderCarrierID ?? null;
+
+        // Load sub-carrier and restore selected UnderCarrierID
+        if (carrierId !== null && carrierId !== '') {
           this.getListOfSuCarrierb(underCarrierId);
         } else {
           this.listOfSubCarrier = [];
-
-          this.quoteForm.patchValue(
-            { UnderCarrierID: null },
-            { emitEvent: false }
-          );
         }
 
         console.log(
-          'Updated Quote Form:',
+          'Updated Policy Form:',
           this.quoteForm.getRawValue()
         );
 
@@ -224,19 +196,20 @@ update(): void {
       },
 
       error: (err: any) => {
-        console.error('Get Quote API Error:', err);
+        console.error('Get Policy API Error:', err);
         console.error('API error body:', err?.error);
 
         this.snackBar.open(
           err?.error?.errorMessage ??
-            err?.error?.message ??
-            'Unable to load quote details.',
+          err?.error?.message ??
+          'Unable to load policy details.',
           'Close',
           { duration: 4000 }
         );
       }
     });
 }
+
 
 /**
  * Convert API dates such as:
@@ -273,6 +246,7 @@ private apiDateToUsaDate(value: any): string {
 makeForm(): void {
   this.quoteForm = this.fb.group({
     PolicyID: [0],
+    QuoteID:[''],
     AccountID: [this.accountId],
     PolicyNumber: [''],
 
@@ -294,7 +268,10 @@ makeForm(): void {
     FlatTRIA: [null],
 
     DownPayment_1: [null],
-    DownPayment_2: [null]
+    DownPayment_2: [null],
+    Commission:[''],
+    Status:[''],
+    EnteredBy:[this.userName],
   });
 }
     
@@ -372,59 +349,183 @@ getListOfCarrier(): void {
 isSubmissionLoading = false;
 
 
-getSubmissionByAccount(): void {
-  if (!this.accountId) {
-    this.listOfSubmission = [];
+
+
+
+getListOfQuotes(): void {
+  const accountId = Number(this.accountId);
+
+  if (!accountId || accountId <= 0) {
+    this.listOfQuote = [];
+    this.listOfAllFatchData = [];    this.showSpiner = false;
     return;
   }
 
-  this.isSubmissionLoading = true;
+  this.showSpiner = true;
 
   this.http
-    .getAllDataId(ApiUrl.getNewSubmission,this.accountId)
+    .getAllDataId(ApiUrl.getQuoteByAccountId, accountId)
     .subscribe({
       next: (res: any) => {
-        const submissions =
-          res?.response === 1 && Array.isArray(res?.submission)
-            ? res.submission
-            : [];
 
-        const mappedSubmissions = submissions.map(
-          (submission: any) => {
-            const line = submission.lineDetail?.[0] ?? {};
+        console.log('Quote API Response:', res);
 
-            return {
-              submissionID: submission.submissionID,
-              accountID: submission.accountID,
-              lineID: line.id ?? null,
-              lineCode: line.lineCode ?? '',
-              lineName: line.lineName ?? '',
-              submissionDate: submission.submissionDate,
-              followUpDate: submission.followUpDate
-            };
-          }
-        );
+        const quotes = Array.isArray(res?.newQuote)
+          ? res.newQuote
+          : [];
 
         this.ngZone.run(() => {
-          this.listOfSubmission = mappedSubmissions;
-          this.isSubmissionLoading = false;
-        });
 
-        console.log(
-          'Submissions loaded:',
-          mappedSubmissions.length
-        );
+          if (res?.response === 1 || res?.Response === 1) {
+
+            this.listOfAllFatchData = quotes;
+
+            this.listOfQuote = quotes.flatMap((quote: any) =>
+              Array.isArray(quote?.carrierDet)
+                ? quote.carrierDet
+                : []
+            );
+
+          } else {
+            this.listOfAllFatchData = [];
+            this.listOfQuote = [];
+          }
+
+          this.showSpiner = false;
+
+          this.cdr.markForCheck();
+        });
       },
 
       error: (err: any) => {
-        console.error('Error fetching submissions:', err);
+
+        console.error('Quote API Error:', err);
 
         this.ngZone.run(() => {
-          this.listOfSubmission = [];
-          this.isSubmissionLoading = false;
+
+          this.listOfAllFatchData = [];
+          this.listOfQuote = [];
+          this.showSpiner = false;
+
+          this.cdr.markForCheck();
         });
       }
     });
+}
+
+
+
+
+onQuoteSelect(event: Event): void {
+  const quoteId = Number(
+    (event.target as HTMLSelectElement).value
+  );
+
+  console.log('Selected Quote ID:', quoteId);
+  console.log('Available Quotes:', this.listOfAllFatchData);
+
+  if (!quoteId) {
+    this.quoteForm.patchValue({
+      QuoteId: '',
+      SubmissionID: null,
+      CarrierID: null,
+      UnderCarrierID: null,
+      EffectiveDate: '',
+      ExpireDate: '',
+      State: '',
+      Premium: null,
+      StampingFee: null,
+      StateTax: null,
+      CarrierFee: null,
+      ATAFee: null,
+      InsuranceFee: null,
+      TRIA: null,
+      FlatTRIA: null,
+      DownPayment_1: null,
+      DownPayment_2: null
+    });
+
+    this.listOfSubCarrier = [];
+    return;
+  }
+
+  const quote = this.listOfAllFatchData.find(
+    (item: any) =>
+      Number(item.quoteID ?? item.QuoteID) === quoteId
+  );
+
+  if (!quote) {
+    console.error('Quote not found:', quoteId);
+    return;
+  }
+
+  console.log('Selected Quote Object:', quote);
+
+  const carrier =
+    quote.carrierDet?.[0] ??
+    quote.CarrierDet?.[0] ??
+    null;
+
+  const underCarrier =
+    quote.underCarrierDet?.[0] ??
+    quote.UnderCarrierDet?.[0] ??
+    null;
+
+  const carrierId =
+    quote.carrierID ?? quote.CarrierID ??
+    carrier?.id ?? carrier?.ID ?? null;
+
+  const underCarrierId =
+    quote.underCarrierID ?? quote.UnderCarrierID ??
+    underCarrier?.id ?? underCarrier?.ID ?? null;
+
+  this.quoteForm.patchValue({
+    QuoteId: quoteId,
+
+    AccountID: quote.accountID ?? quote.AccountID ?? this.accountId,
+
+    SubmissionID: quote.submissionID ?? quote.SubmissionID ?? null,
+
+    CarrierID: carrierId,
+    UnderCarrierID: underCarrierId,
+
+    EffectiveDate: this.apiDateToUsaDate(
+      quote.effectiveDate ?? quote.EffectiveDate
+    ),
+
+    ExpireDate: this.apiDateToUsaDate(
+      quote.expireDate ?? quote.ExpireDate
+    ),
+
+    State: quote.state ?? quote.State ?? '',
+
+    Premium: quote.premium ?? quote.Premium ?? null,
+    StampingFee: quote.stampingFee ?? quote.StampingFee ?? null,
+    StateTax: quote.stateTax ?? quote.StateTax ?? null,
+    CarrierFee: quote.carrierFee ?? quote.CarrierFee ?? null,
+    ATAFee: quote.ataFee ?? quote.ATAFee ?? null,
+    InsuranceFee: quote.insuranceFee ?? quote.InsuranceFee ?? null,
+
+    TRIA: quote.tria ?? quote.TRIA ?? null,
+    FlatTRIA: quote.flatTRIA ?? quote.FlatTRIA ?? null,
+
+    DownPayment_1:
+      quote.downPayment_1 ?? quote.DownPayment_1 ?? null,
+
+    DownPayment_2:
+      quote.downPayment_2 ?? quote.DownPayment_2 ?? null
+  });
+
+  if (carrierId != null && carrierId !== '') {
+    this.getListOfSuCarrierb(underCarrierId);
+  } else {
+    this.listOfSubCarrier = [];
+  }
+
+  console.log(
+    'Patched Form Values:',
+    this.quoteForm.getRawValue()
+  );
 }
 
 
@@ -712,7 +813,7 @@ onSubmit(): void {
 
   this.isLoading = true;
 
-  this.http.addEditData(ApiUrl.updateQuote, payload).subscribe({
+  this.http.addEditData(ApiUrl.addNewPolicy, payload).subscribe({
     next: (res: any) => {
       this.isLoading = false;
 
