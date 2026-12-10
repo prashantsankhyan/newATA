@@ -256,10 +256,10 @@ QUOTATION PREMIUM
 
  <p *ngIf="listOfFile[0]?.StageType !== 'Issue'" class="mt-2"> <span style="color: #007bff;"  >  Option #1 – 20% Down Payment:
   $
-  <input type="text" class="payment-input"></span> </p> 
+  <input type="text" class="payment-input" [value]="quoteDetail.downPayment_1" style="color: black;text-align: center;"></span> </p> 
   <p *ngIf="listOfFile[0]?.StageType !== 'Issue'" class="mt-2"> <span  style="color: #007bff;"  >  Option #2 – 25% Down Payment:
   $
-  <input type="text" class="payment-input"></span> </p>
+  <input type="text" class="payment-input" [value]="quoteDetail.downPayment_2" style="color: black;text-align: center;"></span> </p>
   <p *ngIf="listOfFile[0]?.StageType !== 'Issue'" >
     
   <span 

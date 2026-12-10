@@ -1,89 +1,230 @@
-<div class="account-popup">
+
+<div class="account-popup" *ngIf="accountDetail">
 
   <!-- HEADER -->
   <div class="account-header">
-
     <div class="account-header-left">
       <div class="account-avatar">
-        JS
+        {{ accountDetail.accountName?.substring(0, 2) || 'AC' }}
       </div>
 
       <div>
-        <h3>John Smith</h3>
+        <h3>{{ accountDetail.accountName || '-' }}</h3>
         <p>
-          Customer Account
+          {{ accountDetail.accountType || 'Customer Account' }}
           <span>•</span>
-          Account #10025
+          Account #{{ accountDetail.accountID ?? '-' }}
         </p>
       </div>
     </div>
 
     <div class="account-header-right">
-      <span class="active-status">
+      <span class="active-status"
+        [class.inactive-status]="accountDetail.isDeleted">
         <span></span>
-        Active
+        {{ accountDetail.isDeleted ? 'Deleted' : 'Active' }}
       </span>
 
-      <button class="close-button" (click)="close()">
+      <button type="button" class="close-button" (click)="close()">
         <i class="bi bi-x-lg"></i>
       </button>
     </div>
-
   </div>
-
 
   <!-- BODY -->
   <div class="account-body">
 
     <!-- ACCOUNT INFORMATION -->
     <div class="section">
-
       <div class="section-header">
         <div class="section-icon">
           <i class="bi bi-person-vcard"></i>
         </div>
-
         <div>
           <h5>Account Information</h5>
-          <small>Basic account details</small>
+          <small>Basic account details and identification</small>
         </div>
       </div>
 
       <div class="data-grid">
-
         <div class="data-card">
           <label>Account Name</label>
-          <strong>John Smith</strong>
+          <strong>{{ accountDetail.accountName || '-' }}</strong>
         </div>
 
         <div class="data-card">
           <label>Account Type</label>
-          <strong>Customer</strong>
+          <strong>{{ accountDetail.accountType || '-' }}</strong>
         </div>
 
         <div class="data-card">
-          <label>Account Number</label>
-          <strong>ACC-10025</strong>
+          <label>Account ID</label>
+          <strong>{{ accountDetail.accountID ?? '-' }}</strong>
         </div>
 
         <div class="data-card">
-          <label>Customer Since</label>
-          <strong>15 Jan 2024</strong>
+          <label>Lookup Code</label>
+          <strong>{{ accountDetail.lookUpCode || '-' }}</strong>
         </div>
 
+        <div class="data-card">
+          <label>DBA</label>
+          <strong>{{ accountDetail.dba || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>MC Number</label>
+          <strong>{{ accountDetail.mc || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>CA Number</label>
+          <strong>{{ accountDetail.ca || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Tax ID</label>
+          <strong>{{ accountDetail.taxID || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Referred By (Agent ID)</label>
+          <strong>{{ accountDetail.refferedBy || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Referred Agent Name</label>
+          <strong>{{ agentName }}</strong>
+        </div>
       </div>
-
     </div>
 
-
-    <!-- CONTACT -->
+    <!-- PRODUCER INFORMATION -->
     <div class="section">
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="bi bi-person-badge"></i>
+        </div>
+        <div>
+          <h5>Producer Information</h5>
+          <small>Assigned producer details</small>
+        </div>
+      </div>
 
+      <div class="data-grid">
+        <div class="data-card">
+          <label>Producer ID</label>
+          <strong>{{ accountDetail.producerID ?? '-' }}</strong>
+        </div>
+
+        <ng-container *ngFor="let producer of accountDetail.producerDetail">
+          <div class="data-card">
+            <label>Producer Name</label>
+            <strong>{{ producer.fieldName || '-' }}</strong>
+          </div>
+
+          <div class="data-card">
+            <label>Assigned Employee</label>
+            <strong>{{ producer.assignEmployee || '-' }}</strong>
+          </div>
+
+          <div class="data-card">
+            <label>Producer Detail</label>
+            <strong>{{ producer.detail || '-' }}</strong>
+          </div>
+
+          <div class="data-card">
+            <label>Producer Entry Date</label>
+            <strong>
+              {{ producer.enteredDateTime
+                ? (producer.enteredDateTime | date:'dd MMM yyyy, h:mm a')
+                : '-' }}
+            </strong>
+          </div>
+        </ng-container>
+
+        <div class="data-card full-width"
+          *ngIf="!accountDetail.producerDetail?.length">
+          <label>Producer Information</label>
+          <strong>No producer assigned</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENT / AGENCY INFORMATION -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="bi bi-person-lines-fill"></i>
+        </div>
+        <div>
+          <h5>Agent / Agency Information</h5>
+          <small>Insurance agent and agency details</small>
+        </div>
+      </div>
+
+      <div class="data-grid">
+        <ng-container *ngFor="let agent of accountDetail.agentDetail">
+          <div class="data-card">
+            <label>Agent Name</label>
+            <strong>{{ agent.agentName || '-' }}</strong>
+          </div>
+
+          <div class="data-card">
+            <label>Agent ID</label>
+            <strong>{{ agent.agentID ?? '-' }}</strong>
+          </div>
+
+          <div class="data-card">
+            <label>Agency Name</label>
+            <strong>{{ agent.agencyName || '-' }}</strong>
+          </div>
+
+          <div class="data-card">
+            <label>Agent Code</label>
+            <strong>{{ agent.agentCode || '-' }}</strong>
+          </div>
+
+          <div class="data-card">
+            <label>Phone Number</label>
+            <strong>{{ agent.phoneNumber || '-' }}</strong>
+          </div>
+
+          <div class="data-card">
+            <label>Email Address</label>
+            <strong>{{ agent.email || '-' }}</strong>
+          </div>
+
+          <div class="data-card">
+            <label>Fax</label>
+            <strong>{{ agent.fax || '-' }}</strong>
+          </div>
+
+          <div class="data-card">
+            <label>EO Expiration Date</label>
+            <strong>{{ agent.eoDate || '-' }}</strong>
+          </div>
+
+          <div class="data-card full-width">
+            <label>Agent Address</label>
+            <strong>{{ agent.address || '-' }}</strong>
+          </div>
+        </ng-container>
+
+        <div class="data-card full-width"
+          *ngIf="!accountDetail.agentDetail?.length">
+          <label>Agent Information</label>
+          <strong>No agent assigned</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT INFORMATION -->
+    <div class="section">
       <div class="section-header">
         <div class="section-icon">
           <i class="bi bi-telephone"></i>
         </div>
-
         <div>
           <h5>Contact Information</h5>
           <small>Customer contact details</small>
@@ -91,275 +232,394 @@
       </div>
 
       <div class="data-grid">
-
         <div class="data-card">
           <label>Email Address</label>
-          <strong>john@example.com</strong>
+          <strong>{{ accountDetail.emailAddress || '-' }}</strong>
         </div>
 
         <div class="data-card">
-          <label>Phone Number</label>
-          <strong>+1 555 123 4567</strong>
+          <label>Business Phone</label>
+          <strong>{{ accountDetail.businessNumber || '-' }}</strong>
         </div>
 
-        <div class="data-card">
-          <label>Mobile Number</label>
-          <strong>+1 555 987 6543</strong>
+        <div class="data-card full-width">
+          <label>Client Contact</label>
+          <strong class="multiline">
+            {{ accountDetail.clientContact || '-' }}
+          </strong>
         </div>
-
-        <div class="data-card">
-          <label>Fax</label>
-          <strong>+1 555 222 3333</strong>
-        </div>
-
       </div>
-
     </div>
 
-
-    <!-- ADDRESS -->
+    <!-- MAILING ADDRESS -->
     <div class="section">
-
       <div class="section-header">
         <div class="section-icon">
-          <i class="bi bi-geo-alt"></i>
+          <i class="bi bi-envelope"></i>
         </div>
-
         <div>
-          <h5>Address Information</h5>
-          <small>Primary customer address</small>
+          <h5>Mailing Address</h5>
+          <small>Primary mailing address</small>
         </div>
       </div>
 
       <div class="data-grid">
-
-        <div class="data-card">
-          <label>Address</label>
-          <strong>123 Main Street</strong>
+        <div class="data-card full-width">
+          <label>Street Address</label>
+          <strong>{{ accountDetail.mailingAddress || '-' }}</strong>
         </div>
 
         <div class="data-card">
           <label>City</label>
-          <strong>New York</strong>
+          <strong>{{ accountDetail.city || '-' }}</strong>
         </div>
 
         <div class="data-card">
           <label>State</label>
-          <strong>New York</strong>
+          <strong>{{ accountDetail.state || '-' }}</strong>
         </div>
 
         <div class="data-card">
           <label>ZIP Code</label>
-          <strong>10001</strong>
+          <strong>{{ accountDetail.zip || '-' }}</strong>
         </div>
-
-        <div class="data-card">
-          <label>Country</label>
-          <strong>United States</strong>
-        </div>
-
       </div>
-
     </div>
 
-
-    <!-- BUSINESS -->
+    <!-- GARAGING ADDRESS -->
     <div class="section">
-
       <div class="section-header">
         <div class="section-icon">
-          <i class="bi bi-briefcase"></i>
+          <i class="bi bi-geo-alt"></i>
         </div>
-
         <div>
-          <h5>Business Information</h5>
-          <small>Business and policy details</small>
+          <h5>Garaging Address</h5>
+          <small>Vehicle parking location</small>
         </div>
       </div>
 
       <div class="data-grid">
-
-        <div class="data-card">
-          <label>Business Name</label>
-          <strong>John Smith Insurance</strong>
+        <div class="data-card full-width">
+          <label>Street Address</label>
+          <strong>{{ accountDetail.garagingAddress || '-' }}</strong>
         </div>
 
         <div class="data-card">
-          <label>Industry</label>
-          <strong>Insurance</strong>
+          <label>City</label>
+          <strong>{{ accountDetail.garagingCity || '-' }}</strong>
         </div>
 
         <div class="data-card">
-          <label>Agent</label>
-          <strong>Robert Johnson</strong>
+          <label>State</label>
+          <strong>{{ accountDetail.garagingState || '-' }}</strong>
         </div>
 
         <div class="data-card">
-          <label>Carrier</label>
-          <strong>ABC Insurance Company</strong>
+          <label>ZIP Code</label>
+          <strong>{{ accountDetail.garagingZip || '-' }}</strong>
         </div>
-
-        <div class="data-card">
-          <label>Policy Number</label>
-          <strong>POL-458921</strong>
-        </div>
-
-        <div class="data-card">
-          <label>Effective Date</label>
-          <strong>01 Aug 2026</strong>
-        </div>
-
       </div>
-
     </div>
 
-
-    <!-- WORKFLOW -->
+    <!-- BUSINESS INFORMATION -->
     <div class="section">
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="bi bi-truck"></i>
+        </div>
+        <div>
+          <h5>Business Information</h5>
+          <small>Business and trucking details</small>
+        </div>
+      </div>
 
+      <div class="data-grid">
+        <div class="data-card">
+          <label>Business Type</label>
+          <strong>{{ accountDetail.typeofBusiness || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Type of Operation</label>
+          <strong>{{ accountDetail.typeofOperation || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Years in Business</label>
+          <strong>{{ accountDetail.yearInBusiness || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Operating Radius Type</label>
+          <strong>{{ accountDetail.radiusType || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Radius</label>
+          <strong>{{ accountDetail.radis || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Number of Units</label>
+          <strong>{{ accountDetail.noOfUnit || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Number of Drivers</label>
+          <strong>{{ accountDetail.noOfDriver || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Policy Type</label>
+          <strong>{{ accountDetail.policyType || '-' }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- POLICY INFORMATION -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <div>
+          <h5>Policy Information</h5>
+          <small>Account policy details</small>
+        </div>
+      </div>
+
+      <div class="data-grid">
+        <div class="data-card">
+          <label>Effective Date</label>
+          <strong>
+            {{ accountDetail.effectiveDate
+              ? (accountDetail.effectiveDate | date:'dd MMM yyyy')
+              : '-' }}
+          </strong>
+        </div>
+
+        <div class="data-card">
+          <label>Policy Type</label>
+          <strong>{{ accountDetail.policyType || '-' }}</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT STATUS -->
+    <div class="section">
       <div class="section-header">
         <div class="section-icon">
           <i class="bi bi-diagram-3"></i>
         </div>
-
         <div>
-          <h5>Workflow</h5>
-          <small>Account processing status</small>
+          <h5>Account Status</h5>
+          <small>Account assignment information</small>
         </div>
       </div>
-
 
       <div class="workflow">
 
         <div class="workflow-row">
-
           <div class="workflow-left">
             <div class="workflow-check">
               <i class="bi bi-check"></i>
             </div>
-
             <div>
-              <strong>Submission</strong>
-              <small>Application submitted</small>
+              <strong>Account Created</strong>
+              <small>
+                {{ accountDetail.enteredDateTime
+                  ? (accountDetail.enteredDateTime | date:'dd MMM yyyy')
+                  : 'Account record created' }}
+              </small>
             </div>
           </div>
-
-          <span class="done-badge">
-            Done
-          </span>
-
+          <span class="done-badge">Created</span>
         </div>
 
-
         <div class="workflow-row">
-
           <div class="workflow-left">
-            <div class="workflow-check">
+            <div class="workflow-check"
+              *ngIf="accountDetail.producerDetail?.length">
               <i class="bi bi-check"></i>
             </div>
 
-            <div>
-              <strong>Policy Bind</strong>
-              <small>Policy successfully bound</small>
-            </div>
-          </div>
-
-          <span class="done-badge">
-            Done
-          </span>
-
-        </div>
-
-
-        <div class="workflow-row">
-
-          <div class="workflow-left">
-            <div class="workflow-pending">
+            <div class="workflow-pending"
+              *ngIf="!accountDetail.producerDetail?.length">
               <i class="bi bi-clock"></i>
             </div>
 
             <div>
-              <strong>Documents</strong>
-              <small>Documents are being reviewed</small>
+              <strong>Producer Assigned</strong>
+              <small>Producer assignment information</small>
             </div>
           </div>
 
-          <span class="pending-badge">
-            Pending
+          <span class="done-badge"
+            *ngIf="accountDetail.producerDetail?.length">
+            Assigned
           </span>
 
+          <span class="pending-badge"
+            *ngIf="!accountDetail.producerDetail?.length">
+            Pending
+          </span>
+        </div>
+
+        <div class="workflow-row">
+          <div class="workflow-left">
+            <div class="workflow-check"
+              *ngIf="accountDetail.agentDetail?.length">
+              <i class="bi bi-check"></i>
+            </div>
+
+            <div class="workflow-pending"
+              *ngIf="!accountDetail.agentDetail?.length">
+              <i class="bi bi-clock"></i>
+            </div>
+
+            <div>
+              <strong>Agent Assigned</strong>
+              <small>Agent assignment information</small>
+            </div>
+          </div>
+
+          <span class="done-badge"
+            *ngIf="accountDetail.agentDetail?.length">
+            Assigned
+          </span>
+
+          <span class="pending-badge"
+            *ngIf="!accountDetail.agentDetail?.length">
+            Pending
+          </span>
+        </div>
+
+        <div class="workflow-row">
+          <div class="workflow-left">
+            <div class="workflow-check"
+              *ngIf="!accountDetail.isDeleted">
+              <i class="bi bi-check"></i>
+            </div>
+
+            <div class="workflow-pending"
+              *ngIf="accountDetail.isDeleted">
+              <i class="bi bi-trash"></i>
+            </div>
+
+            <div>
+              <strong>Account Record Status</strong>
+              <small>Current account record status</small>
+            </div>
+          </div>
+
+          <span class="done-badge" *ngIf="!accountDetail.isDeleted">
+            Active
+          </span>
+
+          <span class="pending-badge" *ngIf="accountDetail.isDeleted">
+            Deleted
+          </span>
         </div>
 
       </div>
-
     </div>
 
-
-    <!-- ADDITIONAL -->
+    <!-- ADDITIONAL INFORMATION / AUDIT -->
     <div class="section">
-
       <div class="section-header">
         <div class="section-icon">
           <i class="bi bi-info-circle"></i>
         </div>
-
         <div>
           <h5>Additional Information</h5>
-          <small>Other account details</small>
+          <small>Account record history</small>
         </div>
       </div>
 
       <div class="data-grid">
-
         <div class="data-card">
           <label>Created By</label>
-          <strong>Admin</strong>
+          <strong>{{ accountDetail.enteredBy || '-' }}</strong>
         </div>
 
         <div class="data-card">
           <label>Created Date</label>
-          <strong>20 Aug 2026</strong>
+          <strong>
+            {{ accountDetail.enteredDateTime
+              ? (accountDetail.enteredDateTime | date:'dd MMM yyyy, h:mm a')
+              : '-' }}
+          </strong>
         </div>
 
         <div class="data-card">
           <label>Last Updated By</label>
-          <strong>John Admin</strong>
+          <strong>{{ accountDetail.updatedBy || '-' }}</strong>
         </div>
 
         <div class="data-card">
           <label>Last Updated</label>
-          <strong>27 Aug 2026</strong>
+          <strong>
+            {{ accountDetail.updatedDateTime
+              ? (accountDetail.updatedDateTime | date:'dd MMM yyyy, h:mm a')
+              : '-' }}
+          </strong>
         </div>
 
         <div class="data-card">
-          <label>Payment Method</label>
-          <strong>Credit Card</strong>
+          <label>Is Deleted</label>
+          <strong>{{ accountDetail.isDeleted ? 'Yes' : 'No' }}</strong>
         </div>
+      </div>
+    </div>
 
-        <div class="data-card">
-          <label>Account Manager</label>
-          <strong>Sarah Wilson</strong>
+    <!-- DELETION INFORMATION -->
+    <div class="section" *ngIf="accountDetail.isDeleted">
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="bi bi-trash"></i>
         </div>
-
+        <div>
+          <h5>Deletion Information</h5>
+          <small>Account deletion details</small>
+        </div>
       </div>
 
+      <div class="data-grid">
+        <div class="data-card">
+          <label>Deleted By</label>
+          <strong>{{ accountDetail.deletedBy || '-' }}</strong>
+        </div>
+
+        <div class="data-card">
+          <label>Deleted Date</label>
+          <strong>
+            {{ accountDetail.deletedTimeStamp
+              ? (accountDetail.deletedTimeStamp | date:'dd MMM yyyy, h:mm a')
+              : '-' }}
+          </strong>
+        </div>
+      </div>
     </div>
+    
 
   </div>
 
-
   <!-- FOOTER -->
   <div class="account-footer">
-
-    <button class="btn btn-light border"(click)="close()">
+    <button
+      type="button"
+      class="btn btn-light border"
+      (click)="close()">
       Close
     </button>
 
-    <button class="btn btn-primary">
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="editAccount()">
       <i class="bi bi-pencil me-1"></i>
       Edit Account
     </button>
-
   </div>
 
 </div>

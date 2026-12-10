@@ -78,20 +78,11 @@ ngOnInit(): void {
 
       RemarkId: this.RemarkId,
 
-      QuoteId:
-        this.data?.quoteId ??
-        this.data?.QuoteId ??
-        this.QuoteId,
+      QuoteId:this.QuoteId,
 
-      PolicyId:
-        this.data?.policyId ??
-        this.data?.PolicyId ??
-        this.PolicyId,
+      PolicyId: this.PolicyId,
 
-      EndorsementId:
-        this.data?.endorsementId ??
-        this.data?.EndorsementId ??
-        this.EndorsementId,
+      EndorsementId: this.EndorsementId,
 
       RemarksDetails:
         this.data?.remarksDetails ??

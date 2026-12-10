@@ -48,6 +48,8 @@ lineName: string = '';
 agentDetail: any[] = [];
 quoteDetail: any = {};
 accountName:any;
+flatTRIA:any;
+tria:any;
 constructor(
     
   @Inject(MAT_DIALOG_DATA) public data: any,
@@ -58,6 +60,7 @@ constructor(
   ) {}
 ngOnInit() {
   this.quoteDetail = this.data || {};
+  
 
   this.agentDetail = JSON.parse(
     localStorage.getItem('agentDetail') || '[]'
@@ -71,13 +74,32 @@ ngOnInit() {
   ];
 }
 get totalPremium(): number {
+  const premium = Number(this.quoteDetail?.premium || 0);
+
+  const stampingFee = Number(this.quoteDetail?.stampingFee || 0);
+  const stateTax = Number(this.quoteDetail?.stateTax || 0);
+  const carrierFee = Number(this.quoteDetail?.carrierFee || 0);
+  const ataFee = Number(this.quoteDetail?.ataFee || 0);
+  const insuranceFee = Number(this.quoteDetail?.insuranceFee || 0);
+
+  // TRIA percentage
+  const triaPercent = Number(this.quoteDetail?.tria || 0);
+
+  // Flat TRIA amount
+  const flatTRIA = Number(this.quoteDetail?.flatTRIA || 0);
+
+  // Calculate TRIA from Premium
+  const triaAmount = (premium * triaPercent) / 100;
+
   return (
-    Number(this.quoteDetail?.premium || 0) +
-    Number(this.quoteDetail?.stampingFee || 0) +
-    Number(this.quoteDetail?.stateTax || 0) +
-    Number(this.quoteDetail?.carrierFee || 0) +
-    Number(this.quoteDetail?.ataFee || 0) +
-    Number(this.quoteDetail?.insuranceFee || 0)
+    premium +
+    stampingFee +
+    stateTax +
+    carrierFee +
+    ataFee +
+    insuranceFee +
+    triaAmount +
+    flatTRIA
   );
 }
 formatAmount(value: any): string {

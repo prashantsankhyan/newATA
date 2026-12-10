@@ -76,7 +76,9 @@ export class AddEditVehicle implements OnInit {
     this.userName = sessionStorage.getItem('UserName');
 
     this.PolicyId = localStorage.getItem('PolicyId');
+    
     this.EndorsementId = localStorage.getItem('EndorsementId');
+    
     this.QuoteId = localStorage.getItem('QuoteId');
 
     this.VehicleId = Number(
@@ -93,27 +95,13 @@ export class AddEditVehicle implements OnInit {
       this.detailsForm.patchValue({
 
         VehicleId: this.VehicleId,
-
-        QuoteId:
-          this.data?.quoteId ??
-          this.data?.QuoteId ??
-          this.QuoteId,
-
-        PolicyId:
-          this.data?.policyId ??
-          this.data?.PolicyId ??
-          this.PolicyId,
-
-        EndorsementId:
-          this.data?.endorsementId ??
-          this.data?.EndorsementId ??
-          this.EndorsementId,
-
+        QuoteId:this.QuoteId, 
+        PolicyId:this.PolicyId,
+        EndorsementId:this.EndorsementId,
         Model: this.data?.model ?? this.data?.Model ?? '',
         Year: this.data?.year ?? this.data?.Year ?? null,
         Make: this.data?.make ?? this.data?.Make ?? '',
         BodyType: this.data?.bodyType ?? this.data?.BodyType ?? null,
-
         VinNumber:
           this.data?.vinNumber ??
           this.data?.VinNumber ??

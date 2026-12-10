@@ -190,10 +190,18 @@
       <mat-icon>edit</mat-icon>
       <span>Edit</span>
     </button>
+    <button mat-menu-item  (click)="goToDetails(policy)">
+      <mat-icon>edit</mat-icon>
+      <span>Add Vehicle Driver Remarks</span>
+    </button>
 
-         <button mat-menu-item (click)="goToDetails(policy)">
+         <button mat-menu-item (click)="fileData(policy)">
       <mat-icon>post_add</mat-icon>
       <span>Fill Details</span>
+    </button>
+      <button mat-menu-item (click)="deletePolicy(policy)">
+      <mat-icon>post_add</mat-icon>
+      <span>Delete</span>
     </button>
 
     <button mat-menu-item  (click)="polictStatus(policy)">

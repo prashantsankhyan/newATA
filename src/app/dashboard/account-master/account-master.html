@@ -452,404 +452,189 @@
        This is OUTSIDE .custom-table-wrapper
        ===================================================== -->
 
-  <div
-    *ngIf="hoveredClient"
-    class="client-hover-card"
-    [style.left.px]="hoverLeft"
-    [style.top.px]="hoverTop"
 
+<div
+  *ngIf="hoveredClient"
+  class="client-hover-card"
+  [style.left.px]="hoverLeft"
+  [style.top.px]="hoverTop"
   (mouseenter)="keepClientHover()"
   (mouseleave)="hideClientHover()"
+>
+  <!-- HEADER -->
+  <div class="client-hover-header">
+    <div class="client-avatar">
+      {{ (hoveredClient.accountName || 'C').charAt(0).toUpperCase() }}
+      
+    </div>
 
-  >
+    <div class="client-header-info">
+      <div class="client-hover-name">
+        {{ hoveredClient.accountName || 'N/A' }}
+      </div>
+       <ng-container *ngFor="let producer of hoveredClient.producerDetail">
+          <div class="client-info-item">
+            <span>Producer Name & Assigned Employee</span>
+            <strong>{{ producer.fieldName || '-' }} -{{ producer.assignEmployee || '-' }}</strong>
+          </div>
 
-    <!-- ================= HOVER HEADER ================= -->
+         
+          </ng-container>
+    </div>
 
-    <div class="client-hover-header">
-
-  
-  <div class="client-avatar">
-
-    {{
-      (hoveredClient.AccountName || 'C')
-        .charAt(0)
-        .toUpperCase()
-    }}
-
+    <span class="client-active-badge">
+      <span class="active-dot"></span>
+      Active
+    </span>
   </div>
 
-
-  <div class="client-header-info">
-
-    <div class="client-hover-name">
-      {{ hoveredClient.AccountName || 'N/A' }}
+  <!-- BASIC INFORMATION -->
+  <div class="client-section">
+    <div class="client-section-title">
+      <i class="bi bi-building"></i>
+      Basic Information
     </div>
 
-    <div class="client-hover-type">
-      {{ hoveredClient.AccountType || 'Customer' }}
-    </div>
+    <div class="client-info-grid">
+      <div class="client-info-item">
+        <span>Lookup Code</span>
+        <strong>{{ hoveredClient.lookUpCode || '-' }}</strong>
+      </div>
 
+      
+
+     
+
+      <div class="client-info-item">
+        <span>MC</span>
+        <strong>{{ hoveredClient.mc || '-' }}</strong>
+      </div>
+
+      <div class="client-info-item">
+        <span>Business Type</span>
+        <strong>{{ hoveredClient.typeofBusiness || '-' }}</strong>
+      </div>
+
+      <div class="client-info-item">
+        <span>DBA</span>
+        <strong>{{ hoveredClient.dba || '-' }}</strong>
+      </div>
+    </div>
   </div>
 
+  <!-- PRODUCER INFORMATION -->
+ 
 
-  <span class="client-active-badge">
-
-    <span class="active-dot"></span>
-
-    Active
-
-  </span>
-  
-
+  <!-- CONTACT INFORMATION -->
+  <div class="client-section">
+    <div class="client-section-title">
+      <i class="bi bi-person-lines-fill"></i>
+      Contact Information
     </div>
 
-    <!-- ================= BASIC INFORMATION ================= -->
+    <div class="client-info-grid">
+      <div class="client-info-item full-width">
+        <span>Email</span>
+        <strong class="text-break">{{ hoveredClient.emailAddress || '-' }}</strong>
+      </div>
 
-    <div class="client-section">
+      <div class="client-info-item">
+        <span>Phone</span>
+        <strong>{{ hoveredClient.businessNumber || '-' }}</strong>
+      </div>
 
-  
-  <div class="client-section-title">
+      <div class="client-info-item">
+        <span>Referred By</span>
+        <strong>{{ hoveredClient.agentDetail?.[0]?.agentName || '-' }}</strong>
+      </div>
 
-    <i class="bi bi-building"></i>
-
-    Basic Information
-
+      <div class="client-info-item">
+        <span>Agent / Agency</span>
+        <strong>{{ hoveredClient.agentDetail?.[0]?.agencyName || '-' }}</strong>
+      </div>
+    </div>
   </div>
 
-
-  <div class="client-info-grid">
-
-    <div class="client-info-item">
-
-      <span>
-        Lookup Code
-      </span>
-
-      <strong>
-        {{ hoveredClient.LookUpCode || '-' }}
-      </strong>
-
+  <!-- ADDRESS -->
+  <div class="client-section">
+    <div class="client-section-title">
+      <i class="bi bi-geo-alt-fill"></i>
+      Address
     </div>
 
+    <div class="client-address">
+      <div>
+        <small>Mailing</small>
+        <strong>{{ hoveredClient.mailingAddress || '-' }}</strong>
+        <span>
+          {{ hoveredClient.city || '' }}
+          <ng-container *ngIf="hoveredClient.city && hoveredClient.state">, </ng-container>
+          {{ hoveredClient.state || '' }}
+          <ng-container *ngIf="hoveredClient.zip && (hoveredClient.city || hoveredClient.state)"> - </ng-container>
+          {{ hoveredClient.zip || '' }}
+        </span>
+      </div>
 
-    <div class="client-info-item">
-
-      <span>
-        CA
-      </span>
-
-      <strong>
-        {{ hoveredClient.CA || '-' }}
-      </strong>
-
+      <div>
+        <small>Garaging</small>
+        <strong>{{ hoveredClient.garagingAddress || '-' }}</strong>
+        <span>
+          {{ hoveredClient.garagingCity || '' }}
+          <ng-container *ngIf="hoveredClient.garagingCity && hoveredClient.garagingState">, </ng-container>
+          {{ hoveredClient.garagingState || '' }}
+          <ng-container *ngIf="hoveredClient.garagingZip && (hoveredClient.garagingCity || hoveredClient.garagingState)"> - </ng-container>
+          {{ hoveredClient.garagingZip || '' }}
+        </span>
+      </div>
     </div>
-
-
-    <div class="client-info-item">
-
-      <span>
-        MC
-      </span>
-
-      <strong>
-        {{ hoveredClient.MC || '-' }}
-      </strong>
-
-    </div>
-
-
-    <div class="client-info-item">
-
-      <span>
-        Business Type
-      </span>
-
-      <strong>
-        {{ hoveredClient.TypeofBusiness || '-' }}
-      </strong>
-
-    </div>
-
-  </div>
-  
-
-    </div>
-
-    <!-- ================= CONTACT INFORMATION ================= -->
-
-    <div class="client-section">
-
-  
-  <div class="client-section-title">
-
-    <i class="bi bi-person-lines-fill"></i>
-
-    Contact Information
-
   </div>
 
-
-  <div class="client-info-grid">
-
-    <div class="client-info-item full-width">
-
-      <span>
-        Email
-      </span>
-
-      <strong class="text-break">
-        {{ hoveredClient.EmailAddress || '-' }}
-      </strong>
-
+  <!-- POLICY INFORMATION -->
+  <div class="client-section">
+    <div class="client-section-title">
+      <i class="bi bi-file-earmark-text"></i>
+      Policy Information
     </div>
 
+    <div class="client-info-grid">
+      <div class="client-info-item">
+        <span>Policy Type</span>
+        <strong>{{ hoveredClient.policyType || '-' }}</strong>
+      </div>
 
-    <div class="client-info-item">
+      <div class="client-info-item">
+        <span>Radius Type</span>
+        <strong>{{ hoveredClient.radiusType || '-' }}</strong>
+      </div>
 
-      <span>
-        Phone
-      </span>
+      <div class="client-info-item">
+        <span>No. of Units</span>
+        <strong>{{ hoveredClient.noOfUnit || '-' }}</strong>
+      </div>
 
-      <strong>
-        {{ hoveredClient.BusinessNumber || '-' }}
-      </strong>
-
+      <div class="client-info-item">
+        <span>No. of Drivers</span>
+        <strong>{{ hoveredClient.noOfDriver || '-' }}</strong>
+      </div>
     </div>
-
-
-    <div class="client-info-item">
-
-      <span>
-        Referred By
-      </span>
-
-      <strong>
-       {{ hoveredClient.AgentDetail?.[0]?.AgentName || '-' }}
-      </strong>
-
-    </div>
-
-  </div>
-  
-
-    </div>
-
-    <!-- ================= ADDRESS ================= -->
-
-    <div class="client-section">
-
-  
-  <div class="client-section-title">
-
-    <i class="bi bi-geo-alt-fill"></i>
-
-    Address
-
   </div>
 
+  <!-- FOOTER -->
+  <div class="client-hover-footer">
+    <span>
+      <i class="bi bi-calendar3"></i>
+      Effective:
+      {{ hoveredClient.effectiveDate
+        ? (hoveredClient.effectiveDate | date:'MM/dd/yyyy')
+        : '-' }}
+    </span>
 
-  <div class="client-address">
-
-    <!-- MAILING -->
-    <div>
-
-      <small>
-        Mailing
-      </small>
-
-      <strong>
-        {{ hoveredClient.MailingAddress || '-' }}
-      </strong>
-
-      <span>
-
-        {{ hoveredClient.City || '' }}
-
-        <ng-container
-          *ngIf="
-            hoveredClient.City &&
-            hoveredClient.State
-          "
-        >
-          ,
-        </ng-container>
-
-        {{ hoveredClient.State || '' }}
-
-        <ng-container
-          *ngIf="
-            hoveredClient.Zip &&
-            (
-              hoveredClient.City ||
-              hoveredClient.State
-            )
-          "
-        >
-          -
-        </ng-container>
-
-        {{ hoveredClient.Zip || '' }}
-
-      </span>
-
-    </div>
-
-
-    <!-- GARAGING -->
-    <div>
-
-      <small>
-        Garaging
-      </small>
-
-      <strong>
-        {{ hoveredClient.GaragingAddress || '-' }}
-      </strong>
-
-      <span>
-
-        {{ hoveredClient.GaragingCity || '' }}
-
-        <ng-container
-          *ngIf="
-            hoveredClient.GaragingCity &&
-            hoveredClient.GaragingState
-          "
-        >
-          ,
-        </ng-container>
-
-        {{ hoveredClient.GaragingState || '' }}
-
-        <ng-container
-          *ngIf="
-            hoveredClient.GaragingZip &&
-            (
-              hoveredClient.GaragingCity ||
-              hoveredClient.GaragingState
-            )
-          "
-        >
-          -
-        </ng-container>
-
-        {{ hoveredClient.GaragingZip || '' }}
-
-      </span>
-
-    </div>
-
+    <span class="hover-action">
+      Click to open
+      <i class="bi bi-arrow-right"></i>
+    </span>
   </div>
-  
+</div>
 
-    </div>
-
-    <!-- ================= POLICY INFORMATION ================= -->
-
-    <div class="client-section">
-
-  
-  <div class="client-section-title">
-
-    <i class="bi bi-file-earmark-text"></i>
-
-    Policy Information
-
-  </div>
-
-
-  <div class="client-info-grid">
-
-    <div class="client-info-item">
-
-      <span>
-        Policy Type
-      </span>
-
-      <strong>
-        {{ hoveredClient.PolicyType || '-' }}
-      </strong>
-
-    </div>
-
-
-    <div class="client-info-item">
-
-      <span>
-        Radius Type
-      </span>
-
-      <strong>
-        {{ hoveredClient.RadiusType || '-' }}
-      </strong>
-
-    </div>
-
-
-  
-
-
-    <div class="client-info-item">
-
-      <span>
-        No. of Units
-      </span>
-
-      <strong>
-        {{ hoveredClient.NoOfUnit || '-' }}
-      </strong>
-
-    </div>
-
-
-    <div class="client-info-item">
-
-      <span>
-        No. of Drivers
-      </span>
-
-      <strong>
-        {{ hoveredClient.NoOfDriver || '-' }}
-      </strong>
-
-    </div>
-
-
-   
-
-  </div>
-  
-
-    </div>
-
-    <!-- ================= FOOTER ================= -->
-
-    <div class="client-hover-footer">
-
-  
-  <span>
-
-    <i class="bi bi-calendar3"></i>
-
-    Effective:
-    {{ hoveredClient.EffectiveDate
-    ? (hoveredClient.EffectiveDate | date:'MM/dd/yyyy')
-    : '-' }}
-
-  </span>
-
-
-  <span class="hover-action">
-
-    Click to open
-
-    <i class="bi bi-arrow-right"></i>
-
-  </span>
-
-
-    </div>
-
-  </div>
 
 </div>

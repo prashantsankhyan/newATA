@@ -1,0 +1,47 @@
+
+.balance-header {
+  background: #3f51b5;
+  color: #fff;
+  padding: 11px 15px;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 5px;
+}
+
+.form-control,
+.form-select {
+  font-size: 13px;
+  min-height: 36px;
+  border-radius: 5px;
+  border: 1px solid #d5d9e0;
+}
+
+textarea.form-control {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #3f51b5;
+  box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.10);
+}
+
+.btn-sm {
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  min-height: 31px;
+}
+
+.alert {
+  font-size: 12px;
+  border-radius: 5px;
+}

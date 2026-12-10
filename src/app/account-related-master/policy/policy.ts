@@ -7,6 +7,8 @@ import { AllApiService } from '../../_service/all-api.service';
 import { CommonModule } from '@angular/common';
 import { MaterialModule } from '../../material.module';
 import { PolicyStatus } from './policy-status/policy-status';
+import { FileOfPolicy } from './file-of-policy/file-of-policy';
+import { DeletePolicy } from './delete-policy/delete-policy';
 
 
 @Component({
@@ -203,15 +205,84 @@ polictStatus(data: any): void {
 
 }
 
+
+fileData(data: any): void {
+
+  const dialogRef = this.dialog.open(FileOfPolicy, {
+  width: '95vw',
+    maxWidth: '1400px',
+    height: '90vh',
+    maxHeight: '95vh',
+
+    data: {
+      policyID: data.policyID,
+      
+    }
+  });
+
+  dialogRef.afterClosed().subscribe((result: any) => {
+
+    if (!result?.success) {
+      return;
+    }
+
+    // Update selected policy immediately
+    this.listOfAllFatchData = this.listOfAllFatchData.map(
+      (item: any) => {
+
+        if (
+          Number(item.policyID) === Number(result.policyID)
+        ) {
+          return {
+            ...item,
+            status: result.status
+          };
+        }
+
+        return item;
+
+      }
+    );
+
+    // Refresh latest data from database
+    this.getListOfPolicy();
+
+  });
+
+}
+ deletePolicy(data:any): void {
+  
+    const dialogRef = this.dialog.open(
+      DeletePolicy,
+      {
+        width: '650px',
+        maxWidth: '95vw',
+        maxHeight: '100vh',
+        data: {
+          policyID:data.policyID
+        }
+      }
+    );
+  
+    dialogRef.afterClosed().subscribe(result => {
+  
+      if (result) {
+        this.getListOfPolicy();
+      }
+  
+    });
+  }
  
 
 goToDetails(data: any) {
 
-  const lineDetail = data?.quoteDetail?.submissionDet?.[0]?.lineDetail;
+ 
+  const lineDetail =
+    data?.quoteDetail?.submissionDet?.[0]?.lineDetail;
 
   localStorage.setItem('PolicyId', data?.policyID?.toString() || '');
   localStorage.setItem('EndorsementId', this.EndorsementId?.toString() || '');
-  localStorage.setItem('QuoteId', this.QuoteId?.toString() || '');
+  localStorage.setItem('QuoteId', data.quoteId);
 
   localStorage.setItem('Quote', 'notMach');
   localStorage.setItem('Policy', 'Policy');

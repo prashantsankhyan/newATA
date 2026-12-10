@@ -774,7 +774,107 @@ formatCurrency(value: number): string {
 
 
 
+// onSubmit(): void {
+//   if (this.quoteForm.invalid) {
+//     this.quoteForm.markAllAsTouched();
+
+//     this.snackBar.open(
+//       'Please fill all required fields.',
+//       'Close',
+//       { duration: 3000 }
+//     );
+//     return;
+//   }
+
+//   const formValue = this.quoteForm.getRawValue();
+
+//   const payload = {
+//     ...formValue,
+//     QuoteID: Number(formValue.QuoteID || 0),
+//     AccountID: this.toNumberOrNull(formValue.AccountID),
+//     SubmissionID: this.toNumberOrNull(formValue.SubmissionID),
+//     CarrierID: this.toNumberOrNull(formValue.CarrierID),
+//     UnderCarrierID: this.toNumberOrNull(formValue.UnderCarrierID),
+
+//     EffectiveDate: this.usaDateToIso(formValue.EffectiveDate),
+//     ExpireDate: this.usaDateToIso(formValue.ExpireDate),
+
+//     Premium: this.toNumberOrNull(formValue.Premium),
+//     StampingFee: this.toNumberOrNull(formValue.StampingFee),
+//     StateTax: this.toNumberOrNull(formValue.StateTax),
+//     CarrierFee: this.toNumberOrNull(formValue.CarrierFee),
+//     ATAFee: this.toNumberOrNull(formValue.ATAFee),
+//     InsuranceFee: this.toNumberOrNull(formValue.InsuranceFee),
+//     TRIA: this.toNumberOrNull(formValue.TRIA),
+//     FlatTRIA: this.toNumberOrNull(formValue.FlatTRIA),
+//     DownPayment_1: this.toNumberOrNull(formValue.DownPayment_1),
+//     DownPayment_2: this.toNumberOrNull(formValue.DownPayment_2)
+//   };
+
+//   this.isLoading = true;
+
+//   this.http.addEditData(ApiUrl.addNewPolicy, payload).subscribe({
+//     next: (res: any) => {
+//       this.isLoading = false;
+
+//       console.log('Save Quote API Response:', res);
+
+//       if (
+//         res?.response === 1 ||
+//         res?.Response === 1 ||
+//         res?.success === true
+//       ) {
+//         this.snackBar.open(
+//           res?.errorMessage ??
+//             res?.ErrorMessage ??
+//             'Quote saved successfully.',
+//           'Close',
+//           { duration: 3000, panelClass: ['success-snackbar'] }
+//         );
+
+//         // Close dialog and notify the parent to refresh.
+//         this.dialogRef.close({
+//           success: true,
+//           QuoteID: payload.QuoteID
+//         });
+
+//       } else {
+//         this.snackBar.open(
+//           res?.errorMessage ??
+//             res?.ErrorMessage ??
+//             res?.message ??
+//             'Unable to save quote.',
+//           'Close',
+//           { duration: 4000 }
+//         );
+//       }
+//     },
+
+//     error: (err: any) => {
+//       this.isLoading = false;
+
+//       console.error('Save Quote API Error:', err);
+//       console.error('Validation Errors:', err?.error?.errors);
+
+//       this.snackBar.open(
+//         err?.error?.title ??
+//           err?.error?.errorMessage ??
+//           err?.error?.message ??
+//           'Error saving quote.',
+//         'Close',
+//         { duration: 4000 }
+//       );
+//     }
+//   });
+// }
+
 onSubmit(): void {
+
+  // Prevent multiple clicks while API request is running
+  if (this.isLoading) {
+    return;
+  }
+
   if (this.quoteForm.invalid) {
     this.quoteForm.markAllAsTouched();
 
@@ -815,7 +915,6 @@ onSubmit(): void {
 
   this.http.addEditData(ApiUrl.addNewPolicy, payload).subscribe({
     next: (res: any) => {
-      this.isLoading = false;
 
       console.log('Save Quote API Response:', res);
 
@@ -832,13 +931,14 @@ onSubmit(): void {
           { duration: 3000, panelClass: ['success-snackbar'] }
         );
 
-        // Close dialog and notify the parent to refresh.
         this.dialogRef.close({
           success: true,
           QuoteID: payload.QuoteID
         });
 
       } else {
+        this.isLoading = false;
+
         this.snackBar.open(
           res?.errorMessage ??
             res?.ErrorMessage ??
@@ -851,6 +951,7 @@ onSubmit(): void {
     },
 
     error: (err: any) => {
+
       this.isLoading = false;
 
       console.error('Save Quote API Error:', err);
@@ -867,6 +968,7 @@ onSubmit(): void {
     }
   });
 }
+
 
 
 

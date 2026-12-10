@@ -64,9 +64,11 @@ export class AddEditDriver implements OnInit {
     this.userName = sessionStorage.getItem('UserName');
 
     this.PolicyId = localStorage.getItem('PolicyId');
+   
     this.EndorsementId = localStorage.getItem('EndorsementId');
+     
     this.QuoteId = localStorage.getItem('QuoteId');
-
+    
     this.DriverId = Number(this.data?.driverId ?? 0);
 
     this.makeForm();
@@ -76,9 +78,9 @@ export class AddEditDriver implements OnInit {
 
       this.detailsForm.patchValue({
         DriverId: this.data.driverId,
-        QuoteId: this.data.quoteId,
-        PolicyId: this.data.policyId,
-        EndorsementId: this.data.endorsementId,
+        QuoteId: this.QuoteId,
+        PolicyId: this.PolicyId,
+        EndorsementId: this.EndorsementId,
 
         DriverName: this.data.driverName,
         DateOfBirth: this.formatDate(this.data.dateOfBirth),
@@ -239,7 +241,75 @@ convertDobToApiDate(value: string): string | null {
   return `${year}-${month}-${day}`;
 }
   // SAVE DRIVER
- onSubmit(): void {
+//  onSubmit(): void {
+
+//   this.submit = true;
+
+//   // Prevent saving if form is invalid
+//   if (this.detailsForm.invalid) {
+//     this.detailsForm.markAllAsTouched();
+//     return;
+//   }
+
+//   // Prevent duplicate API calls
+//   if (this.showSpiner) {
+//     return;
+//   }
+
+//   this.showSpiner = true;
+
+//   const formValue = this.detailsForm.getRawValue();
+
+//   const payload = {
+//     ...formValue,
+//     DriverId: this.DriverId,
+//     DateOfBirth: this.convertDobToApiDate(formValue.DateOfBirth)
+//   };
+
+//   this.http
+//     .addEditData(
+//       ApiUrl.AddNewDriver,
+//       payload
+//     )
+//     .subscribe({
+
+//       next: (res: any) => {
+
+//         this.showSpiner = false;
+
+//         const message =
+//           res?.message ||
+//           (this.isEditMode
+//             ? 'Driver updated successfully'
+//             : 'Driver added successfully');
+
+//         this.snackBar.open(
+//           message,
+//           'Close',
+//           { duration: 3000 }
+//         );
+
+//         this.dialogRef.close(true);
+
+//       },
+
+//       error: (err) => {
+
+//         this.showSpiner = false;
+
+//         this.snackBar.open(
+//           err?.error?.message || 'Failed to save driver',
+//           'Close',
+//           { duration: 3000 }
+//         );
+
+//       }
+
+//     });
+
+// }
+
+onSubmit(): void {
 
   this.submit = true;
 
@@ -254,6 +324,7 @@ convertDobToApiDate(value: string): string | null {
     return;
   }
 
+  // Start saving
   this.showSpiner = true;
 
   const formValue = this.detailsForm.getRawValue();
@@ -273,33 +344,46 @@ convertDobToApiDate(value: string): string | null {
 
       next: (res: any) => {
 
-        this.showSpiner = false;
+        this.ngZone.run(() => {
 
-        const message =
-          res?.message ||
-          (this.isEditMode
-            ? 'Driver updated successfully'
-            : 'Driver added successfully');
+          const message =
+            res?.message ||
+            (this.isEditMode
+              ? 'Driver updated successfully'
+              : 'Driver added successfully');
 
-        this.snackBar.open(
-          message,
-          'Close',
-          { duration: 3000 }
-        );
+          this.snackBar.open(
+            message,
+            'Close',
+            {
+              duration: 3000
+            }
+          );
 
-        this.dialogRef.close(true);
+          // Close dialog directly
+          this.dialogRef.close(true);
+
+        });
 
       },
 
-      error: (err) => {
+      error: (err: any) => {
 
-        this.showSpiner = false;
+        this.ngZone.run(() => {
 
-        this.snackBar.open(
-          err?.error?.message || 'Failed to save driver',
-          'Close',
-          { duration: 3000 }
-        );
+          this.showSpiner = false;
+
+          this.cdr.detectChanges();
+
+          this.snackBar.open(
+            err?.error?.message || 'Failed to save driver',
+            'Close',
+            {
+              duration: 3000
+            }
+          );
+
+        });
 
       }
 

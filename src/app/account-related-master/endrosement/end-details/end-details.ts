@@ -43,7 +43,9 @@ export class EndDetails implements OnInit {
   accountId: any;
 
   policyId: number = 0;
-
+  lineCode:any;
+  lineName:any;
+quoteId:any;
   constructor(
     private dialog: MatDialog,
     private router: Router,
@@ -64,6 +66,9 @@ export class EndDetails implements OnInit {
     this.acRoute.queryParams.subscribe(params => {
 
       this.policyId = Number(params['policyId'] || 0);
+      this.quoteId = params['quoteId'],
+       this.lineCode = params['lineCode'];
+       this.lineName = params['lineName'];
 
       console.log('Policy ID:', this.policyId);
 
@@ -367,17 +372,21 @@ export class EndDetails implements OnInit {
   // NAVIGATION
   // =========================================
 
-  endDetails(data: any): void {
+ goToDetails(data: any) {
+  const lineDetail =
+    data?.quoteDetail?.submissionDet?.[0]?.lineDetail;
+  localStorage.setItem('PolicyId', data?.policyID);
+  localStorage.setItem('EndorsementId', data?.endorsementID);
+  localStorage.setItem('QuoteId', this.quoteId);
 
-    this.router.navigate(
-      ['/accountRelatedMaster/endrosement/endDetails'],
-      {
-        queryParams: {
-          policyId: data.policyID
-        }
-      }
-    );
+  localStorage.setItem('Quote', 'notMach');
+  localStorage.setItem('Policy', 'notMach');
+  localStorage.setItem('Endrosement', 'Endrosement');
 
-  }
+  localStorage.setItem('LineName', this.lineName);
+   localStorage.setItem('lineCode', this.lineCode);
+
+  this.router.navigateByUrl('/detail');
+}
 
 }

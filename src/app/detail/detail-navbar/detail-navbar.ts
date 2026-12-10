@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, HostListener } from '@angular/core';
 import { MaterialModule } from '../../material.module';
 import { Router, RouterLink, RouterModule, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-detail-navbar',
@@ -71,7 +72,22 @@ const endrosememt = localStorage.getItem('end');
 
 
 }
+private clearDetailStorage(): void {
 
+  const keys = [
+    'PolicyId',
+    'EndorsementId',
+    'QuoteId',
+    'Quote',
+    'Policy',
+    'Endrosement',
+    'LineName',
+    'lineCode',
+    'end'
+  ];
+
+  keys.forEach(key => localStorage.removeItem(key));
+}
   toggleSidebar(): void {
     this.sidebarCollapsed = !this.sidebarCollapsed;
   }
@@ -94,20 +110,37 @@ backToQuote(): void {
   // QUOTE
 if (this.Quote === 'Quote') {
   this.router.navigate(['/accountRelatedMaster/Quotes/quotesData']);
+  this.clearDetailStorage()
   return;
 }
 
 // POLICY
 if (this.Policy === 'Policy') {
-  this.router.navigate(['/accountRelatedMaster/Policy/policyData']);
+  this.router.navigate(['/accountRelatedMaster/policy']);
+  this.clearDetailStorage()
   return;
 }
 
 // ENDORSEMENT
 if (this.Endrosement === 'Endrosement') {
-  this.router.navigate(['/accountRelatedMaster/endrosement/endDetails']);
+  this.backToEndDetail()
   return;
 }
+}
+backToEndDetail(): void {
+
+  this.router.navigate(
+    ['/accountRelatedMaster/endrosement/endDetails'],
+    {
+      queryParams: {
+        policyId: localStorage.getItem('PolicyId'),
+        quoteId: localStorage.getItem('QuoteId'),
+        lineName: localStorage.getItem('LineName'),
+        lineCode: localStorage.getItem('lineCode')
+      }
+    }
+  );
+  this.clearDetailStorage()
 }
   logout(): void {
     // Add your logout logic here

@@ -28,6 +28,7 @@ import { ManageBalance } from './manage-balance/manage-balance';
 import { NewInvoiceBilling } from './new-invoice-billing/new-invoice-billing';
 import { PdfConverter } from './pdf-converter/pdf-converter';
 import { CrcPdf } from './crc-pdf/crc-pdf';
+import { BillingInvoice } from '../billing-invoice/billing-invoice';
 
 @Component({
   selector: 'app-transaction',
@@ -636,6 +637,32 @@ export class Transaction implements OnInit {
 
   }
 
+
+   openInvoicePDF(data: any): void {
+
+  const dialogRef = this.dialog.open(BillingInvoice, {
+    width: '95vw',
+    maxWidth: '500px',
+    height: '60vh',
+    maxHeight: '60vh',
+
+    data: {
+      TransactionID: data?.transactionID ?? data?.TransactionID,
+      AccountID:data.accountID,
+      InvoiceID: data?.invoiceID ?? data?.InvoiceID
+    }
+  });
+
+  dialogRef.afterClosed().subscribe(result => {
+
+    if (result === true) {
+      this.getAllTransationByAccountId();
+    }
+
+  });
+
+}
+
   // =====================================================
   // ADD / EDIT TRANSACTION
   // =====================================================
@@ -811,6 +838,8 @@ dialogRef.afterClosed().subscribe(result => {
   // =====================================================
 
   crcPdfvoice(data?: any): void {
+ 
+   
 
     this.dialog.open(
       CrcPdf,
@@ -821,8 +850,8 @@ dialogRef.afterClosed().subscribe(result => {
         maxHeight: '100vh',
 
         data: {
-          InvoiceID: data?.invoiceID ?? data?.InvoiceID,
-          AccountID: data?.accountID ?? data?.AccountID,
+          InvoiceID: data?.invoiceID,
+          AccountID: data?.accountID,
           Service: data?.service ?? data?.Service,
           GenerateInvoice:
             data?.generateInvoice ?? data?.GenerateInvoice

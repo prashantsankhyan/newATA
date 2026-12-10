@@ -44,6 +44,7 @@ addNewPolicy:'NewPolicy/PostNewPolicy',
 getNewPolicy:'NewPolicy/GetAllNewPolicyByAccountID',
 editById:'NewPolicy/GetAllNewPolicyByPolicyID',
 deleteNewPolicy:'NewPolicy/DeleteNewPolicy',
+renewDetePolicy:'NewPolicy/RenewDeletedPolicy',
 
 endrosementFileGetByPolicyId:'NewEndorsement/GetAllFileDetailsByPolicyID',
 uploadMultifile:'NewEndorsement/UploadMultiFiles',
@@ -90,8 +91,6 @@ updateByNewTransactionId:'NewATA/GetAllNewATA',
 getAllTransaction:'NewATA/GetAllNewATA',
 updateReevngAmmount:'NewATA/UpdateTransactionReceiveAmount',
 genrateInvoiceIdForNew:'NewATA/UpdateTransactionInvoiceIDs',
-
-
 newBillingInovice:'NewBilling/UploadMultiFiles',
 getBiilingByAccountId:'NewBilling/GetAllFileDetailByAcccountID',
 uploadNewClaimFile:'ClaimAtt/UploadMultiFiles',
@@ -465,7 +464,30 @@ getStuff:'FAttachmentReportTeam/GetAllStuff',
   getAllProducer:'Producer/GetAllProducers',
   getProducerById:'Producer/GetAllProducerByID',
   addProducer:'Producer/AddNewProducer',
-  deleteProducdre:'Producer/DeleteProducer'
+  deleteProducdre:'Producer/DeleteProducer',
+  getALlNewPolicyById:'NewPolicy/GetAllNewPolicyByPolicyID',
+  policyFile:'NewPolicy/GetAllNewPolicyByPolicyID',
+  billInvoice:'NewATA/GetAllNewATAByInvoiceID',
+
+  policyDelete:'NewPolicy/DeleteNewPolicy',
+  carrierSubmissionBySubmissionId:'FAttachmentCarrierSubmission/GetAllFileDetailsCarrierSubmissionBySubmissionID',
+  addCarrierSubmission:'FAttachmentCarrierSubmission/UploadMultiFilesCarrierSubmission',
+
+
+  //  https://atausa.in/api/NewPolicy/GetAllDeletedNewPolicy
+
+
+  // https://atausa.in/api/NewPolicy/GetAllDeletedNewPolicy{AccountID}
+
+
+  // https://atausa.in/api/NewPolicy/RenewDeletedPolicy
+// public class IRenewDeletedPolicyModel
+// {
+//     public int PolicyID { get; set; }
+//     public int AccountID { get; set; }
+//     public string? RenewedBy { get; set; }
+// }
+
 
 
 

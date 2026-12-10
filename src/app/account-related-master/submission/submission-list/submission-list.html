@@ -62,9 +62,9 @@
 
             <th>Line Name</th>
 
-            <th>Submission Date</th>
+            <th>Submission & Follow-Up Date</th>
 
-            <th>Follow-Up Date</th>
+          
 
             
 
@@ -88,7 +88,7 @@
            *ngFor="
     let data of filteredSubmissionList;
     let i = index
-  " (click)="goToSubmission(data)">
+  " >
 
             <!-- # -->
             <td>
@@ -121,7 +121,7 @@
 
               <span class="date-text">
 
-                {{ data.SubmissionDate | date:'MM/dd/yyyy' }}
+                {{ data.SubmissionDate | date:'MM/dd/yyyy' }} -  {{ data.FollowUpDate | date:'MM/dd/yyyy' }}
 
               </span>
 
@@ -129,15 +129,7 @@
 
 
             <!-- FOLLOW-UP -->
-            <td>
-
-              <span class="date-text">
-
-                {{ data.FollowUpDate | date:'MM/dd/yyyy' }}
-
-              </span>
-
-            </td>
+           
 
 
             <!-- COVERAGE -->
@@ -157,7 +149,7 @@
 
 
             <!-- UNDER CARRIER -->
-            <td>
+            <td style="font-size: small">
 
               {{ data.UnderCarrierName || '-' }}
 
@@ -195,7 +187,14 @@
       <mat-icon>edit</mat-icon>
       <span>Edit</span>
     </button>
-
+  <button mat-menu-item (click)="goToCarrierSubmission(data)">
+      <mat-icon>folder</mat-icon>
+      <span>Carrier Submission</span>
+    </button>
+     <button mat-menu-item (click)="goToSubmission(data)">
+      <mat-icon>folder</mat-icon>
+      <span>List For  Submission</span>
+    </button>
     <button mat-menu-item (click)="permissionData(data)">
       <mat-icon>visibility</mat-icon>
       <span>Confirm</span>
@@ -205,6 +204,7 @@
       <mat-icon>delete</mat-icon>
       <span>Delete</span>
     </button>
+
 
   </mat-menu>
 </td>

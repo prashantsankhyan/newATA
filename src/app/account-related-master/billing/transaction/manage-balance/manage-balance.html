@@ -1,32 +1,114 @@
-<div class="container">
- <div class="card" style="text-align: center;">
-     <div class="card-header d-flex" style="background-color: #3f51b5; color: white;text-align: center;">
-       
-       <span href="javascript:void(0)" style=" color: white; " >  Manage Balance</span>
-       
-   </div>
-  
- </div>
 
- <form [formGroup]="addEditForm">
-     <div class="mt-1">
-         <label>Receive Balance</label>
-         <input type="number" class="form-control mt-1" formControlName ="ReceiveAmount" >
-     </div>
-     <div class="mt-2">
-      <label>Note</label>
-      <textarea type="text" rows="4" class="form-control mt-1" formControlName ="Notes" ></textarea>
+<div class="container-fluid p-3">
+
+  <!-- Header -->
+  <div class="balance-header mb-3">
+    <span>Manage Balance</span>
   </div>
-   </form>
-   <div class="text-center mt-5">
-     <div  *ngIf ="messageSuccess">
-       <button type="button" class="btn btn-outline-success btn-lg" style="width: 120px;"  (click)="onSubmit()"> Save</button>
-       <button type="button" class="btn btn-outline-danger btn-lg" style="width: 120px;margin-left: 10px;" mat-dialog-close>Clear</button>
-         
-     </div>
-    
+
+  <form [formGroup]="addEditForm">
+
+    <!-- Receive Amount -->
+    <div class="mb-3">
+      <label class="form-label">Receive Balance</label>
+
+      <input
+        type="number"
+        class="form-control"
+        formControlName="ReceiveAmount"
+        placeholder="Enter amount">
+
+      <small class="text-danger"
+        *ngIf="f['ReceiveAmount'].touched && f['ReceiveAmount'].invalid">
+        Please enter a valid amount.
+      </small>
+    </div>
+
+    <!-- Note Type -->
+    <div class="mb-3">
+      <label class="form-label">Note Type</label>
+
+      <select class="form-select" formControlName="NoteType">
+         <option value="Received Amount from Agency">
+  Received Amount from Agency
+</option>
+        <option value="Initial Payment">Initial Payment</option>
       
-     
-     </div>
-    
+        <option value="Manual">Manual</option>
+      </select>
+
+      <small class="text-danger"
+        *ngIf="f['NoteType'].touched && f['NoteType'].invalid">
+        Please select note type.
+      </small>
+    </div>
+
+    <!-- Manual Note -->
+    <div class="mb-3"
+      *ngIf="f['NoteType'].value === 'Manual'">
+
+      <label class="form-label">Note</label>
+
+      <textarea
+        rows="3"
+        class="form-control"
+        formControlName="Notes"
+        placeholder="Write your note here...">
+      </textarea>
+
+      <small class="text-danger"
+        *ngIf="f['Notes'].touched && f['Notes'].invalid">
+        Please enter a note.
+      </small>
+    </div>
+
+    <!-- Automatic Note -->
+    <div class="mb-3"
+      *ngIf="f['NoteType'].value && f['NoteType'].value !== 'Manual'">
+
+      <label class="form-label">Note</label>
+
+      <input
+        type="text"
+        class="form-control bg-light"
+        [value]="f['Notes'].value"
+        readonly>
+    </div>
+
+  </form>
+
+  <!-- Message -->
+  <div
+    class="alert py-2 mb-3"
+    [ngClass]="messageSuccess ? 'alert-success' : 'alert-danger'"
+    *ngIf="alertMessage">
+
+    {{ alertMessage }}
+
+  </div>
+
+  <!-- Buttons -->
+  <div class="d-flex justify-content-end gap-2 mt-4">
+
+    <button
+      type="button"
+      class="btn btn-primary btn-sm px-4"
+      [disabled]="submit"
+      (click)="onSubmit()">
+
+      {{ submit ? 'Saving...' : 'Save' }}
+
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-outline-secondary btn-sm px-3"
+      mat-dialog-close>
+
+      Clear
+
+    </button>
+
+  </div>
+
 </div>

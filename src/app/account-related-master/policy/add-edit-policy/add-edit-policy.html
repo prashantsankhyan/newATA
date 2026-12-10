@@ -623,17 +623,23 @@
 
 
       <!-- CONTINUE -->
-      <button
-        type="submit"
-        class="btn btn-primary px-4" (click)="onSubmit()">
-       
-        Continue
+    
+<button
+  type="button"
+  class="btn btn-primary px-4"
+  (click)="onSubmit()"
+  [disabled]="isLoading">
 
-        <span class="ms-1">
-          →
-        </span>
+  @if (isLoading) {
+    Saving...
+    <span class="spinner-border spinner-border-sm ms-2"></span>
+  } @else {
+    Continue
+    <span class="ms-1">→</span>
+  }
 
-      </button>
+</button>
+
 
     </div>
  

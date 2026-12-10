@@ -352,6 +352,21 @@ goToSubmission(data: any): void {
 
 }
 
+goToCarrierSubmission(data: any): void {
+
+  this.router.navigate(
+    ['/accountRelatedMaster/submission/carrierSubmission'],
+    {
+      queryParams: {
+        SubmissionID: data.submissionID,
+        LineCode: data.lineDetail?.[0]?.lineCode || '',
+        LineName: data.lineDetail?.[0]?.lineName || ''
+      }
+    }
+  );
+
+}
+
 }
   
 

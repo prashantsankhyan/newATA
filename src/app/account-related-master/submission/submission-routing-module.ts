@@ -26,6 +26,12 @@ const routes: Routes = [
         component: ListOfExpireAndDeleteSubmission
       },
 
+       {
+        path: 'carrierSubmission',
+        loadChildren: () =>
+          import('./carrier-submission/carrier-submission-module')
+            .then(m => m.CarrierSubmissionModule)
+      },
     ]
   }
 ];

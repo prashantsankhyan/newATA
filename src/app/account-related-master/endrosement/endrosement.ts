@@ -153,13 +153,30 @@ get filteredPolicies(): any[] {
  
  
 
-   endDetails(data:any): void {
-    this.router.navigate([
-      '/accountRelatedMaster/endrosement/endDetails'
-    ], {
-      queryParams: { policyId: data.policyID }
-    },);
-  }
+  //  endDetails(data:any): void {
+  //   this.router.navigate([
+  //     '/accountRelatedMaster/endrosement/endDetails'
+  //   ], {
+  //     queryParams: { policyId: data.policyID }
+  //   },);
+  // }
+  endDetails(data: any): void {
+
+  const lineDetail = data?.quoteDetail?.submissionDet?.[0]?.lineDetail;
+
+  this.router.navigate(
+    ['/accountRelatedMaster/endrosement/endDetails'],
+    {
+      queryParams: {
+        policyId: data.policyID,
+        quoteId: data?.quoteDetail?.quoteID,
+        lineId: lineDetail?.id,
+        lineCode: lineDetail?.lineCode,
+        lineName: lineDetail?.lineName
+      }
+    }
+  );
+}
 
 
 }

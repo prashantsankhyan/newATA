@@ -146,18 +146,10 @@
 
         </button>
 
-        <button
-          type="submit"
-          class="btn btn-primary vehicle-btn"
-          (click)="onSubmit()"
-          [disabled]="showSpiner">
-
-          <i class="bi bi-check-lg me-1"></i>
-
-         {{ showSpiner ? 'Saving...' : (isEditMode ? 'Update Driver' : 'Save Driver') }}
-
-        </button>
-
+       
+ <button type="submit" class="btn btn-primary vehicle-btn" (click)="onSubmit()">
+  {{ showSpiner ? 'Saving...' : (isEditMode ? 'Update Driver' : 'Add Driver') }}
+</button>
       </div>
 
     </div>

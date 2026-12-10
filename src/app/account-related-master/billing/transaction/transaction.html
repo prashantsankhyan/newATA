@@ -95,7 +95,12 @@
             <tr *ngFor="let item of filteredTransactions">
 
               <td>
-               #{{item.invoiceID}}
+            <span
+  (click)="openInvoicePDF(item)"
+  style="cursor: pointer; color: #007bff;"
+  title="Click to open invoice">
+  #{{ item.invoiceID }}
+</span>
                 <input
                   type="checkbox"
                   class="form-check-input"
